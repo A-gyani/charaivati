@@ -427,7 +427,21 @@
     .td-head h1 small{font-family:'Nunito',sans-serif; font-size:15px; color:var(--dim); font-weight:700; margin-left:6px}
     .td-gear{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:var(--dim); font-size:21px; background:none; padding:0}
     .td-gear:hover{background:var(--card2); color:var(--accent)}
-    .td-icons{display:flex; gap:2px}
+    .td-icons{display:flex; gap:0}
+    .td-quick{color:var(--accent)}
+    .pg-sub{color:var(--dim); font-size:13.5px; font-weight:600; margin:4px 0 0}
+    .pg-count{color:var(--dim); font-size:13px; font-weight:700; margin:0 2px 6px}
+    .pg-count b{color:var(--accent); font-size:15px}
+    .pk-item{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin-bottom:8px; box-shadow:var(--shadow)}
+    .item-h{display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--dim); font-weight:700}
+    .item-x{background:none; color:var(--dim); font-size:14px; padding:0 2px}
+    .item-x:hover{color:#e5736b}
+    @media (hover:hover){ .item-x{opacity:0} .pk-item:hover .item-x{opacity:1} }
+    .item-t{font-size:15px; font-weight:600; line-height:1.45; margin-top:3px; overflow-wrap:anywhere; cursor:text; border-radius:6px}
+    .item-t:hover{background:rgba(42,163,146,.07)}
+    .item-in{margin:4px 0 0; padding:7px 10px; font-size:15px; border-color:var(--accent2)}
+    .item-a{margin-top:6px}
+    .item-a button{background:none; padding:0; color:var(--accent); font-weight:700; font-size:12.5px; display:inline-flex; gap:4px; align-items:center}
     .td-add{display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:5px 6px 5px 14px; margin:14px 0 12px; box-shadow:var(--shadow)}
     .td-add>i{color:var(--accent); font-size:18px}
     .td-add input{flex:1; min-width:0; border:none; margin:0; padding:10px 0; font-size:16px; background:none; box-shadow:none}
@@ -484,8 +498,8 @@
     .td-foldtip{color:var(--dim); font-size:12px; font-weight:600; margin:8px 2px 0}
     #wkPomo.wk-pomo{margin:0 0 10px}
 
-    .td-nav{position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:min(520px,100%); background:rgba(247,242,232,.96); backdrop-filter:blur(8px); border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); padding:6px 10px calc(10px + env(safe-area-inset-bottom)); z-index:20}
-    .td-nav button{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:12px; font-weight:800; color:var(--dim); padding:6px; background:none}
+    .td-nav{position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:min(520px,100%); background:rgba(247,242,232,.96); backdrop-filter:blur(8px); border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(5,1fr); padding:6px 10px calc(10px + env(safe-area-inset-bottom)); z-index:20}
+    .td-nav button{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; min-width:0; font-weight:800; color:var(--dim); padding:6px; background:none}
     .td-nav button i{font-size:22px}
     .td-nav button.on{color:var(--accent)}
 
@@ -673,7 +687,7 @@
     <div id="wkMain" class="hidden">
       <!-- TODAY -->
       <div id="wkToday">
-        <div class="td-head"><h1>Today<small id="wkTDate"></small></h1><span class="td-icons"><button type="button" class="td-gear" data-home title="Home screen" aria-label="Home screen"><i class="ph ph-house"></i></button><button type="button" class="td-gear" id="wkGear" title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></span></div>
+        <div class="td-head"><h1>Today<small id="wkTDate"></small></h1><span class="td-icons"><button type="button" class="td-gear td-quick" data-quick="idea" title="Park an idea" aria-label="Park an idea"><i class="ph ph-lightbulb"></i></button><button type="button" class="td-gear td-quick" data-quick="distraction" title="I got distracted" aria-label="I got distracted"><i class="ph ph-lightning"></i></button><button type="button" class="td-gear" data-home title="Home screen" aria-label="Home screen"><i class="ph ph-house"></i></button><button type="button" class="td-gear" id="wkGear" title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></span></div>
         <form class="td-add" id="wkAdd" autocomplete="off">
           <i class="ph ph-plus"></i><input id="wk_title" placeholder="Add a to-do…" aria-label="Add a to-do" maxlength="300">
           <button type="button" class="td-wspick" id="wkAddWs" title="Workstream"></button>
@@ -695,6 +709,24 @@
         </form>
         <input class="wk-search" id="wkLogSearch" type="search" placeholder="Search notes" aria-label="Search notes">
         <div id="wkLogList"></div>
+      </div>
+
+      <!-- IDEAS -->
+      <div id="wkIdeas" class="hidden">
+        <div class="td-head"><h1>Ideas</h1><span class="td-icons"><button type="button" class="td-gear" data-home title="Home screen" aria-label="Home screen"><i class="ph ph-house"></i></button><button type="button" class="td-gear" data-gear title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></span></div>
+        <p class="pg-sub">Park new projects here so they don’t take over today. Explore them later.</p>
+        <form class="td-add" id="wkIdeaAdd" autocomplete="off"><i class="ph ph-lightbulb"></i><input id="wkIdeaIn" placeholder="Park an idea…" maxlength="300" aria-label="New idea"></form>
+        <div class="pg-count" id="wkIdeaCount"></div>
+        <div id="wkIdeaList"></div>
+      </div>
+
+      <!-- DISTRACTIONS -->
+      <div id="wkDistr" class="hidden">
+        <div class="td-head"><h1>Distractions</h1><span class="td-icons"><button type="button" class="td-gear" data-home title="Home screen" aria-label="Home screen"><i class="ph ph-house"></i></button><button type="button" class="td-gear" data-gear title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></span></div>
+        <p class="pg-sub">What pulled you away, and when. Seeing them is the first step to fewer.</p>
+        <form class="td-add" id="wkDistrAdd" autocomplete="off"><i class="ph ph-lightning"></i><input id="wkDistrIn" placeholder="What pulled you away?" maxlength="300" aria-label="New distraction"></form>
+        <div class="pg-count" id="wkDistrCount"></div>
+        <div id="wkDistrList"></div>
       </div>
 
       <!-- PROGRESS -->
@@ -730,6 +762,8 @@
     <nav class="td-nav hidden" id="wkNav" aria-label="Work views">
       <button type="button" data-v="today"><i class="ph ph-sun"></i>Today</button>
       <button type="button" data-v="log"><i class="ph ph-notebook"></i>Notes</button>
+      <button type="button" data-v="ideas"><i class="ph ph-lightbulb"></i>Ideas</button>
+      <button type="button" data-v="distr"><i class="ph ph-lightning"></i>Distractions</button>
       <button type="button" data-v="progress"><i class="ph ph-chart-bar"></i>Progress</button>
     </nav>
   </section>
@@ -801,6 +835,16 @@
   </form>
 </dialog>
 
+<!-- quick capture: park an idea / log a distraction -->
+<dialog id="wkQuick" class="wk-dlg">
+  <form method="dialog" id="wkQuickForm" autocomplete="off">
+    <h2 id="wkQuickTitle"></h2>
+    <p class="wk-dsub" id="wkQuickSub"></p>
+    <input id="wkQuickIn" maxlength="300" style="margin-top:0" aria-label="Write it here">
+    <div class="wk-dfoot"><button class="wk-btn" type="button" id="wkQuickCancel">Cancel</button><button class="wk-btn primary" type="submit">Save</button></div>
+  </form>
+</dialog>
+
 <!-- evening check-in -->
 <dialog id="wkEvening" class="wk-dlg">
   <form method="dialog" id="wkEveForm" autocomplete="off">
@@ -823,7 +867,7 @@
 
 <script>
 const KEY='momentum.v1';
-var WORK_ARRS = ['tasks','entries','reminders','sessions','reviews','streams'], WORK_OBJS = ['pomo','prefs','planned'];   // var: the sync module reads these off window
+var WORK_ARRS = ['tasks','entries','reminders','sessions','reviews','streams','ideas','distractions'], WORK_OBJS = ['pomo','prefs','planned'];   // var: the sync module reads these off window
 let state = load();
 let timer = null, remaining = 0, total = 0, currentId = null;
 let filterMin = 0, mood = null;
@@ -1287,7 +1331,7 @@ const W = () => state.work;
 const subs = t => Array.isArray(t.subtasks) ? t.subtasks : [];
 const workVisible = () => !document.getElementById('work').classList.contains('hidden');
 let view = 'today', editing = null, addWs = null, stepOpen = null, stepEdit = null, fold = '', pickFor = null, forceMorning = false;
-try{ const v = localStorage.getItem('wk.view'); if(['today','log','progress'].includes(v)) view = v; }catch(e){}
+try{ const v = localStorage.getItem('wk.view'); if(['today','log','ideas','distr','progress'].includes(v)) view = v; }catch(e){}
 
 function commit(){ save(); renderWork(); }
 function upsert(t){ t = { ...t, updatedAt: Date.now() }; const ts = W().tasks; const i = ts.findIndex(x => x.id === t.id); if(i >= 0) ts[i] = t; else ts.push(t); commit(); }
@@ -1353,9 +1397,9 @@ window.renderWork = function(){
   if(morning){ renderMorning(); return; }
   q('#wkMorning').dataset.day = '';
   document.querySelectorAll('#wkNav button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
-  [['today', '#wkToday'], ['log', '#wkLog'], ['progress', '#wkProgress']].forEach(([v, p]) => q(p).classList.toggle('hidden', view !== v));
+  [['today', '#wkToday'], ['log', '#wkLog'], ['ideas', '#wkIdeas'], ['distr', '#wkDistr'], ['progress', '#wkProgress']].forEach(([v, p]) => q(p).classList.toggle('hidden', view !== v));
   renderPomoBar(true);
-  if(view === 'today') renderToday(); else if(view === 'log') renderLog(); else renderProgress();
+  if(view === 'today') renderToday(); else if(view === 'log') renderLog(); else if(view === 'ideas') renderIdeas(); else if(view === 'distr') renderDistr(); else renderProgress();
 };
 q('#wkNav').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if(b) wkView(b.dataset.v); });
 
@@ -1931,6 +1975,91 @@ q('#wk_e_notes').addEventListener('click', e => {
   W().entries = W().entries.filter(x => x.id !== id); forget(id); save(); renderEditorNotes();
 });
 
+/* ============ IDEAS + DISTRACTIONS: park it in seconds, get back to the plan ============
+   ideas[] = {id, text, at, taskMade}   distractions[] = {id, text, at, taskId (what you were focusing on)} */
+const fmtAgo = ms => { const k = dayKey(ms), tk = today(); return k === tk ? 'Today' : k === addDays(tk, -1) ? 'Yesterday' : fmtDay(k); };
+let quickKind = '', itemEdit = null;                          // itemEdit = {arr, id}
+function addIdea(text){ const now = Date.now(); W().ideas.push({ id: uid(), text, at: now, taskMade: null, updatedAt: now }); save(); }
+function addDistraction(text){
+  const now = Date.now(), p = W().pomo;
+  W().distractions.push({ id: uid(), text, at: now, taskId: p && p.phase === 'focus' ? p.taskId || null : null, updatedAt: now }); save();
+}
+function openQuick(kind){
+  quickKind = kind;
+  q('#wkQuickTitle').textContent = kind === 'idea' ? 'Park an idea' : 'What pulled you away?';
+  q('#wkQuickSub').textContent = kind === 'idea' ? 'Write it down and get back to today’s plan. It waits in Ideas.' : 'Name it, then get back to what you were doing.';
+  q('#wkQuickIn').placeholder = kind === 'idea' ? 'The idea, in a line' : 'e.g. WhatsApp, a new project idea, someone dropped by';
+  q('#wkQuickIn').value = '';
+  q('#wkQuick').showModal(); setTimeout(() => q('#wkQuickIn').focus(), 30);
+}
+q('#wkQuickForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = q('#wkQuickIn').value.trim(); if(!v){ q('#wkQuickIn').focus(); return; }
+  if(quickKind === 'idea'){ addIdea(v); toast('Idea parked. Back to your list.'); } else { addDistraction(v); toast('Noted. Back to it.'); }
+  q('#wkQuick').close(); if(workVisible()) renderWork();
+});
+q('#wkQuickCancel').addEventListener('click', () => q('#wkQuick').close());
+document.querySelectorAll('#work [data-quick]').forEach(b => b.addEventListener('click', () => openQuick(b.dataset.quick)));
+
+function itemText(arr, it){
+  if(itemEdit && itemEdit.arr === arr && itemEdit.id === it.id) return `<input class="item-in" value="${esc(it.text)}" maxlength="300" aria-label="Edit"><div class="note-help">Enter or click away to save · Esc to cancel</div>`;
+  return `<div class="item-t" data-edit="${esc(it.id)}" title="Click to edit">${esc(it.text)}</div>`;
+}
+function renderIdeas(){
+  const xs = W().ideas.slice().sort((a, b) => b.at - a.at), ws = weekStart(today());
+  q('#wkIdeaCount').textContent = xs.length ? `${xs.length} parked · ${xs.filter(x => dayKey(x.at) >= ws).length} this week` : '';
+  q('#wkIdeaList').innerHTML = xs.length ? xs.map(x => { const t = x.taskMade && W().tasks.find(y => y.id === x.taskMade);
+    return `<div class="pk-item" data-id="${esc(x.id)}"><div class="item-h"><span>${esc(fmtAgo(x.at))}</span><button type="button" class="item-x" data-act="del" title="Delete" aria-label="Delete idea"><i class="ph ph-x"></i></button></div>
+      ${itemText('ideas', x)}
+      <div class="item-a">${t ? `<span class="emade"><i class="ph ph-check"></i> ${t.done ? 'Done as a to-do' : 'A to-do in ' + BUCKETS[planOf(t)]}</span>` : '<button type="button" data-act="todo"><i class="ph ph-arrow-right"></i> Make it a to-do (goes to Later)</button>'}</div></div>`; }).join('')
+    : '<div class="wk-empty"><b>No ideas parked</b>When a new project tempts you, press 💡 on Today, write a line, and carry on.</div>';
+  if(itemEdit && itemEdit.arr === 'ideas'){ const i = q('#wkIdeaList .item-in'); if(i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+}
+function renderDistr(){
+  const xs = W().distractions.slice().sort((a, b) => b.at - a.at), tk = today(), ws = weekStart(tk);
+  const nT = xs.filter(x => dayKey(x.at) === tk).length, nW = xs.filter(x => dayKey(x.at) >= ws).length;
+  q('#wkDistrCount').innerHTML = xs.length ? `<b>${nT}</b> today · <b>${nW}</b> this week` : '';
+  let html = '', last = '';
+  xs.forEach(x => {
+    const k = dayKey(x.at);
+    if(k !== last){ html += `<div class="wk-dayh">${esc(fmtAgo(x.at))} · ${xs.filter(y => dayKey(y.at) === k).length}</div>`; last = k; }
+    const tt = taskTitle(x.taskId);
+    html += `<div class="pk-item" data-id="${esc(x.id)}"><div class="item-h"><span>${esc(fmtTime(x.at))}${tt ? ` · while on “${esc(tt)}”` : ''}</span><button type="button" class="item-x" data-act="del" title="Delete" aria-label="Delete"><i class="ph ph-x"></i></button></div>${itemText('distractions', x)}</div>`;
+  });
+  q('#wkDistrList').innerHTML = html || '<div class="wk-empty"><b>Nothing logged</b>When something pulls you away, press ⚡ on Today and name it. Seeing them is the first step to fewer.</div>';
+  if(itemEdit && itemEdit.arr === 'distractions'){ const i = q('#wkDistrList .item-in'); if(i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+}
+function listHandlers(sel, arr, rerender){
+  const el = q(sel);
+  el.addEventListener('click', e => {
+    const row = e.target.closest('.pk-item'); if(!row) return;
+    const it = W()[arr].find(x => x.id === row.dataset.id); if(!it) return;
+    const a = (e.target.closest('[data-act]') || {}).dataset;
+    if(e.target.closest('[data-edit]')){ itemEdit = { arr, id: it.id }; rerender(); return; }
+    if(a && a.act === 'del'){ if(!confirm('Delete this?')) return; W()[arr] = W()[arr].filter(x => x.id !== it.id); forget(it.id); save(); rerender(); return; }
+    if(a && a.act === 'todo'){
+      const t = newTask(it.text.slice(0, 300), 'later', null); W().tasks.push(t);
+      W()[arr] = W()[arr].map(x => x.id === it.id ? { ...x, taskMade: t.id, updatedAt: Date.now() } : x); save(); rerender();
+      toast('Added to Later. Bring it into Today when it’s time.');
+    }
+  });
+  el.addEventListener('keydown', e => {
+    if(!e.target.classList.contains('item-in')) return;
+    if(e.key === 'Enter'){ e.preventDefault(); e.target.blur(); }
+    if(e.key === 'Escape'){ e.preventDefault(); e.target.dataset.cancel = '1'; e.target.blur(); }
+  });
+  el.addEventListener('focusout', e => {
+    if(!e.target.classList.contains('item-in') || !itemEdit) return;
+    const id = itemEdit.id, v = e.target.value.trim(); itemEdit = null;
+    if(e.target.dataset.cancel !== '1' && v){ const it = W()[arr].find(x => x.id === id); if(it && v !== it.text){ W()[arr] = W()[arr].map(x => x.id === id ? { ...x, text: v, updatedAt: Date.now() } : x); save(); } }
+    rerender();
+  });
+}
+listHandlers('#wkIdeaList', 'ideas', renderIdeas);
+listHandlers('#wkDistrList', 'distractions', renderDistr);
+q('#wkIdeaAdd').addEventListener('submit', e => { e.preventDefault(); const v = q('#wkIdeaIn').value.trim(); if(!v) return; addIdea(v); q('#wkIdeaIn').value = ''; renderIdeas(); q('#wkIdeaIn').focus(); });
+q('#wkDistrAdd').addEventListener('submit', e => { e.preventDefault(); const v = q('#wkDistrIn').value.trim(); if(!v) return; addDistraction(v); q('#wkDistrIn').value = ''; renderDistr(); q('#wkDistrIn').focus(); });
+
 /* notification clicks (from the service worker) */
 if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => {
   const tag = e.data && e.data.tag; if(!tag) return;
@@ -2008,8 +2137,8 @@ function renderProgress(){
     <div class="wk-tile"><div class="l">This week</div><div class="v">${wk.done}<small>of ${wk.planned} planned</small></div><div class="s">${wk.carriedIn ? wk.carriedIn + ' carried from last week · ' : ''}${a.thisWeek.length} done in all</div></div>
     <div class="wk-tile"><div class="l">Focus today</div><div class="v">${a.focusToday ? fmtMin(a.focusToday) : '0<small>min</small>'}</div><div class="s">${wk.focus ? fmtMin(wk.focus) + ' this week' : 'Start a focus round to track it'}</div></div>
     <div class="wk-tile"><div class="l">Streak</div><div class="v">${a.streak}<small>${a.streak === 1 ? 'day' : 'days'}</small></div><div class="s">${a.streak && !a.todayCount ? 'Finish one today to keep it' : a.streak ? 'Days in a row with a task done' : 'Finish a task to start one'}</div></div>
-    <div class="wk-tile"><div class="l">Notes this week</div><div class="v">${W().entries.filter(e => dayKey(e.at) >= weekStart(today())).length}</div><div class="s">${W().entries.length} in all</div></div>
-    <div class="wk-tile"><div class="l">On time</div><div class="v">${onTimePct == null ? '–' : onTimePct + '<small>%</small>'}</div><div class="s">${a.withDue.length ? a.onTime.length + ' of ' + a.withDue.length + ' dated tasks' : 'No dated tasks finished yet'}</div></div>`;
+    <div class="wk-tile"><div class="l">Distractions</div><div class="v">${W().distractions.filter(x => dayKey(x.at) >= weekStart(today())).length}<small>this week</small></div><div class="s">${W().distractions.filter(x => dayKey(x.at) === today()).length} today</div></div>
+    <div class="wk-tile"><div class="l">Ideas parked</div><div class="v">${W().ideas.filter(x => dayKey(x.at) >= weekStart(today())).length}<small>this week</small></div><div class="s">${W().ideas.filter(x => !x.taskMade).length} still waiting</div></div>`;
   const rowsH = a.hist.filter((h, i) => i === 0 || h.planned || h.allDone || h.focus);
   q('#wkHist').innerHTML = `<div class="wk-tbl"><table><thead><tr><th>Week of</th><th class="n">Planned</th><th class="n">Done</th><th class="n">Carried on</th><th class="n">Focus</th></tr></thead><tbody>${rowsH.map((h, i) =>
     `<tr><td>${i === 0 ? 'This week' : esc(fmtShort(h.w))}</td><td class="n">${h.planned || '–'}</td><td class="n">${h.planned ? h.done : '–'}${h.allDone > h.done ? ` <span style="color:var(--dim)">+${h.allDone - h.done}</span>` : ''}</td><td class="n">${i === 0 ? '–' : h.carriedOn || '–'}</td><td class="n">${h.focus ? fmtMin(h.focus) : '–'}</td></tr>`).join('')}</tbody></table>
