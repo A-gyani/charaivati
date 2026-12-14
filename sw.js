@@ -1,5 +1,5 @@
 // Momentum service worker — offline-first cache of the app shell.
-const CACHE = 'charaivati-v24';
+const CACHE = 'charaivati-v25';
 const SHELL = ['index.html', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e => {
@@ -46,8 +46,9 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
-      for (const c of cs) { if ('focus' in c) return c.focus(); }
-      return self.clients.openWindow('./#work');
+      const tag = e.notification.tag || '';
+      for (const c of cs) { if ('focus' in c) { c.postMessage({ tag }); return c.focus(); } }
+      return self.clients.openWindow(tag === 'nudge-evening' ? './#evening' : './#work');
     })
   );
 });

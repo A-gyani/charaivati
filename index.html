@@ -377,6 +377,99 @@
     .wk-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff; width:auto; padding:11px 16px; font-size:14px; box-shadow:none}
     .wk-btn.danger{background:none; border-color:transparent; color:#e5736b}
     @media (prefers-reduced-motion:reduce){ .wk-tip,.wk-check,.wk-task{transition:none} }
+    /* ============ simple Today (Dec 2026) ============ */
+    #work .wk-morning{display:flex; flex-direction:column; min-height:calc(100vh - 60px); padding-top:18px}
+    .wk-morning .hello{color:var(--dim); font-weight:700; font-size:15px}
+    .wk-morning h1{font-family:'Baloo 2','Nunito',sans-serif; font-size:32px; line-height:1.15; margin:6px 0 16px; font-weight:800}
+    .wk-morning textarea{min-height:200px; border-radius:18px; padding:16px; font-size:17px; line-height:1.7; box-shadow:var(--shadow); margin:0}
+    .wk-morning textarea:focus{outline:none; border-color:var(--accent2)}
+    .wk-morning .tip{color:var(--dim); font-size:13px; font-weight:600; margin:8px 4px 0}
+    .wk-morning .carry{margin-top:20px}
+    .wk-morning .carry h3{font-size:12px; color:var(--dim); text-transform:uppercase; letter-spacing:.6px; margin:0 0 6px; font-weight:800}
+    .wk-morning .carry label{display:flex; align-items:center; gap:10px; padding:8px 2px; font-weight:700; font-size:15px; cursor:pointer}
+    .wk-morning .carry input{width:20px; height:20px; margin:0; flex:0 0 auto; accent-color:var(--accent)}
+    .wk-morning .carry label span:first-of-type{flex:0 1 auto}
+    .wk-morning .start{margin-top:auto; padding-top:24px; display:flex; flex-direction:column; gap:8px}
+    .wk-morning .start button{width:100%; background:var(--accent); color:#fff; padding:17px; border-radius:16px; font-size:17px; font-weight:800; box-shadow:0 8px 20px rgba(30,135,120,.28)}
+    .wk-morning .start .skip{background:none; color:var(--dim); box-shadow:none; padding:8px; font-size:14px; font-weight:700}
+
+    .td-head{display:flex; justify-content:space-between; align-items:center; margin-top:4px}
+    .td-head h1{margin:0; font-family:'Baloo 2','Nunito',sans-serif; font-size:28px; font-weight:800}
+    .td-head h1 small{font-family:'Nunito',sans-serif; font-size:15px; color:var(--dim); font-weight:700; margin-left:6px}
+    .td-gear{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:var(--dim); font-size:21px; background:none; padding:0}
+    .td-gear:hover{background:var(--card2); color:var(--accent)}
+    .td-add{display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:5px 6px 5px 14px; margin:14px 0 12px; box-shadow:var(--shadow)}
+    .td-add>i{color:var(--accent); font-size:18px}
+    .td-add input{flex:1; min-width:0; border:none; margin:0; padding:10px 0; font-size:16px; background:none; box-shadow:none}
+    .td-add input:focus{outline:none}
+    .td-wspick{border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 10px; font-size:12px; font-weight:800; color:var(--dim); display:flex; align-items:center; gap:5px; white-space:nowrap; max-width:42%; overflow:hidden}
+    .td-wspick span{overflow:hidden; text-overflow:ellipsis}
+    .td-wspick.set{color:var(--txt)}
+    .ws-dot{width:9px; height:9px; border-radius:50%; background:var(--c); display:inline-block; flex:0 0 auto}
+
+    .td{border-bottom:1px solid var(--line); padding:4px 0}
+    .td-row{display:flex; align-items:center; gap:10px; padding:8px 2px}
+    .td-c{width:24px; height:24px; border-radius:50%; border:2px solid #d9cfbd; background:var(--card); flex:0 0 auto; display:grid; place-items:center; padding:0}
+    .td-c svg,.st-c svg{width:13px; height:13px; stroke:#fff; fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; opacity:0}
+    .td-c:hover{border-color:var(--accent2)}
+    .td.done .td-c{background:var(--accent2); border-color:var(--accent2)} .td.done .td-c svg{opacity:1}
+    .td-t{flex:1; min-width:0; text-align:left; background:none; padding:0; font-size:16px; font-weight:700; line-height:1.35; overflow-wrap:anywhere; color:var(--txt)}
+    .td.done .td-t{color:var(--dim); text-decoration:line-through; font-weight:600}
+    .td-live{color:var(--accent2); font-size:15px}
+    .td-n{font-size:12px; font-weight:800; color:var(--dim); white-space:nowrap}
+    .td-hov{display:flex; gap:2px}
+    .td-hov button{color:var(--accent); font-size:19px; padding:2px 3px; background:none; line-height:1}
+    .td-ws{display:flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--dim); white-space:nowrap; background:none; padding:2px 2px; max-width:36%; overflow:hidden}
+    .td-ws span{overflow:hidden; text-overflow:ellipsis}
+    .td-ws.empty{font-size:16px}
+    @media (hover:hover){
+      .td-hov{opacity:0; transition:opacity .15s}
+      .td-ws.empty{opacity:0; transition:opacity .15s}
+      .td:hover .td-hov, .td:focus-within .td-hov, .td:hover .td-ws.empty, .td:focus-within .td-ws.empty{opacity:1}
+    }
+    .td.leaving{transition:opacity .3s, transform .3s; opacity:0; transform:translateX(14px)}
+    .td-steps{margin:0 0 6px 36px}
+    .st{display:flex; align-items:flex-start; gap:9px; padding:4px 0; font-size:14px; font-weight:600; line-height:1.35}
+    .st-c{width:18px; height:18px; border-radius:50%; border:2px solid #d9cfbd; background:var(--card); flex:0 0 auto; display:grid; place-items:center; padding:0; margin-top:1px}
+    .st-c svg{width:10px; height:10px}
+    .st.done .st-c{background:var(--accent2); border-color:var(--accent2)} .st.done .st-c svg{opacity:1}
+    .st.done span{color:var(--dim); text-decoration:line-through}
+    .st-add{margin:0 0 8px 36px}
+    .st-add input{margin:0; padding:8px 11px; font-size:14px; border-radius:10px}
+    .td-empty{color:var(--dim); font-weight:600; text-align:center; padding:24px 0; font-size:15px}
+    .td-count{color:var(--dim); font-size:13px; font-weight:700; text-align:center; margin-top:12px}
+    .td-folds{display:flex; gap:10px; margin-top:18px}
+    .td-folds button{flex:1; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 13px; font-weight:800; font-size:14px; color:var(--txt); display:flex; justify-content:space-between; align-items:center}
+    .td-folds button.on{border-color:var(--accent2)}
+    .td-folds span{color:var(--dim); font-weight:700; display:flex; gap:4px; align-items:center}
+    #wkFoldList{margin-top:6px}
+    .td.compact .td-t{font-size:15px; font-weight:600}
+    .td-pull{border:1px solid var(--line); background:var(--card2); color:var(--dim); border-radius:999px; padding:5px 10px; font-size:12px; font-weight:800; white-space:nowrap; display:flex; gap:4px; align-items:center}
+    .td-pull:hover{border-color:#f6dca8; background:#fff3d6; color:#a86f12}
+    .td-foldtip{color:var(--dim); font-size:12px; font-weight:600; margin:8px 2px 0}
+    #wkPomo.wk-pomo{margin:0 0 10px}
+
+    .td-nav{position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:min(520px,100%); background:rgba(247,242,232,.96); backdrop-filter:blur(8px); border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); padding:6px 10px calc(10px + env(safe-area-inset-bottom)); z-index:20}
+    .td-nav button{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:12px; font-weight:800; color:var(--dim); padding:6px; background:none}
+    .td-nav button i{font-size:22px}
+    .td-nav button.on{color:var(--accent)}
+
+    .wk-picklist{display:flex; flex-direction:column}
+    .wk-picklist button{display:flex; align-items:center; gap:10px; padding:12px 6px; border-bottom:1px solid var(--line); font-weight:700; font-size:15px; text-align:left; background:none; border-radius:8px}
+    .wk-picklist button.on{background:var(--card2)}
+    .ws-edit{display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--line)}
+    .ws-edit input{margin:0; padding:8px 10px; font-size:14px; flex:1; min-width:0}
+    .ws-edit .nm{flex:1; font-weight:700; color:var(--dim)}
+    .ws-col{width:22px; height:22px; border-radius:50%; background:var(--c); padding:0; flex:0 0 auto; border:2px solid #fff; box-shadow:0 0 0 1px var(--line)}
+    .ws-arch{color:var(--dim); font-size:16px; padding:4px 6px; background:none; font-weight:700}
+    .ws-arch:hover{color:var(--accent)}
+    .wk-arch,.wk-more2{margin-top:12px}
+    .wk-arch summary,.wk-more2 summary{cursor:pointer; font-size:13px; font-weight:800; color:var(--accent); padding:6px 0}
+    .wk-nudge small{color:var(--dim); font-weight:600}
+    .wk-setlinks{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; font-size:13px; color:var(--dim)}
+    .wk-setlinks button{background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-weight:800; font-size:13px; color:var(--accent); display:flex; gap:5px; align-items:center}
+    .wk-setlinks a{color:var(--dim)}
+
     /* one-page task list: Today, This week, folded Later / Done today */
     .wk-sec{margin:18px 0 8px}
     .wk-sec h3{margin:0; font-size:15px; font-weight:800; display:flex; align-items:center; gap:6px}
@@ -529,87 +622,85 @@
     <div id="listBody"></div>
   </section>
 
-  <!-- ============ WORK — to-do + progress tracker (synced with everything else) ============ -->
+  <!-- ============ WORK — simple daily to-do list (synced with everything else) ============ -->
   <section id="work" class="hidden">
-    <button class="back" onclick="show('home')"><i class="ph ph-arrow-left"></i>back</button>
-    <div class="wk-head">
-      <h1>Work</h1>
-      <button class="wk-iconBtn" id="wkBell" type="button" aria-label="Reminders and focus settings" title="Reminders and focus settings"><i class="ph ph-bell"></i><span id="wkBellN"></span></button>
-    </div>
-    <button class="wk-goal empty" id="wkGoal" title="Tap to set the one goal this tracks">What are you working towards? <i class="ph ph-pencil-simple"></i></button>
 
-    <div class="wk-pomo idle" id="wkPomo"></div>
-
-    <div class="wk-tabs" role="tablist" aria-label="Work views">
-      <button class="wk-tab on" id="wkTabTasks" role="tab" aria-selected="true" onclick="wkView('tasks')"><i class="ph ph-check-square"></i>Tasks</button>
-      <button class="wk-tab" id="wkTabLog" role="tab" aria-selected="false" onclick="wkView('log')"><i class="ph ph-notebook"></i>Log</button>
-      <button class="wk-tab" id="wkTabProgress" role="tab" aria-selected="false" onclick="wkView('progress')"><i class="ph ph-chart-bar"></i>Progress</button>
+    <!-- morning question: first open of each day -->
+    <div id="wkMorning" class="wk-morning hidden">
+      <div class="hello" id="wkMDate"></div>
+      <h1>What will you do today?</h1>
+      <textarea id="wkMText" placeholder="One to-do per line…&#10;- start a line with a dash to make it a step" aria-label="Today's to-dos"></textarea>
+      <div class="tip">A line starting with “-” becomes a step of the to-do above it.</div>
+      <div class="carry" id="wkCarry"></div>
+      <div class="start"><button type="button" id="wkStart">Start my day</button><button type="button" class="skip" id="wkSkip">Skip for now</button></div>
     </div>
 
-    <div id="wkTasks">
-      <form class="wk-composer" id="wkComposer" autocomplete="off">
-        <div class="wk-row">
-          <input id="wk_title" placeholder="Add to Today" aria-label="Task title" required>
-          <button class="wk-addBtn" type="submit">Add</button>
+    <div id="wkMain" class="hidden">
+      <!-- TODAY -->
+      <div id="wkToday">
+        <div class="td-head"><h1>Today<small id="wkTDate"></small></h1><button type="button" class="td-gear" id="wkGear" title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></div>
+        <form class="td-add" id="wkAdd" autocomplete="off">
+          <i class="ph ph-plus"></i><input id="wk_title" placeholder="Add a to-do…" aria-label="Add a to-do" maxlength="300">
+          <button type="button" class="td-wspick" id="wkAddWs" title="Workstream"></button>
+        </form>
+        <div class="wk-pomo hidden" id="wkPomo"></div>
+        <div id="wkList"></div>
+        <div class="td-count" id="wkCount"></div>
+        <div class="td-folds" id="wkFolds"></div>
+        <div id="wkFoldList"></div>
+      </div>
+
+      <!-- LOG -->
+      <div id="wkLog" class="hidden">
+        <div class="td-head"><h1>Log</h1><button type="button" class="td-gear" data-gear title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></div>
+        <form class="wk-composer" id="wkLogForm" autocomplete="off">
+          <textarea id="wk_log_text" rows="2" maxlength="4000" placeholder="Progress, a thought, an idea, a blocker…" aria-label="Log entry"></textarea>
+          <div class="wk-tags" id="wkLogTags" role="radiogroup" aria-label="Kind of entry"></div>
+          <div class="wk-log-row">
+            <select id="wk_log_ws" aria-label="Workstream"><option value="">No workstream</option></select>
+            <button class="wk-addBtn" type="submit">Save</button>
+          </div>
+        </form>
+        <div class="wk-filters" id="wkLogFilters"></div>
+        <input class="wk-search" id="wkLogSearch" type="search" placeholder="Search the log" aria-label="Search the log">
+        <div id="wkLogList"></div>
+      </div>
+
+      <!-- PROGRESS -->
+      <div id="wkProgress" class="hidden">
+        <div class="td-head"><h1>Progress</h1><button type="button" class="td-gear" data-gear title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></div>
+        <div class="wk-panel wk-notes hidden" id="wkNotes"></div>
+        <div class="wk-tiles" id="wkTiles"></div>
+        <div class="wk-panel">
+          <div class="wk-ph"><h2>By workstream</h2><p>Done this month and still open</p></div>
+          <div class="wk-cats" id="wkCatsChart"></div>
+          <div class="wk-legend"><span><i style="background:var(--accent2)"></i>Done this month</span><span><i style="background:var(--line)"></i>Open</span></div>
         </div>
-        <div class="wk-opts hidden" id="wkOpts">
-          <div><label for="wk_cat">Category</label><input id="wk_cat" list="wkCats" placeholder="e.g. Reports"></div>
-          <div><label for="wk_pri">Priority</label><select id="wk_pri"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div>
-          <div><label for="wk_due">Due</label><input id="wk_due" type="date"></div>
-          <div><label for="wk_est">Estimate (min)</label><input id="wk_est" type="number" min="1" placeholder="30"></div>
+        <div class="wk-panel">
+          <div class="wk-ph"><h2>Week by week</h2><p>What you planned, finished and carried on</p></div>
+          <div id="wkHist"></div>
         </div>
-        <button class="wk-more" type="button" id="wkMore" aria-expanded="false"><i class="ph ph-caret-down" id="wkMoreCaret"></i>Category, priority, due date, estimate</button>
-        <datalist id="wkCats"></datalist>
-      </form>
-
-      <div class="wk-filters" id="wkFilters">
-        <button type="button" class="chip on" data-f="todo">To do<span class="n" id="wkNTodo"></span></button>
-        <button type="button" class="chip" data-f="done">Done<span class="n" id="wkNDone"></span></button>
-        <select id="wkCatFilter" aria-label="Filter by category"><option value="">All categories</option></select>
-      </div>
-      <div id="wkList"></div>
-    </div>
-
-    <div id="wkLog" class="hidden">
-      <form class="wk-composer" id="wkLogForm" autocomplete="off">
-        <textarea id="wk_log_text" rows="2" maxlength="4000" placeholder="What's happening? Progress, a thought, an idea, a blocker…" aria-label="Log entry"></textarea>
-        <div class="wk-tags" id="wkLogTags" role="radiogroup" aria-label="Kind of entry"></div>
-        <div class="wk-log-row">
-          <select id="wk_log_task" aria-label="Link to a task"><option value="">No task</option></select>
-          <button class="wk-addBtn" type="submit">Log</button>
+        <div class="wk-panel">
+          <div class="wk-ph"><h2>To-dos done per day</h2><p>Last 30 days</p></div>
+          <div class="wk-chart" id="wkChartDays"></div>
+          <details class="wk-tbl"><summary>Show as table</summary><div id="wkTblDays"></div></details>
         </div>
-      </form>
-      <div class="wk-filters" id="wkLogFilters"></div>
-      <input class="wk-search" id="wkLogSearch" type="search" placeholder="Search the log" aria-label="Search the log">
-      <div id="wkLogList"></div>
+        <div class="wk-panel">
+          <div class="wk-ph"><h2>Your working week</h2><p>Avg done per weekday, last 8 weeks</p></div>
+          <div class="wk-chart" id="wkChartWeek"></div>
+        </div>
+        <div class="wk-panel">
+          <div class="wk-ph"><h2>The numbers</h2><p>All time unless noted</p></div>
+          <dl class="wk-figs" id="wkFigs"></dl>
+        </div>
+      </div>
     </div>
 
-    <div id="wkProgress" class="hidden">
-      <div class="wk-panel wk-notes hidden" id="wkNotes"></div>
-      <div class="wk-tiles" id="wkTiles"></div>
-      <div class="wk-panel">
-        <div class="wk-ph"><h2>Week by week</h2><p>What you planned, finished and carried on</p></div>
-        <div id="wkHist"></div>
-      </div>
-      <div class="wk-panel">
-        <div class="wk-ph"><h2>Tasks done per day</h2><p>Last 30 days</p></div>
-        <div class="wk-chart" id="wkChartDays"></div>
-        <details class="wk-tbl"><summary>Show as table</summary><div id="wkTblDays"></div></details>
-      </div>
-      <div class="wk-panel">
-        <div class="wk-ph"><h2>Your working week</h2><p>Avg done per weekday, last 8 weeks</p></div>
-        <div class="wk-chart" id="wkChartWeek"></div>
-      </div>
-      <div class="wk-panel">
-        <div class="wk-ph"><h2>By category</h2><p>Done and still open</p></div>
-        <div class="wk-cats" id="wkCatsChart"></div>
-        <div class="wk-legend"><span><i style="background:var(--accent2)"></i>Done</span><span><i style="background:var(--line)"></i>Open</span></div>
-      </div>
-      <div class="wk-panel">
-        <div class="wk-ph"><h2>The numbers</h2><p>All time unless noted</p></div>
-        <dl class="wk-figs" id="wkFigs"></dl>
-      </div>
-    </div>
+    <nav class="td-nav hidden" id="wkNav" aria-label="Work views">
+      <button type="button" data-v="today"><i class="ph ph-sun"></i>Today</button>
+      <button type="button" data-v="log"><i class="ph ph-notebook"></i>Log</button>
+      <button type="button" data-v="progress"><i class="ph ph-chart-bar"></i>Progress</button>
+    </nav>
   </section>
 
 </div>
@@ -625,20 +716,18 @@
 
 <div class="toast" id="toast"></div>
 
-<!-- work task editor -->
-<dialog id="wkEditor">
-  <form method="dialog" id="wkEditForm">
-    <h2>Edit task</h2>
-    <input id="wk_e_title" aria-label="Task title" required style="margin-top:0">
+<!-- to-do editor -->
+<dialog id="wkEditor" class="wk-dlg">
+  <form method="dialog" id="wkEditForm" autocomplete="off">
+    <h2>Edit to-do</h2>
+    <input id="wk_e_title" aria-label="To-do" required style="margin-top:0" maxlength="300">
     <div class="wk-opts">
-      <div><label for="wk_e_cat">Category</label><input id="wk_e_cat" list="wkCats"></div>
-      <div><label for="wk_e_pri">Priority</label><select id="wk_e_pri"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
-      <div><label for="wk_e_due">Due</label><input id="wk_e_due" type="date"></div>
-      <div><label for="wk_e_est">Estimate (min)</label><input id="wk_e_est" type="number" min="1"></div>
-      <div><label for="wk_e_plan">Plan for</label><select id="wk_e_plan"><option value="today">Today</option><option value="week">This week</option><option value="later">Later</option></select></div>
+      <div><label for="wk_e_ws">Workstream</label><select id="wk_e_ws"></select></div>
+      <div><label for="wk_e_plan">When</label><select id="wk_e_plan"><option value="today">Today</option><option value="week">This week</option><option value="later">Later</option></select></div>
+      <div><label for="wk_e_due">Due date</label><input id="wk_e_due" type="date"></div>
       <div><label for="wk_e_rem">Remind me</label><input id="wk_e_rem" type="datetime-local"></div>
     </div>
-    <label class="wk-elabel" for="wk_e_subs">Steps</label>
+    <label class="wk-elabel">Steps</label>
     <div id="wk_e_subs"></div>
     <button class="wk-eadd" type="button" id="wk_e_addsub"><i class="ph ph-plus"></i> add a step</button>
     <div class="wk-dfoot">
@@ -648,21 +737,43 @@
   </form>
 </dialog>
 
-<!-- reminders, daily nudges, focus timer lengths -->
-<dialog id="wkRemind" class="wk-dlg">
-  <form method="dialog" id="wkRemForm" autocomplete="off">
-    <h2>Reminders &amp; focus</h2>
+<!-- workstream picker -->
+<dialog id="wkPick" class="wk-dlg">
+  <form method="dialog" autocomplete="off">
+    <h2>Workstream</h2>
+    <div id="wkPickList" class="wk-picklist"></div>
+    <div class="wk-row" style="margin-top:10px"><input id="wkPickNew" placeholder="New workstream" maxlength="60" style="margin-top:0"><button class="wk-addBtn" type="button" id="wkPickAdd">Add</button></div>
+  </form>
+</dialog>
+
+<!-- settings: reminders, workstreams, focus timer -->
+<dialog id="wkSettings" class="wk-dlg">
+  <form method="dialog" id="wkSetForm" autocomplete="off">
+    <h2>Settings</h2>
     <div class="wk-notif" id="wkNotif"></div>
-    <label class="wk-elabel" for="wk_r_text">New reminder</label>
-    <input id="wk_r_text" placeholder="e.g. Call accounts" maxlength="200" style="margin-top:0">
-    <div class="wk-row" style="margin-top:6px"><input id="wk_r_when" type="datetime-local" aria-label="When" style="margin-top:0"><button class="wk-addBtn" type="button" id="wk_r_add">Add</button></div>
-    <label class="wk-elabel">Coming up</label>
-    <div id="wkRemList"></div>
-    <label class="wk-elabel">Daily nudges</label>
+    <label class="wk-elabel">Daily reminders</label>
     <div id="wkNudges"></div>
-    <label class="wk-elabel">Focus timer (minutes)</label>
-    <div class="wk-opts" id="wkPomoSet"></div>
-    <div class="wk-dfoot"><span></span><button class="wk-btn primary" type="submit">Close</button></div>
+    <label class="wk-elabel">Workstreams</label>
+    <div id="wkStreams"></div>
+    <div class="wk-row" style="margin-top:8px"><input id="wkNewStream" placeholder="New workstream name" maxlength="60" style="margin-top:0"><button class="wk-addBtn" type="button" id="wkAddStream">Add</button></div>
+    <details class="wk-more2"><summary>One-off reminders</summary>
+      <input id="wk_r_text" placeholder="e.g. Call accounts" maxlength="200">
+      <div class="wk-row" style="margin-top:6px"><input id="wk_r_when" type="datetime-local" aria-label="When" style="margin-top:0"><button class="wk-addBtn" type="button" id="wk_r_add">Add</button></div>
+      <div id="wkRemList"></div>
+    </details>
+    <details class="wk-more2"><summary>Focus timer (minutes)</summary><div class="wk-opts" id="wkPomoSet"></div></details>
+    <div class="wk-setlinks"><button type="button" id="wkGoHome"><i class="ph ph-house"></i> Home screen</button><span id="wkSyncState"></span></div>
+    <div class="wk-dfoot"><span></span><button class="wk-btn primary" type="submit">Done</button></div>
+  </form>
+</dialog>
+
+<!-- evening check-in -->
+<dialog id="wkEvening" class="wk-dlg">
+  <form method="dialog" id="wkEveForm" autocomplete="off">
+    <h2>How did today go?</h2>
+    <p class="wk-dsub" id="wkEveSub"></p>
+    <textarea id="wk_eve_text" rows="4" maxlength="4000" placeholder="What moved, what got stuck…" aria-label="How did today go?" style="margin-top:0"></textarea>
+    <div class="wk-dfoot"><button class="wk-btn" type="button" id="wk_eve_skip">Skip</button><button class="wk-btn primary" type="submit">Save to log</button></div>
   </form>
 </dialog>
 
@@ -678,7 +789,7 @@
 
 <script>
 const KEY='momentum.v1';
-var WORK_ARRS = ['tasks','entries','reminders','sessions','reviews'], WORK_OBJS = ['pomo','prefs','planned'];   // var: the sync module reads these off window
+var WORK_ARRS = ['tasks','entries','reminders','sessions','reviews','streams'], WORK_OBJS = ['pomo','prefs','planned'];   // var: the sync module reads these off window
 let state = load();
 let timer = null, remaining = 0, total = 0, currentId = null;
 let filterMin = 0, mood = null;
@@ -1113,8 +1224,8 @@ if('serviceWorker' in navigator){
 }
 </script>
 
-<!-- ============ WORK — to-do + progress analytics. Lives in state.work = {goal, tasks},
-     synced inside the same users/{uid} doc. Never touched by "give me one" or the bifurcate job. ============ -->
+<!-- ============ WORK — simple daily to-do list + log + progress. Lives in state.work, synced inside the same
+     users/{uid} doc. Never touched by "give me one" or the bifurcate job. ============ -->
 <script>
 (function(){
 const q = s => document.querySelector(s);
@@ -1127,20 +1238,23 @@ const dowMon = k => (fromKey(k).getDay()+6)%7;             // 0 = Monday
 const weekStart = k => addDays(k, -dowMon(k));
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const LDAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const fmtDay = k => { const d = fromKey(k); return DAYS[dowMon(k)]+' '+d.getDate()+' '+MONTHS[d.getMonth()]; };
 const fmtShort = k => { const d = fromKey(k); return d.getDate()+' '+MONTHS[d.getMonth()]; };
 const fmtMin = m => { if(!m) return ''; const h = Math.floor(m/60), r = m%60; return h ? (r ? h+'h '+r+'m' : h+'h') : m+'m'; };
 const fmtHours = h => h == null ? '–' : h < 1 ? Math.round(h*60)+' min' : h < 48 ? (Math.round(h*10)/10)+' h' : (Math.round(h/24*10)/10)+' days';
+const fmtTime = ms => new Date(ms).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+const fmtWhen = ms => { const k = dayKey(ms), tk = today(); return (k === tk ? '' : k === addDays(tk, 1) ? 'Tomorrow ' : fmtDay(k) + ', ') + fmtTime(ms); };
+const toLocalInput = ms => { const d = new Date(ms); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes()); };
 const PRI = { high:0, medium:1, low:2 };
-
-let view = 'tasks', filter = 'todo', cat = '', editing = null;
-const expanded = new Set();                                   // task ids showing their steps
-const subs = t => Array.isArray(t.subtasks) ? t.subtasks : [];
-try{ const v = localStorage.getItem('wk.view'); if(['tasks','log','progress'].includes(v)) view = v;
-     const f = localStorage.getItem('wk.filter'); if(f === 'done') filter = f; }catch(e){}
+const CHECK = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 
 const W = () => state.work;
+const subs = t => Array.isArray(t.subtasks) ? t.subtasks : [];
 const workVisible = () => !document.getElementById('work').classList.contains('hidden');
+let view = 'today', editing = null, addWs = null, stepOpen = null, fold = '', pickFor = null, forceMorning = false;
+try{ const v = localStorage.getItem('wk.view'); if(['today','log','progress'].includes(v)) view = v; }catch(e){}
+
 function commit(){ save(); renderWork(); }
 function upsert(t){ t = { ...t, updatedAt: Date.now() }; const ts = W().tasks; const i = ts.findIndex(x => x.id === t.id); if(i >= 0) ts[i] = t; else ts.push(t); commit(); }
 function remove(id){
@@ -1149,15 +1263,27 @@ function remove(id){
   W().reminders = W().reminders.filter(r => r.taskId !== id);
   commit();
 }
-const fmtTime = ms => new Date(ms).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
-const fmtWhen = ms => { const k = dayKey(ms), tk = today(); return (k === tk ? '' : k === addDays(tk, 1) ? 'Tomorrow ' : fmtDay(k) + ', ') + fmtTime(ms); };
-const toLocalInput = ms => { const d = new Date(ms); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes()); };
+function newTask(title, p, ws, steps){
+  return withPlan({ id: uid(), title, ws: ws || null, category: '', priority: 'medium', due: null, estimate: null, done: false,
+    createdAt: new Date().toISOString(), completedAt: null, subtasks: (steps || []).map(s => ({ id: uid(), title: s, done: false, doneAt: null })), updatedAt: Date.now() }, p);
+}
 
-/* ----- planning: every open task sits in Today, This week or Later.
-   days[] / weeks[] record each day / week (Monday key) the task was planned for,
+/* ----- workstreams: your own list, as many as you like ----- */
+const COLORS = ['#1e8778','#4a6bb8','#b0508a','#a86f12','#d2694a','#6a4fb0','#2aa392','#7a8b3a','#c0392b','#5d6d7e'];
+const streams = () => W().streams.filter(s => !s.archived).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+const streamOf = id => id ? W().streams.find(s => s.id === id) || null : null;
+const dot = c => `<span class="ws-dot" style="--c:${esc(c)}"></span>`;
+function addStream(name){
+  const used = W().streams.length, s = { id: uid(), name, color: COLORS[used % COLORS.length], archived: false, createdAt: Date.now(), updatedAt: Date.now() };
+  W().streams.push(s); save(); return s;
+}
+function updStream(id, ch){ W().streams = W().streams.map(s => s.id === id ? { ...s, ...ch, updatedAt: Date.now() } : s); save(); }
+
+/* ----- planning: every open to-do sits in Today, This week or Later.
+   days[] / weeks[] record each day / week (Monday key) it was planned for,
    which is what "planned vs done" and "carried over" are counted from. ----- */
 const BUCKETS = { today:'Today', week:'This week', later:'Later' };
-const planOf = t => t.plan || 'week';                         // tasks from before planning existed start in This week
+const planOf = t => t.plan || 'week';
 function withPlan(t, p){
   const tk = today(), ws = weekStart(tk);
   let days = Array.isArray(t.days) ? t.days.slice() : [], weeks = Array.isArray(t.weeks) ? t.weeks.slice() : [];
@@ -1165,7 +1291,6 @@ function withPlan(t, p){
   else { days = days.filter(d => d !== tk); if(p === 'later') weeks = weeks.filter(w => w !== ws); else if(weeks[weeks.length-1] !== ws) weeks.push(ws); }
   return { ...t, plan: p, days, weeks };
 }
-/* a new day / week: whatever is still open in Today or This week is carried into it */
 function rollover(){
   const tk = today(), ws = weekStart(tk); let n = 0;
   W().tasks = W().tasks.map(t => {
@@ -1180,209 +1305,175 @@ function rollover(){
   return n > 0;
 }
 window.__wkRollover = rollover;
+function markPlanned(){ const tk = today(); W().planned = { ...(W().planned || {}), day: tk, week: weekStart(tk), at: Date.now() }; }
 
-/* ----- entry points used by the rest of the app ----- */
+/* ----- entry points ----- */
 window.openWork = function(){ show('work'); renderWork(); };
-window.wkView = function(v){ view = v; try{ localStorage.setItem('wk.view', v); }catch(e){} renderWork(); };
+window.wkView = function(v){ view = v; try{ localStorage.setItem('wk.view', v); }catch(e){} renderWork(); window.scrollTo(0, 0); };
 window.renderWork = function(){
   rollover();
-  renderGoal(); renderPomoBar(true); renderBell();
-  [['tasks', '#wkTabTasks', '#wkTasks'], ['log', '#wkTabLog', '#wkLog'], ['progress', '#wkTabProgress', '#wkProgress']].forEach(([v, tab, pane]) => {
-    q(tab).classList.toggle('on', view === v); q(tab).setAttribute('aria-selected', String(view === v)); q(pane).classList.toggle('hidden', view !== v);
-  });
-  if(view === 'tasks') renderList(); else if(view === 'log') renderLog(); else renderProgress();
+  const morning = forceMorning || (W().planned || {}).day !== today();
+  q('#wkMorning').classList.toggle('hidden', !morning);
+  q('#wkMain').classList.toggle('hidden', morning);
+  q('#wkNav').classList.toggle('hidden', morning);
+  if(morning){ renderMorning(); return; }
+  q('#wkMorning').dataset.day = '';
+  document.querySelectorAll('#wkNav button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+  [['today', '#wkToday'], ['log', '#wkLog'], ['progress', '#wkProgress']].forEach(([v, p]) => q(p).classList.toggle('hidden', view !== v));
+  renderPomoBar(true);
+  if(view === 'today') renderToday(); else if(view === 'log') renderLog(); else renderProgress();
 };
+q('#wkNav').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if(b) wkView(b.dataset.v); });
 
-/* ----- goal line ----- */
-function renderGoal(){
-  const g = (W().goal || '').trim(), b = q('#wkGoal');
-  b.innerHTML = (g ? esc(g) : 'What are you working towards?') + ' <i class="ph ph-pencil-simple"></i>';
-  b.classList.toggle('empty', !g);
+/* ============ MORNING: "What will you do today?" ============ */
+function renderMorning(){
+  const el = q('#wkMorning'), tk = today();
+  if(el.dataset.day === tk) return;                      // already showing: don't wipe what's being typed
+  el.dataset.day = tk;
+  const h = new Date().getHours(), d = new Date();
+  q('#wkMDate').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ' · ' + LDAYS[dowMon(tk)] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
+  q('#wkMText').value = '';
+  const left = W().tasks.filter(t => !t.done && planOf(t) === 'today');
+  q('#wkCarry').innerHTML = left.length ? '<h3>Still open from before</h3>' + left.map(t => { const s = streamOf(t.ws);
+    return `<label><input type="checkbox" checked data-id="${esc(t.id)}"><span>${esc(t.title)}</span>${s ? dot(s.color) : ''}</label>`; }).join('')
+    + '<p class="tip">Untick what you don’t want today; it moves to This week.</p>' : '';
+  setTimeout(() => { if(!el.classList.contains('hidden')) q('#wkMText').focus(); }, 60);
 }
-q('#wkGoal').addEventListener('click', () => {
-  const b = q('#wkGoal'), input = document.createElement('input');
-  input.className = 'wk-goalInput'; input.id = 'wkGoalInput'; input.value = W().goal || ''; input.maxLength = 120;
-  input.placeholder = 'e.g. Ship the district health dashboard'; input.setAttribute('aria-label', 'Your goal');
-  b.classList.add('hidden'); b.insertAdjacentElement('afterend', input); input.focus();
-  let done = false;
-  const finish = ok => { if(done) return; done = true; const v = input.value.trim(); input.remove(); b.classList.remove('hidden');
-    if(ok && v !== (W().goal || '')){ W().goal = v; W().goalAt = Date.now(); commit(); } else renderGoal(); };
-  input.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); finish(true); } if(e.key === 'Escape') finish(false); });
-  input.addEventListener('blur', () => finish(true));
+function parseLines(text){
+  const out = [];
+  text.split(/\r?\n/).forEach(raw => {
+    const l = raw.trim(); if(!l) return;
+    const m = l.match(/^[-*•–]\s*(.*)$/);
+    if(m && out.length){ if(m[1].trim()) out[out.length-1].steps.push(m[1].trim()); }
+    else out.push({ title: (m ? m[1] : l).trim(), steps: [] });
+  });
+  return out.filter(x => x.title);
+}
+q('#wkStart').addEventListener('click', () => {
+  const items = parseLines(q('#wkMText').value);
+  document.querySelectorAll('#wkCarry input[type=checkbox]').forEach(c => {
+    if(c.checked) return;
+    const i = W().tasks.findIndex(x => x.id === c.dataset.id);
+    if(i >= 0) W().tasks[i] = { ...withPlan(W().tasks[i], 'week'), updatedAt: Date.now() };
+  });
+  items.forEach(it => W().tasks.push(newTask(it.title, 'today', null, it.steps)));
+  markPlanned(); forceMorning = false; view = 'today';
+  commit();
+  if(items.length) toast(items.length + (items.length === 1 ? ' to-do' : ' to-dos') + ' for today');
+  if('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
 });
+q('#wkSkip').addEventListener('click', () => { markPlanned(); forceMorning = false; commit(); });
 
-/* ----- composer: adds to the section you're looking at ----- */
-q('#wkMore').addEventListener('click', e => {
-  const open = q('#wkOpts').classList.contains('hidden');
-  q('#wkOpts').classList.toggle('hidden', !open);
-  e.currentTarget.setAttribute('aria-expanded', String(open));
-  q('#wkMoreCaret').className = open ? 'ph ph-caret-up' : 'ph ph-caret-down';
-});
-q('#wkComposer').addEventListener('submit', e => {
-  e.preventDefault();
-  const title = q('#wk_title').value.trim(); if(!title){ toast('Give it a title'); return; }
-  const est = parseInt(q('#wk_est').value, 10);
-  if(filter === 'done') setFilter('todo');
-  markPlanned();
-  const t = withPlan({ id: uid(), title, category: q('#wk_cat').value.trim(), priority: q('#wk_pri').value, due: q('#wk_due').value || null,
-    estimate: est > 0 ? est : null, done: false, createdAt: new Date().toISOString(), completedAt: null }, 'today');
-  upsert(t);
-  q('#wk_title').value = ''; q('#wk_est').value = ''; q('#wk_title').focus();
-  toast('Added to Today');
-});
-
-/* ----- views: "todo" (one page: Today, This week, Later) or "done" (history) ----- */
-function setFilter(f){ filter = f; try{ localStorage.setItem('wk.filter', f); }catch(e){} }
-q('#wkFilters').addEventListener('click', e => { const b = e.target.closest('.chip'); if(b){ setFilter(b.dataset.f); renderList(); } });
-q('#wkCatFilter').addEventListener('change', e => { cat = e.target.value; renderList(); });
-
-/* ----- list ----- */
-function sortOpen(a, b){
-  const tk = today(), ao = !!(a.due && a.due < tk), bo = !!(b.due && b.due < tk);
-  if(ao !== bo) return ao ? -1 : 1;
-  if((a.due || '') !== (b.due || '')){ if(!a.due) return 1; if(!b.due) return -1; return a.due < b.due ? -1 : 1; }
-  if(PRI[a.priority] !== PRI[b.priority]) return PRI[a.priority] - PRI[b.priority];
-  return a.createdAt < b.createdAt ? -1 : 1;
+/* ============ TODAY ============ */
+const byCreated = (a, b) => (a.createdAt || '') < (b.createdAt || '') ? -1 : 1;
+function renderAddWs(){
+  const s = streamOf(addWs);
+  q('#wkAddWs').innerHTML = s ? dot(s.color) + '<span>' + esc(s.name) + '</span>' : '<i class="ph ph-tag"></i>';
+  q('#wkAddWs').classList.toggle('set', !!s);
 }
-const byDoneDesc = (a, b) => (b.completedAt || '') < (a.completedAt || '') ? -1 : 1;
-function dueChip(t){
-  if(!t.due || t.done) return '';
-  const tk = today();
-  if(t.due < tk){ const n = Math.round((fromKey(tk) - fromKey(t.due))/864e5); return `<span class="over">Overdue ${n}d</span>`; }
-  if(t.due === tk) return `<span class="today">Due today</span>`;
-  if(t.due === addDays(tk, 1)) return `<span>Due tomorrow</span>`;
-  return `<span>Due ${esc(fmtDay(t.due))}</span>`;
-}
-function carryChip(t){
-  if(t.done) return '';
-  const tk = today(), ws = weekStart(tk), p = planOf(t);
-  if(p === 'today'){ const n = (t.days || []).filter(d => d < tk).length; if(n) return `<span class="carry"><i class="ph ph-arrow-bend-down-right"></i> Carried over${n > 1 ? ' ×' + n : ''}</span>`; }
-  if(p === 'week'){ const n = (t.weeks || []).filter(w => w < ws).length; if(n) return `<span class="carry"><i class="ph ph-arrow-bend-down-right"></i> From last week${n > 1 ? ' ×' + n : ''}</span>`; }
-  return '';
-}
-function focusByTask(){ const m = {}; W().sessions.forEach(s => { if(s.taskId) m[s.taskId] = (m[s.taskId] || 0) + (s.min || 0); }); return m; }
-const openSecs = new Set();                                   // which folded sections (later, done today) are open
-function renderList(){
-  const tk = today(), all = W().tasks, inCat = x => !cat || (x.category || '') === cat;
-  const open = all.filter(x => !x.done);
-  q('#wkNTodo').textContent = open.length || '';
-  q('#wkNDone').textContent = all.filter(x => x.done).length || '';
-  document.querySelectorAll('#wkFilters .chip').forEach(b => b.classList.toggle('on', b.dataset.f === filter));
-
-  const cats = [...new Set(all.map(x => x.category).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-  if(cat && !cats.includes(cat)) cat = '';
-  q('#wkCats').innerHTML = cats.map(c => `<option value="${esc(c)}">`).join('');
-  q('#wkCatFilter').innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option value="${esc(c)}"${c === cat ? ' selected' : ''}>${esc(c)}</option>`).join('');
-
-  const list = q('#wkList'), fm = focusByTask();
-  if(filter === 'done'){
-    const ds = all.filter(x => x.done && inCat(x)).sort(byDoneDesc);
-    list.innerHTML = ds.length ? ds.map(x => taskHTML(x, fm)).join('') : '<div class="wk-empty"><b>Nothing finished yet</b>Ticked-off tasks are kept here, so Progress can count them.</div>';
-    return;
-  }
-  const by = b => open.filter(x => inCat(x) && planOf(x) === b).sort(sortOpen);
-  const tdy = by('today'), wk = by('week'), later = by('later');
-  const doneToday = all.filter(x => x.done && inCat(x) && x.completedAt && dayKey(x.completedAt) === tk).sort(byDoneDesc);
-  const head = (icon, label, n, sub) => `<div class="wk-sec"><h3><i class="ph ${icon}"></i> ${label}${n ? ` <span>${n}</span>` : ''}</h3>${sub ? `<p>${sub}</p>` : ''}</div>`;
-  const fold = (key, icon, label, items, hint) => items.length ? `<details class="wk-fold" data-sec="${key}"${openSecs.has(key) ? ' open' : ''}><summary><i class="ph ${icon}"></i> ${label} <span>${items.length}</span><i class="ph ph-caret-down car"></i></summary>${hint ? `<p class="wk-hint">${hint}</p>` : ''}${items.map(x => taskHTML(x, fm)).join('')}</details>` : '';
-  let html = head('ph-sun', 'Today', tdy.length, '');
-  html += tdy.length ? tdy.map(x => taskHTML(x, fm)).join('')
-    : `<div class="wk-hint-box">${doneToday.length ? 'All done for today.' : 'Nothing for today yet.'} ${wk.length ? 'Press <b><i class="ph ph-sun"></i> Today</b> on a task below to bring it up here.' : 'Add a task above.'}</div>`;
-  html += head('ph-calendar-blank', 'This week', wk.length, '');
-  html += wk.length ? wk.map(x => taskHTML(x, fm)).join('') : '<div class="wk-hint-box">Nothing else this week.</div>';
-  html += fold('later', 'ph-tray', 'Later', later, 'Tasks parked for after this week.');
-  html += fold('done', 'ph-check-circle', 'Done today', doneToday, '');
-  list.innerHTML = html;
-}
-function taskHTML(x, fm){
-  const r = taskReminder(x.id), p = W().pomo, focusing = p && p.phase === 'focus' && p.taskId === x.id, pl = planOf(x);
-  return `
-    <div class="wk-task${x.done ? ' done' : ''}" data-id="${esc(x.id)}" data-p="${esc(x.priority || 'medium')}">
-      <button type="button" class="wk-check" aria-label="${x.done ? 'Mark as not done' : 'Mark done'}" title="${x.done ? 'Mark as not done' : 'Mark done'}" aria-pressed="${x.done}"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button>
-      <div class="wk-body">
-        <button type="button" class="wk-title" title="Edit" aria-label="Edit task: ${esc(x.title)}">${esc(x.title)}</button>
-        <div class="wk-meta">
-          ${carryChip(x)}
-          ${x.category ? `<span class="cat">${esc(x.category)}</span>` : ''}
-          ${x.priority === 'high' ? '<span>High priority</span>' : ''}
-          ${dueChip(x)}
-          ${r && !x.done ? `<span><i class="ph ph-bell"></i> ${esc(fmtWhen(r.when))}</span>` : ''}
-          ${x.estimate || fm[x.id] ? `<span class="plain">${fm[x.id] ? '<i class="ph ph-timer"></i> ' + fmtMin(fm[x.id]) + (x.estimate ? ' of ' + fmtMin(x.estimate) : ' focused') : fmtMin(x.estimate)}</span>` : ''}
-          ${x.done && x.completedAt ? `<span class="plain">Done ${esc(fmtDay(dayKey(x.completedAt)))}</span>` : ''}
-          ${stepsChip(x)}
-        </div>
-        ${subs(x).length && !expanded.has(x.id) ? `<div class="wk-subbar"><i style="width:${subs(x).filter(s => s.done).length / subs(x).length * 100}%"></i></div>` : ''}
-        ${renderSubs(x)}
-        <div class="wk-acts">
-          ${x.done ? '' : focusing ? '<span class="now"><i class="ph-fill ph-timer"></i> Focusing</span>' : '<button type="button" data-act="focus"><i class="ph ph-play"></i> Focus</button>'}
-          ${x.done ? '' : pl === 'later' ? '<button type="button" data-move="week"><i class="ph ph-calendar-blank"></i> This week</button>' : '<button type="button" data-move="later"><i class="ph ph-tray"></i> Later</button>'}
-          <button type="button" data-act="del" class="del2"><i class="ph ph-trash"></i> Delete</button>
-        </div>
-      </div>
-      ${x.done ? '' : `<button type="button" class="wk-sun${pl === 'today' ? ' on' : ''}" data-act="today" aria-pressed="${pl === 'today'}" title="${pl === 'today' ? 'Move back to This week' : 'Do it today'}"><i class="ph${pl === 'today' ? '-fill' : ''} ph-sun"></i> Today</button>`}
-    </div>`;
-}
-function stepsChip(x){
-  const ss = subs(x), open = expanded.has(x.id);
-  if(ss.length) return `<button type="button" class="steps" data-act="toggle" aria-expanded="${open}">${ss.filter(s => s.done).length}/${ss.length} steps <i class="ph ph-caret-${open ? 'up' : 'down'}"></i></button>`;
-  return '';
-}
-function renderSubs(x){
-  if(!expanded.has(x.id)) return '';
-  return `<div class="wk-sub">
-    ${subs(x).map(s => `<div class="wk-subrow${s.done ? ' done' : ''}" data-sid="${esc(s.id)}">
-      <button type="button" class="wk-subcheck" aria-label="${s.done ? 'Mark step as not done' : 'Mark step done'}" aria-pressed="${!!s.done}"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button>
-      <span class="wk-subtitle">${esc(s.title)}</span>
-    </div>`).join('')}
-    <form class="wk-subadd" autocomplete="off"><input placeholder="Add a step" aria-label="New step" maxlength="200"><button type="submit">Add</button></form>
+function rowHTML(t, opts){
+  const s = streamOf(t.ws), ss = subs(t), nd = ss.filter(x => x.done).length, p = W().pomo;
+  const focusing = p && p.phase === 'focus' && p.taskId === t.id;
+  const compact = opts && opts.compact;
+  return `<div class="td${t.done ? ' done' : ''}${compact ? ' compact' : ''}" data-id="${esc(t.id)}">
+    <div class="td-row">
+      <button type="button" class="td-c" data-a="tick" aria-label="${t.done ? 'Mark not done' : 'Mark done'}" title="${t.done ? 'Mark not done' : 'Done'}">${CHECK}</button>
+      <button type="button" class="td-t" data-a="edit" title="Edit">${esc(t.title)}${focusing ? ' <i class="ph-fill ph-timer td-live" title="Focusing"></i>' : ''}</button>
+      ${ss.length && !compact ? `<span class="td-n">${nd} of ${ss.length}</span>` : ''}
+      ${t.done || compact ? '' : `<span class="td-hov"><button type="button" data-a="focus" title="Focus ${getPrefs().pomo.focus} min" aria-label="Focus"><i class="ph-fill ph-play-circle"></i></button><button type="button" data-a="addstep" title="Add a step" aria-label="Add a step"><i class="ph ph-list-plus"></i></button></span>`}
+      <button type="button" class="td-ws${s ? '' : ' empty'}" data-a="ws" title="Workstream">${s ? dot(s.color) + '<span>' + esc(s.name) + '</span>' : '<i class="ph ph-tag"></i>'}</button>
+      ${compact ? `<button type="button" class="td-pull" data-a="pull" title="Do it today"><i class="ph ph-sun"></i> Today</button>` : ''}
+    </div>
+    ${ss.length && !t.done && !compact ? `<div class="td-steps">${ss.map(x => `<div class="st${x.done ? ' done' : ''}" data-sid="${esc(x.id)}"><button type="button" class="st-c" data-a="step" aria-label="${x.done ? 'Mark step not done' : 'Mark step done'}">${CHECK}</button><span>${esc(x.title)}</span></div>`).join('')}</div>` : ''}
+    ${stepOpen === t.id && !t.done ? `<form class="st-add" data-a="stepform"><input placeholder="Add a step, press Enter" maxlength="200" aria-label="New step"></form>` : ''}
   </div>`;
 }
-function markPlanned(){ const tk = today(); W().planned = { ...(W().planned || {}), day: tk, week: weekStart(tk), at: Date.now() }; }
-q('#wkList').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('details[data-sec]'); if(d){ if(d.open) openSecs.add(d.dataset.sec); else openSecs.delete(d.dataset.sec); } }, true);
-q('#wkList').addEventListener('click', e => {
-  const row = e.target.closest('.wk-task'); if(!row) return;
+function renderToday(){
+  const tk = today(), all = W().tasks, d = new Date();
+  q('#wkTDate').textContent = ' ' + DAYS[dowMon(tk)] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
+  renderAddWs();
+  const open = all.filter(t => !t.done && planOf(t) === 'today').sort(byCreated);
+  const doneT = all.filter(t => t.done && t.completedAt && dayKey(t.completedAt) === tk).sort((a, b) => (a.completedAt < b.completedAt ? -1 : 1));
+  q('#wkList').innerHTML = open.length || doneT.length ? open.map(t => rowHTML(t)).join('') + doneT.map(t => rowHTML(t)).join('')
+    : '<div class="td-empty">Nothing for today yet. Add a to-do above.</div>';
+  const total = open.length + doneT.length;
+  q('#wkCount').textContent = doneT.length ? `${doneT.length} of ${total} done` + (open.length ? '' : ' — all clear') : '';
+  const wk = all.filter(t => !t.done && planOf(t) === 'week').sort(byCreated), lt = all.filter(t => !t.done && planOf(t) === 'later').sort(byCreated);
+  q('#wkFolds').innerHTML = `<button type="button" data-fold="week" class="${fold === 'week' ? 'on' : ''}">This week <span>${wk.length} <i class="ph ph-caret-${fold === 'week' ? 'up' : 'down'}"></i></span></button>
+    <button type="button" data-fold="later" class="${fold === 'later' ? 'on' : ''}">Later <span>${lt.length} <i class="ph ph-caret-${fold === 'later' ? 'up' : 'down'}"></i></span></button>`;
+  const fl = fold === 'week' ? wk : fold === 'later' ? lt : null;
+  q('#wkFoldList').innerHTML = fl ? (fl.length ? fl.map(t => rowHTML(t, { compact: true })).join('') : `<div class="td-empty">Nothing in ${BUCKETS[fold]}.</div>`)
+    + `<p class="td-foldtip">Click <b>Today</b> to bring one into today. Open a to-do to move it elsewhere.</p>` : '';
+  if(stepOpen){ const inp = q(`.td[data-id="${stepOpen}"] .st-add input`); if(inp) inp.focus(); }
+}
+q('#wkFolds').addEventListener('click', e => { const b = e.target.closest('[data-fold]'); if(b){ fold = fold === b.dataset.fold ? '' : b.dataset.fold; renderToday(); } });
+q('#wkAdd').addEventListener('submit', e => {
+  e.preventDefault();
+  const title = q('#wk_title').value.trim(); if(!title) return;
+  if((W().planned || {}).day !== today()) markPlanned();
+  upsert(newTask(title, 'today', addWs));
+  q('#wk_title').value = ''; q('#wk_title').focus();
+});
+q('#wkAddWs').addEventListener('click', () => openPicker(null));
+function onListClick(e){
+  const row = e.target.closest('.td'); if(!row) return;
   const t = W().tasks.find(x => x.id === row.dataset.id); if(!t) return;
-  const mv = e.target.closest('[data-move]'), act = (e.target.closest('[data-act]') || {}).dataset;
-  if(e.target.closest('.wk-check')){
+  const a = (e.target.closest('[data-a]') || {}).dataset; const act = a && a.a;
+  if(act === 'tick'){
     const done = !t.done, now = new Date().toISOString();
-    const subtasks = done ? subs(t).map(s => s.done ? s : { ...s, done: true, doneAt: now }) : subs(t);
-    if(done){ row.classList.add('done', 'leaving'); toast('Done. Nice one.'); setTimeout(() => upsert({ ...t, done, completedAt: now, subtasks }), 380); }
-    else upsert({ ...t, done, completedAt: null, subtasks });
-  } else if(mv){
-    upsert(withPlan(t, mv.dataset.move)); toast('Moved to ' + BUCKETS[mv.dataset.move]);
-  } else if(act && act.act === 'today'){
-    const to = planOf(t) === 'today' ? 'week' : 'today';
-    if(to === 'today') markPlanned();
-    upsert(withPlan(t, to));
-  } else if(act && act.act === 'focus'){
-    pomoStart(t.id);
-  } else if(act && act.act === 'del'){
-    if(confirm('Delete “' + t.title + '”? This can’t be undone.')){ remove(t.id); toast('Deleted'); }
-  } else if(act && act.act === 'toggle'){
-    if(expanded.has(t.id)) expanded.delete(t.id); else expanded.add(t.id);
-    renderList();
-  } else if(e.target.closest('.wk-subcheck')){
-    const sid = e.target.closest('.wk-subrow').dataset.sid;
+    if(done){ row.classList.add('done', 'leaving'); if(stepOpen === t.id) stepOpen = null;
+      setTimeout(() => upsert({ ...t, done: true, completedAt: now, subtasks: subs(t).map(s => s.done ? s : { ...s, done: true, doneAt: now }) }), 330); }
+    else upsert({ ...withPlan(t, 'today'), done: false, completedAt: null });
+  } else if(act === 'step'){
+    const sid = e.target.closest('[data-sid]').dataset.sid;
     const subtasks = subs(t).map(s => s.id === sid ? { ...s, done: !s.done, doneAt: !s.done ? new Date().toISOString() : null } : s);
     upsert({ ...t, subtasks });
-    if(!t.done && subtasks.length && subtasks.every(s => s.done)) toast('All steps done — tick the task when you’re ready');
-  } else if(e.target.closest('.wk-title')) openEditor(t);
-});
+    if(subtasks.length && subtasks.every(s => s.done)) toast('All steps done — tick the to-do when you’re ready');
+  } else if(act === 'addstep'){ stepOpen = stepOpen === t.id ? null : t.id; renderToday(); }
+  else if(act === 'focus'){ pomoStart(t.id); }
+  else if(act === 'ws'){ openPicker(t.id); }
+  else if(act === 'pull'){ if((W().planned || {}).day !== today()) markPlanned(); upsert(withPlan(t, 'today')); toast('Moved to Today'); }
+  else if(act === 'edit'){ openEditor(t); }
+}
+q('#wkList').addEventListener('click', onListClick);
+q('#wkFoldList').addEventListener('click', onListClick);
 q('#wkList').addEventListener('submit', e => {
-  const form = e.target.closest('.wk-subadd'); if(!form) return;
+  const f = e.target.closest('.st-add'); if(!f) return;
   e.preventDefault();
-  const row = form.closest('.wk-task'), t = W().tasks.find(x => x.id === row.dataset.id); if(!t) return;
-  const title = form.querySelector('input').value.trim(); if(!title) return;
+  const t = W().tasks.find(x => x.id === f.closest('.td').dataset.id); if(!t) return;
+  const title = f.querySelector('input').value.trim(); if(!title){ stepOpen = null; renderToday(); return; }
   upsert({ ...t, subtasks: [...subs(t), { id: uid(), title, done: false, doneAt: null }] });
-  const inp = q(`.wk-task[data-id="${t.id}"] .wk-subadd input`); if(inp) inp.focus();
 });
+q('#wkList').addEventListener('keydown', e => { if(e.key === 'Escape' && e.target.closest('.st-add')){ stepOpen = null; renderToday(); } });
+
+/* ----- workstream picker ----- */
+function openPicker(taskId){
+  pickFor = taskId;
+  const cur = taskId ? (W().tasks.find(x => x.id === taskId) || {}).ws : addWs;
+  q('#wkPickList').innerHTML = `<button type="button" data-ws="" class="${cur ? '' : 'on'}">${dot('#d9cfbd')}None</button>`
+    + streams().map(s => `<button type="button" data-ws="${esc(s.id)}" class="${cur === s.id ? 'on' : ''}">${dot(s.color)}${esc(s.name)}</button>`).join('')
+    + (streams().length ? '' : '<p class="wk-dsub" style="margin:8px 0 0">No workstreams yet. Add one below.</p>');
+  q('#wkPickNew').value = '';
+  q('#wkPick').showModal();
+}
+function pickStream(id){
+  if(pickFor){ const t = W().tasks.find(x => x.id === pickFor); if(t) upsert({ ...t, ws: id || null }); }
+  else { addWs = id || null; renderAddWs(); }
+  q('#wkPick').close();
+}
+q('#wkPickList').addEventListener('click', e => { const b = e.target.closest('[data-ws]'); if(b) pickStream(b.dataset.ws); });
+q('#wkPickAdd').addEventListener('click', () => { const v = q('#wkPickNew').value.trim(); if(!v){ q('#wkPickNew').focus(); return; } pickStream(addStream(v).id); });
+q('#wkPickNew').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); q('#wkPickAdd').click(); } });
+q('#wkPick').addEventListener('click', e => { if(e.target === q('#wkPick')) q('#wkPick').close(); });
 
 /* ----- editor ----- */
+function streamOptions(sel){ return '<option value="">No workstream</option>' + streams().concat(sel && streamOf(sel) && streamOf(sel).archived ? [streamOf(sel)] : [])
+  .map(s => `<option value="${esc(s.id)}"${s.id === sel ? ' selected' : ''}>${esc(s.name)}</option>`).join(''); }
 function openEditor(t){
   editing = t;
-  q('#wk_e_title').value = t.title; q('#wk_e_cat').value = t.category || ''; q('#wk_e_pri').value = t.priority || 'medium';
-  q('#wk_e_due').value = t.due || ''; q('#wk_e_est').value = t.estimate || '';
+  q('#wk_e_title').value = t.title; q('#wk_e_ws').innerHTML = streamOptions(t.ws);
   q('#wk_e_plan').value = planOf(t); q('#wk_e_plan').disabled = !!t.done;
+  q('#wk_e_due').value = t.due || '';
   const r = taskReminder(t.id); q('#wk_e_rem').value = r ? toLocalInput(r.when) : '';
   q('#wk_e_subs').innerHTML = '';
   subs(t).forEach(s => addEditRow(s));
@@ -1402,10 +1493,9 @@ q('#wk_e_cancel').addEventListener('click', () => q('#wkEditor').close());
 q('#wkEditForm').addEventListener('submit', e => {
   e.preventDefault(); if(!editing) return;
   const title = q('#wk_e_title').value.trim(); if(!title) return;
-  const est = parseInt(q('#wk_e_est').value, 10);
   const subtasks = [...document.querySelectorAll('#wk_e_subs .wk-erow')].map(r => ({
     id: r.dataset.sid || uid(), title: r.querySelector('input').value.trim(), done: !!r.dataset.done, doneAt: r.dataset.doneAt || null })).filter(x => x.title);
-  let t = { ...editing, title, category: q('#wk_e_cat').value.trim(), priority: q('#wk_e_pri').value, due: q('#wk_e_due').value || null, estimate: est > 0 ? est : null, subtasks };
+  let t = { ...editing, title, ws: q('#wk_e_ws').value || null, due: q('#wk_e_due').value || null, subtasks };
   const p = q('#wk_e_plan').value;
   if(!editing.done && p !== planOf(editing)) t = withPlan(t, p);
   setTaskReminder(editing.id, q('#wk_e_rem').value);
@@ -1413,18 +1503,18 @@ q('#wkEditForm').addEventListener('submit', e => {
   q('#wkEditor').close();
 });
 q('#wk_e_delete').addEventListener('click', () => {
-  if(!editing) return; const id = editing.id; q('#wkEditor').close(); remove(id); toast('Deleted');
+  if(!editing) return;
+  if(!confirm('Delete “' + editing.title + '”? This can’t be undone.')) return;
+  const id = editing.id; q('#wkEditor').close(); remove(id); toast('Deleted');
 });
 
-/* ============ REMINDERS + DAILY NUDGES ============
-   reminders[] = {id, text, taskId, when(ms), fired, firedAt}. Every open copy of the app
-   checks them; the first to fire one marks it fired, and that syncs to the others. */
+/* ============ SETTINGS, REMINDERS ============ */
 const DEF_PREFS = { pomo: { focus:25, short:5, long:15, every:4 },
-  nudges: { day: { on:false, time:'09:30' }, week: { on:false, time:'09:30' }, log: { on:false, time:'18:30' } } };
+  nudges: { morning: { on:true, time:'10:00' }, evening: { on:true, time:'18:30' } } };
 function getPrefs(){
   const p = W().prefs || {}, n = p.nudges || {};
   return { pomo: { ...DEF_PREFS.pomo, ...(p.pomo || {}) },
-    nudges: { day: { ...DEF_PREFS.nudges.day, ...(n.day || {}) }, week: { ...DEF_PREFS.nudges.week, ...(n.week || {}) }, log: { ...DEF_PREFS.nudges.log, ...(n.log || {}) } } };
+    nudges: { morning: { ...DEF_PREFS.nudges.morning, ...(n.morning || {}) }, evening: { ...DEF_PREFS.nudges.evening, ...(n.evening || {}) } } };
 }
 function setPrefs(ch){ const p = getPrefs(); W().prefs = { pomo: { ...p.pomo, ...(ch.pomo || {}) }, nudges: { ...p.nudges, ...(ch.nudges || {}) }, at: Date.now() }; save(); }
 const taskReminder = id => W().reminders.find(r => r.taskId === id && !r.fired);
@@ -1438,17 +1528,17 @@ function setTaskReminder(id, val){
 async function notify(title, body, tag){
   try{ playChime(); }catch(e){}
   if(!('Notification' in window) || Notification.permission !== 'granted'){ toast(title + (body ? ' — ' + body : '')); return; }
-  const opts = { body: body || '', tag: tag || 'charaivati', icon: 'icon.svg', badge: 'icon.svg', renotify: true };
+  const opts = { body: body || '', tag: tag || 'charaivati', icon: 'icon.svg', badge: 'icon.svg', renotify: true, requireInteraction: /^nudge/.test(tag || '') };
   try{ const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if(reg){ await reg.showNotification(title, opts); return; } }catch(e){}
   try{ new Notification(title, opts); }catch(e){ toast(title); }
 }
 function checkReminders(){
   const now = Date.now(); let ch = false; const keep = [];
   W().reminders.forEach(r => {
-    if(r.fired && (r.firedAt || 0) < now - 30*864e5){ forget(r.id); ch = true; return; }   // tidy up a month after
+    if(r.fired && (r.firedAt || 0) < now - 30*864e5){ forget(r.id); ch = true; return; }
     if(!r.fired && r.when <= now){
       const t = r.taskId ? W().tasks.find(x => x.id === r.taskId) : null;
-      if(now - r.when < 6*36e5 && !(t && t.done)) notify('Reminder', t ? t.title : r.text, 'rem-' + r.id);   // skip ones missed by hours
+      if(now - r.when < 6*36e5 && !(t && t.done)) notify('Reminder', t ? t.title : r.text, 'rem-' + r.id);
       r = { ...r, fired: true, firedAt: now, updatedAt: now }; ch = true;
     }
     keep.push(r);
@@ -1458,19 +1548,14 @@ function checkReminders(){
 }
 const toMin = s => { const [h, m] = String(s || '0:0').split(':').map(Number); return (h || 0)*60 + (m || 0); };
 function checkNudges(){
-  const n = getPrefs().nudges, now = new Date(), tk = today(), ws = weekStart(tk), pl = W().planned || {};
+  const n = getPrefs().nudges, now = new Date(), tk = today(), pl = W().planned || {};
   let seen = {}; try{ seen = JSON.parse(localStorage.getItem('wk.nudged')) || {}; }catch(e){}
   const hm = now.getHours()*60 + now.getMinutes();
-  const due = k => n[k].on && seen[k] !== tk && hm >= toMin(n[k].time) && hm < toMin(n[k].time) + 12*60;
-  const fire = (k, title, body) => { seen[k] = tk; try{ localStorage.setItem('wk.nudged', JSON.stringify(seen)); }catch(e){} notify(title, body, 'nudge-' + k); };
-  if(due('week') && pl.week !== ws) fire('week', 'Plan your week', 'Pick what you’ll take on this week.');
-  if(due('day') && pl.day !== tk) fire('day', 'Plan your day', 'Pull today’s tasks in from This week.');
-  if(due('log') && !W().entries.some(e => dayKey(e.at) === tk && toMin(fmt24(e.at)) >= toMin(n.log.time) - 60))
-    fire('log', 'Log your day', 'A line or two: progress, ideas, anything that blocked you.');
+  const due = k => n[k].on && seen[k] !== tk && hm >= toMin(n[k].time) && hm < toMin(n[k].time) + 8*60;
+  const mark = k => { seen[k] = tk; try{ localStorage.setItem('wk.nudged', JSON.stringify(seen)); }catch(e){} };
+  if(due('morning') && pl.day !== tk){ mark('morning'); notify('What will you do today?', 'Your list for today is still empty. Click to write it.', 'nudge-morning'); if(workVisible()) renderWork(); }
+  if(due('evening') && pl.day === tk){ mark('evening'); notify('How did today go?', 'A line or two for your log.', 'nudge-evening'); openEvening(); }
 }
-const fmt24 = ms => { const d = new Date(ms); return d.getHours() + ':' + d.getMinutes(); };
-
-function renderBell(){ const n = W().reminders.filter(r => !r.fired).length; q('#wkBellN').textContent = n || ''; }
 function renderNotif(){
   const el = q('#wkNotif');
   if(!('Notification' in window)){ el.className = 'wk-notif'; el.innerHTML = 'This browser can’t show notifications, so reminders appear inside the app.'; return; }
@@ -1478,43 +1563,41 @@ function renderNotif(){
   el.className = 'wk-notif' + (p === 'granted' ? ' on' : '');
   el.innerHTML = p === 'granted' ? '<span><i class="ph ph-bell-ringing"></i> Notifications are on</span>'
     : p === 'denied' ? '<span>Notifications are blocked. Allow them for this site in the browser’s site settings.</span>'
-    : '<span>Turn on notifications so reminders pop up even when the app is in the background.</span><button type="button" id="wkNotifOn">Turn on</button>';
+    : '<span>Turn on notifications so the reminders reach you.</span><button type="button" id="wkNotifOn">Turn on</button>';
   const b = q('#wkNotifOn'); if(b) b.addEventListener('click', () => Notification.requestPermission().then(renderNotif));
+}
+function renderStreams(){
+  const act = streams(), arch = W().streams.filter(s => s.archived);
+  q('#wkStreams').innerHTML = (act.length ? act.map(s => `<div class="ws-edit" data-sid="${esc(s.id)}">
+      <button type="button" class="ws-col" data-s="color" title="Change colour" style="--c:${esc(s.color)}"></button>
+      <input value="${esc(s.name)}" maxlength="60" aria-label="Workstream name" data-s="name">
+      <button type="button" class="ws-arch" data-s="archive" title="Archive"><i class="ph ph-archive"></i></button></div>`).join('')
+    : '<p class="wk-dsub" style="margin:2px 0 0">None yet. Add your own below.</p>')
+    + (arch.length ? `<details class="wk-arch"><summary>Archived (${arch.length})</summary>${arch.map(s => `<div class="ws-edit" data-sid="${esc(s.id)}">${dot(s.color)}<span class="nm">${esc(s.name)}</span><button type="button" class="ws-arch" data-s="restore">Restore</button></div>`).join('')}</details>` : '');
 }
 function renderRemList(){
   const now = Date.now(), title = r => { const t = r.taskId && W().tasks.find(x => x.id === r.taskId); return t ? t.title : r.text || 'Reminder'; };
   const up = W().reminders.filter(r => !r.fired).sort((a, b) => a.when - b.when);
-  const past = W().reminders.filter(r => r.fired && r.firedAt > now - 2*864e5).sort((a, b) => b.when - a.when).slice(0, 5);
-  q('#wkRemList').innerHTML = (up.length ? '' : '<div class="wk-rem past"><span class="x">Nothing coming up. Add one above, or set “Remind me” on a task.</span></div>')
-    + up.concat(past).map(r => `<div class="wk-rem${r.fired ? ' past' : ''}" data-rid="${esc(r.id)}"><span class="w">${esc(fmtWhen(r.when))}</span><span class="x">${r.taskId ? '<i class="ph ph-check-square"></i> ' : ''}${esc(title(r))}</span><button type="button" aria-label="Delete reminder"><i class="ph ph-x"></i></button></div>`).join('');
+  q('#wkRemList').innerHTML = up.length ? up.map(r => `<div class="wk-rem" data-rid="${esc(r.id)}"><span class="w">${esc(fmtWhen(r.when))}</span><span class="x">${esc(title(r))}</span><button type="button" aria-label="Delete reminder"><i class="ph ph-x"></i></button></div>`).join('')
+    : '<p class="wk-dsub" style="margin:8px 0 0">Nothing coming up.</p>';
 }
 function renderSettings(){
-  const p = getPrefs();
-  const labels = { day: 'Plan your day', week: 'Plan your week', log: 'Log your day' };
-  q('#wkNudges').innerHTML = Object.keys(labels).map(k => `<div class="wk-nudge"><label class="chkline"><input type="checkbox" class="chk" data-n="${k}"${p.nudges[k].on ? ' checked' : ''}> ${labels[k]}</label><input type="time" data-nt="${k}" value="${esc(p.nudges[k].time)}" aria-label="${labels[k]} time"></div>`).join('');
+  const p = getPrefs(), labels = { morning: ['Morning', '“What will you do today?” if your list is still empty'], evening: ['Evening', '“How did today go?”'] };
+  q('#wkNudges').innerHTML = Object.keys(labels).map(k => `<div class="wk-nudge"><label class="chkline"><input type="checkbox" class="chk" data-n="${k}"${p.nudges[k].on ? ' checked' : ''}><span><b>${labels[k][0]}</b><br><small>${labels[k][1]}</small></span></label><input type="time" data-nt="${k}" value="${esc(p.nudges[k].time)}" aria-label="${labels[k][0]} reminder time"></div>`).join('');
   const f = { focus: 'Focus', short: 'Short break', long: 'Long break', every: 'Long break after (rounds)' };
   q('#wkPomoSet').innerHTML = Object.keys(f).map(k => `<div><label for="wk_pp_${k}">${f[k]}</label><input id="wk_pp_${k}" type="number" min="1" max="${k === 'every' ? 12 : 180}" data-pp="${k}" value="${p.pomo[k]}"></div>`).join('');
+  renderNotif(); renderStreams(); renderRemList();
+  const sb = document.getElementById('syncBar'); q('#wkSyncState').innerHTML = sb ? sb.innerHTML : '';
 }
-q('#wkBell').addEventListener('click', () => {
+function openSettings(){
   const d = new Date(Date.now() + 60*6e4); d.setMinutes(0, 0, 0);
-  q('#wk_r_text').value = ''; q('#wk_r_when').value = toLocalInput(d.getTime());
-  renderNotif(); renderRemList(); renderSettings();
-  q('#wkRemind').showModal();
-});
-q('#wk_r_add').addEventListener('click', () => {
-  const text = q('#wk_r_text').value.trim(), v = q('#wk_r_when').value;
-  if(!text){ toast('What should I remind you about?'); q('#wk_r_text').focus(); return; }
-  const when = v ? new Date(v).getTime() : 0;
-  if(!when || when < Date.now() - 6e4){ toast('Pick a time in the future'); return; }
-  W().reminders.push({ id: uid(), text, taskId: null, when, fired: false, firedAt: null, updatedAt: Date.now() });
-  save(); renderRemList(); renderBell(); q('#wk_r_text').value = ''; toast('Reminder set for ' + fmtWhen(when));
-  if('Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(renderNotif);
-});
-q('#wkRemList').addEventListener('click', e => {
-  const b = e.target.closest('button'), row = e.target.closest('[data-rid]'); if(!b || !row) return;
-  W().reminders = W().reminders.filter(r => r.id !== row.dataset.rid); forget(row.dataset.rid); save(); renderRemList(); renderBell();
-  if(workVisible() && view === 'tasks') renderList();
-});
+  q('#wk_r_text').value = ''; q('#wk_r_when').value = toLocalInput(d.getTime()); q('#wkNewStream').value = '';
+  renderSettings(); q('#wkSettings').showModal();
+}
+q('#wkGear').addEventListener('click', openSettings);
+document.querySelectorAll('#work [data-gear]').forEach(b => b.addEventListener('click', openSettings));
+q('#wkSettings').addEventListener('close', () => { if(workVisible()) renderWork(); });
+q('#wkGoHome').addEventListener('click', () => { q('#wkSettings').close(); show('home'); });
 q('#wkNudges').addEventListener('change', e => {
   const p = getPrefs(), k = e.target.dataset.n || e.target.dataset.nt; if(!k) return;
   const nd = { ...p.nudges[k] };
@@ -1525,13 +1608,57 @@ q('#wkNudges').addEventListener('change', e => {
 q('#wkPomoSet').addEventListener('change', e => {
   const k = e.target.dataset.pp; if(!k) return;
   const v = Math.max(1, Math.min(k === 'every' ? 12 : 180, parseInt(e.target.value, 10) || DEF_PREFS.pomo[k]));
-  e.target.value = v; setPrefs({ pomo: { [k]: v } }); renderPomoBar(true);
+  e.target.value = v; setPrefs({ pomo: { [k]: v } });
+});
+q('#wkAddStream').addEventListener('click', () => { const v = q('#wkNewStream').value.trim(); if(!v){ q('#wkNewStream').focus(); return; } addStream(v); q('#wkNewStream').value = ''; renderStreams(); toast('Workstream added'); });
+q('#wkNewStream').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); q('#wkAddStream').click(); } });
+q('#wkStreams').addEventListener('click', e => {
+  const b = e.target.closest('[data-s]'), row = e.target.closest('[data-sid]'); if(!b || !row || b.tagName === 'INPUT') return;
+  const s = streamOf(row.dataset.sid); if(!s) return;
+  if(b.dataset.s === 'color'){ const i = COLORS.indexOf(s.color); updStream(s.id, { color: COLORS[(i + 1) % COLORS.length] }); }
+  else if(b.dataset.s === 'archive'){ updStream(s.id, { archived: true }); toast('Archived — its history stays in Progress'); }
+  else if(b.dataset.s === 'restore'){ updStream(s.id, { archived: false }); }
+  renderStreams();
+});
+q('#wkStreams').addEventListener('change', e => {
+  if(e.target.dataset.s !== 'name') return;
+  const row = e.target.closest('[data-sid]'), v = e.target.value.trim();
+  if(v) updStream(row.dataset.sid, { name: v }); else e.target.value = (streamOf(row.dataset.sid) || {}).name || '';
+});
+q('#wk_r_add').addEventListener('click', () => {
+  const text = q('#wk_r_text').value.trim(), v = q('#wk_r_when').value;
+  if(!text){ toast('What should I remind you about?'); q('#wk_r_text').focus(); return; }
+  const when = v ? new Date(v).getTime() : 0;
+  if(!when || when < Date.now() - 6e4){ toast('Pick a time in the future'); return; }
+  W().reminders.push({ id: uid(), text, taskId: null, when, fired: false, firedAt: null, updatedAt: Date.now() });
+  save(); renderRemList(); q('#wk_r_text').value = ''; toast('Reminder set for ' + fmtWhen(when));
+});
+q('#wkRemList').addEventListener('click', e => {
+  const b = e.target.closest('button'), row = e.target.closest('[data-rid]'); if(!b || !row) return;
+  W().reminders = W().reminders.filter(r => r.id !== row.dataset.rid); forget(row.dataset.rid); save(); renderRemList();
 });
 
-/* ============ POMODORO ============
-   pomo = {phase: 'focus'|'short'|'long'|null, startedAt, endsAt, left (sec, when paused), min, taskId, round, at}.
-   It stores times, not a countdown, so a reload or another device shows the same clock.
-   Finished focus rounds go to sessions[] with id 's'+startedAt, so two devices can't double-count one. */
+/* ----- evening check-in ----- */
+function openEvening(){
+  const tk = today(), all = W().tasks;
+  const doneN = all.filter(t => t.done && t.completedAt && dayKey(t.completedAt) === tk).length;
+  const openN = all.filter(t => !t.done && planOf(t) === 'today').length;
+  q('#wkEveSub').textContent = (doneN + openN ? `${doneN} of ${doneN + openN} to-dos done today. ` : '') + 'A line or two is enough; it goes to your Log.';
+  q('#wk_eve_text').value = '';
+  const d = q('#wkEvening'); if(!d.open){ try{ d.showModal(); }catch(e){} }
+  setTimeout(() => q('#wk_eve_text').focus(), 50);
+}
+window.__wkEvening = openEvening;
+q('#wk_eve_skip').addEventListener('click', () => q('#wkEvening').close());
+q('#wkEveForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = q('#wk_eve_text').value.trim();
+  if(text){ addEntry({ text, tag: 'progress' }); save(); toast('Saved to your log'); if(workVisible()) renderWork(); }
+  q('#wkEvening').close();
+});
+
+/* ============ FOCUS TIMER (pomodoro) — shows only while running ============
+   pomo = {phase: 'focus'|'short'|'long'|null, startedAt, endsAt, left (sec, when paused), min, taskId, round, at}. */
 function addSession(s){ if(!W().sessions.some(x => x.id === s.id)) W().sessions.push({ ...s, updatedAt: Date.now() }); }
 function pomoStart(taskId){
   const now = Date.now(), pp = getPrefs().pomo, p = W().pomo;
@@ -1543,7 +1670,7 @@ function pomoStart(taskId){
   toast('Focus for ' + pp.focus + ' min');
   if(workVisible()) renderWork();
 }
-function endFocusEarly(p, now){          // stopping part-way still counts if it was 5+ minutes
+function endFocusEarly(p, now){
   const leftS = p.left != null ? p.left : Math.max(0, (p.endsAt - now)/1000), m = Math.round((p.min*60 - leftS)/60);
   if(m >= 5){ addSession({ id: 's' + p.startedAt, taskId: p.taskId || null, start: p.startedAt, end: now, min: m }); toast(fmtMin(m) + ' of focus saved'); }
 }
@@ -1567,23 +1694,18 @@ function pomoTick(){
     save();
     if(fresh){ notify('Focus round done', 'Take a ' + bl + '-minute break.', 'pomo'); openPomoLog(s); }
     if(workVisible()) renderWork();
-    return pomoTick();                    // the break may be over too, if the app was closed meanwhile
+    return pomoTick();
   }
   W().pomo = { ...p, phase: null, endsAt: null, left: null, at: now }; save();
   if(fresh) notify('Break over', 'Ready for the next focus round?', 'pomo');
-  renderPomoBar(true);
+  if(workVisible()) renderWork(); else renderPomoBar(true);
 }
 let pomoKey = '';
 function renderPomoBar(full){
   const el = q('#wkPomo'), p = W().pomo, pp = getPrefs().pomo, active = p && p.phase;
   if(!active){
     if(document.title !== 'Charaivati') document.title = 'Charaivati';
-    const recent = p && Date.now() - (+p.at || 0) < 3*36e5, done = recent ? (p.round || 0) % pp.every : 0;
-    const key = 'idle' + pp.focus + done;
-    if(!full && key === pomoKey) return; pomoKey = key;
-    el.className = 'wk-pomo idle';
-    el.innerHTML = `<button type="button" class="pstart" data-p="start"><i class="ph ph-timer"></i> Start a ${pp.focus}-min focus round</button>
-      ${recent && done ? `<span class="prounds" title="${done} of ${pp.every} rounds before a long break">${Array.from({ length: pp.every }, (_, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('')}</span>` : ''}`;
+    if(pomoKey !== 'idle'){ el.className = 'wk-pomo hidden'; el.innerHTML = ''; pomoKey = 'idle'; }
     return;
   }
   const left = p.left != null ? p.left : Math.max(0, Math.ceil((p.endsAt - Date.now())/1000));
@@ -1594,14 +1716,14 @@ function renderPomoBar(full){
   pomoKey = key;
   const t = p.taskId && W().tasks.find(x => x.id === p.taskId);
   el.className = 'wk-pomo ' + (isF ? 'run' : 'brk');
-  el.innerHTML = `<div class="pmain"><div class="plabel">${isF ? 'Focus · round ' + ((p.round || 0) % pp.every + 1) + ' of ' + pp.every : p.phase === 'long' ? 'Long break' : 'Short break'}${p.left != null ? ' · paused' : ''}</div>
-      <div class="ptime" aria-live="off">${mm}</div>${isF && t ? `<div class="ptask">${esc(t.title)}</div>` : ''}</div>
+  el.innerHTML = `<div class="pmain"><div class="plabel">${isF ? 'Focus' : p.phase === 'long' ? 'Long break' : 'Break'}${p.left != null ? ' · paused' : ''}</div>
+      <div class="ptime">${mm}</div>${isF && t ? `<div class="ptask">${esc(t.title)}</div>` : ''}</div>
     <div class="pbtns">${p.left != null ? '<button type="button" data-p="resume" aria-label="Resume" title="Resume"><i class="ph-fill ph-play"></i></button>' : '<button type="button" data-p="pause" aria-label="Pause" title="Pause"><i class="ph-fill ph-pause"></i></button>'}
       <button type="button" data-p="stop" aria-label="${isF ? 'Stop' : 'Skip break'}" title="${isF ? 'Stop' : 'Skip break'}"><i class="ph-fill ph-${isF ? 'stop' : 'skip-forward'}"></i></button></div>`;
 }
 q('#wkPomo').addEventListener('click', e => {
   const b = e.target.closest('[data-p]'); if(!b) return;
-  ({ start: () => pomoStart(null), pause: pomoPause, resume: pomoResume, stop: pomoStop })[b.dataset.p]();
+  ({ pause: pomoPause, resume: pomoResume, stop: pomoStop })[b.dataset.p]();
 });
 let pomoSession = null;
 function openPomoLog(s){
@@ -1617,23 +1739,21 @@ q('#wk_pl_text').addEventListener('keydown', e => { if(e.key === 'Enter' && !e.s
 q('#wkPomoForm').addEventListener('submit', e => {
   e.preventDefault();
   const text = q('#wk_pl_text').value.trim();
-  if(text){ addEntry({ text, tag: 'progress', taskId: pomoSession && pomoSession.taskId }); save(); toast('Saved to your log'); if(workVisible()) renderWork(); }
+  if(text){ const t = pomoSession && W().tasks.find(x => x.id === pomoSession.taskId); addEntry({ text, tag: 'progress', taskId: pomoSession && pomoSession.taskId, ws: t ? t.ws : null }); save(); toast('Saved to your log'); if(workVisible()) renderWork(); }
   q('#wkPomoLog').close();
 });
 
-/* ============ WORK LOG ============
-   entries[] = {id, text, tag, taskId, at, resolved, resolvedAt, taskMade} */
+/* ============ LOG ============
+   entries[] = {id, text, tag, ws, taskId, at, resolved, resolvedAt, taskMade} */
 const TAGS = { progress: ['Progress', 'trend-up'], thought: ['Thought', 'chat-circle-dots'], idea: ['Idea', 'lightbulb'], bottleneck: ['Bottleneck', 'warning'] };
 let logTag = 'progress', logFilter = 'all', logSearch = '', logLimit = 100;
-function addEntry(e){ const now = Date.now(); W().entries.push({ id: uid(), text: e.text, tag: e.tag || 'progress', taskId: e.taskId || null, at: now, resolved: false, resolvedAt: null, taskMade: null, updatedAt: now }); }
+function addEntry(e){ const now = Date.now(); W().entries.push({ id: uid(), text: e.text, tag: e.tag || 'progress', ws: e.ws || null, taskId: e.taskId || null, at: now, resolved: false, resolvedAt: null, taskMade: null, updatedAt: now }); }
 function updEntry(id, ch){ W().entries = W().entries.map(x => x.id === id ? { ...x, ...ch, updatedAt: Date.now() } : x); }
 const taskTitle = id => { const t = id && W().tasks.find(x => x.id === id); return t ? t.title : ''; };
 function renderLog(){
   q('#wkLogTags').innerHTML = Object.entries(TAGS).map(([k, [l, ic]]) => `<button type="button" role="radio" aria-checked="${k === logTag}" class="chip${k === logTag ? ' on' : ''}" data-tag="${k}"><i class="ph ph-${ic}"></i>${l}</button>`).join('');
-  const sel = q('#wk_log_task'), cur = sel.value;
-  const open = W().tasks.filter(t => !t.done).sort((a, b) => (planOf(a) === 'today' ? 0 : planOf(a) === 'week' ? 1 : 2) - (planOf(b) === 'today' ? 0 : planOf(b) === 'week' ? 1 : 2) || sortOpen(a, b));
-  sel.innerHTML = '<option value="">No task</option>' + open.map(t => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('');
-  sel.value = open.some(t => t.id === cur) ? cur : '';
+  const sel = q('#wk_log_ws'), cur = sel.value;
+  sel.innerHTML = streamOptions(null); sel.value = streams().some(s => s.id === cur) ? cur : '';
   const es = W().entries, openB = es.filter(e => e.tag === 'bottleneck' && !e.resolved).length;
   const chips = [['all', 'All', es.length], ...Object.entries(TAGS).map(([k, [l]]) => [k, k === 'bottleneck' ? 'Bottlenecks' : l + 's', k === 'bottleneck' ? openB : es.filter(e => e.tag === k).length])];
   q('#wkLogFilters').innerHTML = chips.map(([k, l, n]) => `<button type="button" class="chip${k === logFilter ? ' on' : ''}" data-lf="${k}">${l}<span class="n">${n || ''}${k === 'bottleneck' && n ? ' open' : ''}</span></button>`).join('');
@@ -1643,22 +1763,22 @@ function renderLogList(){
   let es = W().entries.slice().sort((a, b) => b.at - a.at);
   if(logFilter !== 'all') es = es.filter(e => e.tag === logFilter);
   if(logFilter === 'bottleneck') es.sort((a, b) => (a.resolved - b.resolved) || (b.at - a.at));
-  if(logSearch){ const s = logSearch.toLowerCase(); es = es.filter(e => (e.text || '').toLowerCase().includes(s) || taskTitle(e.taskId).toLowerCase().includes(s)); }
+  if(logSearch){ const s = logSearch.toLowerCase(); es = es.filter(e => (e.text || '').toLowerCase().includes(s) || taskTitle(e.taskId).toLowerCase().includes(s) || ((streamOf(e.ws) || {}).name || '').toLowerCase().includes(s)); }
   const el = q('#wkLogList');
   if(!es.length){
-    el.innerHTML = `<div class="wk-empty"><b>${logSearch ? 'No matches' : W().entries.length ? 'Nothing here yet' : 'Your log is empty'}</b>${logSearch ? 'Try a different word.' : 'Write what you did, what you’re thinking, ideas and what’s blocking you. Press Enter to save.'}</div>`;
+    el.innerHTML = `<div class="wk-empty"><b>${logSearch ? 'No matches' : W().entries.length ? 'Nothing here yet' : 'Your log is empty'}</b>${logSearch ? 'Try a different word.' : 'Write what you did, what you’re thinking, ideas and what’s blocking you.'}</div>`;
     return;
   }
   let html = '', lastDay = '';
   es.slice(0, logLimit).forEach(e => {
     const k = dayKey(e.at);
     if(k !== lastDay && logFilter !== 'bottleneck'){ html += `<div class="wk-dayh">${k === today() ? 'Today' : k === addDays(today(), -1) ? 'Yesterday' : esc(fmtDay(k))}</div>`; lastDay = k; }
-    const [label, icon] = TAGS[e.tag] || TAGS.thought, tt = taskTitle(e.taskId);
+    const [label, icon] = TAGS[e.tag] || TAGS.thought, s = streamOf(e.ws), tt = taskTitle(e.taskId);
     html += `<div class="wk-entry${e.resolved ? ' resolved' : ''}" data-eid="${esc(e.id)}">
-      <div class="ehead"><span class="etag t-${esc(e.tag)}"><i class="ph ph-${icon}"></i>${label}</span><span>${logFilter === 'bottleneck' ? esc(fmtDay(k)) + ', ' : ''}${esc(fmtTime(e.at))}</span>${tt ? `<span class="etask"><i class="ph ph-link-simple"></i> ${esc(tt)}</span>` : ''}</div>
+      <div class="ehead"><span class="etag t-${esc(e.tag)}"><i class="ph ph-${icon}"></i>${label}</span><span>${logFilter === 'bottleneck' ? esc(fmtDay(k)) + ', ' : ''}${esc(fmtTime(e.at))}</span>${s ? `<span class="etask">${dot(s.color)} ${esc(s.name)}</span>` : tt ? `<span class="etask"><i class="ph ph-link-simple"></i> ${esc(tt)}</span>` : ''}</div>
       <div class="etxt">${esc(e.text)}</div>
       <div class="wk-acts">
-        ${e.tag === 'idea' ? (e.taskMade ? '<span class="emade"><i class="ph ph-check"></i> Made into a task</span>' : '<button type="button" data-e="task"><i class="ph ph-plus"></i> Make it a task</button>') : ''}
+        ${e.tag === 'idea' ? (e.taskMade ? '<span class="emade"><i class="ph ph-check"></i> Made into a to-do</span>' : '<button type="button" data-e="task"><i class="ph ph-plus"></i> Make it a to-do</button>') : ''}
         ${e.tag === 'bottleneck' ? (e.resolved ? `<span class="emade"><i class="ph ph-check-circle"></i> Resolved ${e.resolvedAt ? esc(fmtDay(dayKey(e.resolvedAt))) : ''}</span><button type="button" data-e="reopen">Reopen</button>` : '<button type="button" data-e="resolve"><i class="ph ph-check-circle"></i> Mark resolved</button>') : ''}
         <button type="button" data-e="del" class="edel"><i class="ph ph-trash"></i> Delete</button>
       </div></div>`;
@@ -1673,11 +1793,11 @@ q('#wk_log_text').addEventListener('keydown', e => { if(e.key === 'Enter' && !e.
 q('#wkLogForm').addEventListener('submit', e => {
   e.preventDefault();
   const text = q('#wk_log_text').value.trim(); if(!text){ q('#wk_log_text').focus(); return; }
-  addEntry({ text, tag: logTag, taskId: q('#wk_log_task').value || null });
+  addEntry({ text, tag: logTag, ws: q('#wk_log_ws').value || null });
   q('#wk_log_text').value = '';
   if(logFilter !== 'all' && logFilter !== logTag) logFilter = 'all';
   commit(); q('#wk_log_text').focus();
-  toast(TAGS[logTag][0] + ' logged');
+  toast(TAGS[logTag][0] + ' saved');
 });
 q('#wkLogList').addEventListener('click', e => {
   const b = e.target.closest('[data-e]'); if(!b) return;
@@ -1685,12 +1805,18 @@ q('#wkLogList').addEventListener('click', e => {
   const row = b.closest('[data-eid]'), en = row && W().entries.find(x => x.id === row.dataset.eid); if(!en) return;
   const act = b.dataset.e;
   if(act === 'task'){
-    const title = en.text.split('\n')[0].slice(0, 140);
-    const t = withPlan({ id: uid(), title, category: '', priority: 'medium', due: null, estimate: null, done: false, createdAt: new Date().toISOString(), completedAt: null, updatedAt: Date.now() }, 'later');
+    const t = newTask(en.text.split('\n')[0].slice(0, 140), 'later', en.ws);
     W().tasks.push(t); updEntry(en.id, { taskMade: t.id }); commit(); toast('Added to Later');
   } else if(act === 'resolve'){ updEntry(en.id, { resolved: true, resolvedAt: Date.now() }); commit(); toast('Marked resolved'); }
   else if(act === 'reopen'){ updEntry(en.id, { resolved: false, resolvedAt: null }); commit(); }
   else if(act === 'del'){ if(!confirm('Delete this log entry?')) return; W().entries = W().entries.filter(x => x.id !== en.id); forget(en.id); commit(); toast('Deleted'); }
+});
+
+/* notification clicks (from the service worker) */
+if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => {
+  const tag = e.data && e.data.tag; if(!tag) return;
+  if(tag === 'nudge-morning'){ openWork(); }
+  else if(tag === 'nudge-evening'){ openWork(); openEvening(); }
 });
 
 /* ----- analytics ----- */
@@ -1770,12 +1896,19 @@ function renderProgress(){
     `<tr><td>${i === 0 ? 'This week' : esc(fmtShort(h.w))}</td><td class="n">${h.planned || '–'}</td><td class="n">${h.planned ? h.done : '–'}${h.allDone > h.done ? ` <span style="color:var(--dim)">+${h.allDone - h.done}</span>` : ''}</td><td class="n">${i === 0 ? '–' : h.carriedOn || '–'}</td><td class="n">${h.focus ? fmtMin(h.focus) : '–'}</td></tr>`).join('')}</tbody></table>
     <p style="font-size:12px;color:var(--dim);font-weight:600;margin:8px 0 0">Done counts tasks you planned for that week; +n are extra tasks finished that week. Carried on = still open when the week ended.</p></div>`;
   renderDaysChart(a); renderWeekChart(a);
-  const rows = Object.entries(a.cats).sort((x, y) => (y[1].done + y[1].open) - (x[1].done + x[1].open)).slice(0, 8);
-  const max = Math.max(1, ...rows.map(([, v]) => v.done + v.open));
-  q('#wkCatsChart').innerHTML = rows.length ? rows.map(([name, v]) => `<div class="name" title="${esc(name)}">${esc(name)}</div>
-      <div class="bar" role="img" aria-label="${esc(name)}: ${v.done} done, ${v.open} open">${v.done ? `<i class="d" style="width:${v.done/max*100}%"></i>` : ''}${v.open ? `<i class="o" style="width:${v.open/max*100}%"></i>` : ''}</div>
+  const mStart = today().slice(0, 8) + '01', doneM = t => t.done && t.completedAt && dayKey(t.completedAt) >= mStart;
+  const rows = W().streams.map(s => ({ name: s.name, color: s.color, archived: s.archived,
+      done: W().tasks.filter(t => t.ws === s.id && doneM(t)).length, open: W().tasks.filter(t => t.ws === s.id && !t.done).length }))
+    .filter(r => !r.archived || r.done || r.open);
+  const noWs = t => !t.ws || !streamOf(t.ws);
+  const none = { name: 'No workstream', color: '#cfc4b0', done: W().tasks.filter(t => noWs(t) && doneM(t)).length, open: W().tasks.filter(t => noWs(t) && !t.done).length };
+  if(none.done || none.open) rows.push(none);
+  rows.sort((x, y) => (y.done + y.open) - (x.done + x.open));
+  const max = Math.max(1, ...rows.map(v => v.done + v.open));
+  q('#wkCatsChart').innerHTML = rows.length ? rows.map(v => `<div class="name" title="${esc(v.name)}">${dot(v.color)} ${esc(v.name)}</div>
+      <div class="bar" role="img" aria-label="${esc(v.name)}: ${v.done} done this month, ${v.open} open">${v.done ? `<i class="d" style="width:${v.done/max*100}%;background:${esc(v.color)}"></i>` : ''}${v.open ? `<i class="o" style="width:${v.open/max*100}%"></i>` : ''}</div>
       <div class="nums">${v.done} done · ${v.open} open</div>`).join('')
-    : '<div class="nums" style="grid-column:1/-1">Add a category to tasks to see this breakdown.</div>';
+    : '<div class="nums" style="grid-column:1/-1">Add workstreams in Settings to see this breakdown.</div>';
   const fig = (l, v, s) => `<div><dt>${l}${s ? `<small>${s}</small>` : ''}</dt><dd>${v}</dd></div>`;
   q('#wkFigs').innerHTML =
     fig('Tasks completed', a.done.length, a.first ? 'since ' + fmtDay(dayKey(a.first)) : '') +
@@ -1847,16 +1980,16 @@ let rt = null;
 window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
   if(view === 'progress' && !document.getElementById('work').classList.contains('hidden')) renderProgress(); }, 120); });
 
-/* ----- clocks: pomodoro every second; reminders, nudges and a new day every 15 s ----- */
+/* ----- clocks: focus timer every second; reminders, nudges and a new day every 15 s ----- */
 setInterval(pomoTick, 1000);
 let lastDay = today();
 function slowTick(){
-  if(today() !== lastDay){ lastDay = today(); if(rollover() && workVisible()) renderWork(); }
+  if(today() !== lastDay){ lastDay = today(); rollover(); if(workVisible()) renderWork(); }
   checkReminders();
 }
 setInterval(slowTick, 15000); setTimeout(slowTick, 2500);
-renderPomoBar(true);
-if(location.hash === '#work') openWork();          // the desktop startup shortcut opens straight into Work
+if(location.hash === '#work') openWork();                      // the desktop startup shortcut opens straight into Work
+else if(location.hash === '#evening'){ openWork(); openEvening(); }
 })();
 </script>
 
