@@ -435,7 +435,12 @@
     .st-c{width:18px; height:18px; border-radius:50%; border:2px solid #d9cfbd; background:var(--card); flex:0 0 auto; display:grid; place-items:center; padding:0; margin-top:1px}
     .st-c svg{width:10px; height:10px}
     .st.done .st-c{background:var(--accent2); border-color:var(--accent2)} .st.done .st-c svg{opacity:1}
-    .st.done span{color:var(--dim); text-decoration:line-through}
+    .st.done .st-t{color:var(--dim); text-decoration:line-through}
+    .st-t{flex:1; min-width:0; cursor:text; overflow-wrap:anywhere}
+    .st-in{flex:1; min-width:0; margin:-3px 0; padding:4px 8px; font-size:14px; border-radius:8px}
+    .st-x{color:var(--dim); font-size:14px; padding:0 4px; background:none; line-height:1.3}
+    .st-x:hover{color:#e5736b}
+    @media (hover:hover){ .st-x{opacity:0; transition:opacity .15s} .st:hover .st-x, .st:focus-within .st-x{opacity:1} }
     .st-add{margin:0 0 8px 36px}
     .st-add input{margin:0; padding:8px 11px; font-size:14px; border-radius:10px}
     .td-empty{color:var(--dim); font-weight:600; text-align:center; padding:24px 0; font-size:15px}
@@ -1254,7 +1259,7 @@ const CHECK = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 const W = () => state.work;
 const subs = t => Array.isArray(t.subtasks) ? t.subtasks : [];
 const workVisible = () => !document.getElementById('work').classList.contains('hidden');
-let view = 'today', editing = null, addWs = null, stepOpen = null, fold = '', pickFor = null, forceMorning = false;
+let view = 'today', editing = null, addWs = null, stepOpen = null, stepEdit = null, fold = '', pickFor = null, forceMorning = false;
 try{ const v = localStorage.getItem('wk.view'); if(['today','log','progress'].includes(v)) view = v; }catch(e){}
 
 function commit(){ save(); renderWork(); }
@@ -1386,7 +1391,7 @@ function rowHTML(t, opts){
       <button type="button" class="td-ws${s ? '' : ' empty'}" data-a="ws" title="Workstream">${s ? dot(s.color) + '<span>' + esc(s.name) + '</span>' : '<i class="ph ph-tag"></i>'}</button>
       ${compact ? `<button type="button" class="td-pull" data-a="pull" title="Do it today"><i class="ph ph-sun"></i> Today</button>` : ''}
     </div>
-    ${ss.length && !t.done && !compact ? `<div class="td-steps">${ss.map(x => `<div class="st${x.done ? ' done' : ''}" data-sid="${esc(x.id)}"><button type="button" class="st-c" data-a="step" aria-label="${x.done ? 'Mark step not done' : 'Mark step done'}">${CHECK}</button><span>${esc(x.title)}</span></div>`).join('')}</div>` : ''}
+    ${ss.length && !t.done && !compact ? `<div class="td-steps">${ss.map(x => `<div class="st${x.done ? ' done' : ''}" data-sid="${esc(x.id)}"><button type="button" class="st-c" data-a="step" aria-label="${x.done ? 'Mark step not done' : 'Mark step done'}">${CHECK}</button>${stepEdit === x.id ? `<input class="st-in" value="${esc(x.title)}" maxlength="200" aria-label="Edit step">` : `<span class="st-t" data-a="stepedit" title="Click to edit">${esc(x.title)}</span>`}<button type="button" class="st-x" data-a="stepdel" title="Delete step" aria-label="Delete step"><i class="ph ph-x"></i></button></div>`).join('')}</div>` : ''}
     ${stepOpen === t.id && !t.done ? `<form class="st-add" data-a="stepform"><input placeholder="Add a step, press Enter" maxlength="200" aria-label="New step"></form>` : ''}
   </div>`;
 }
@@ -1431,6 +1436,12 @@ function onListClick(e){
     const subtasks = subs(t).map(s => s.id === sid ? { ...s, done: !s.done, doneAt: !s.done ? new Date().toISOString() : null } : s);
     upsert({ ...t, subtasks });
     if(subtasks.length && subtasks.every(s => s.done)) toast('All steps done — tick the to-do when you’re ready');
+  } else if(act === 'stepdel'){
+    const sid = e.target.closest('[data-sid]').dataset.sid;
+    upsert({ ...t, subtasks: subs(t).filter(s => s.id !== sid) });
+  } else if(act === 'stepedit'){
+    stepEdit = e.target.closest('[data-sid]').dataset.sid; renderToday();
+    const inp = q('.st-in'); if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   } else if(act === 'addstep'){ stepOpen = stepOpen === t.id ? null : t.id; renderToday(); }
   else if(act === 'focus'){ pomoStart(t.id); }
   else if(act === 'ws'){ openPicker(t.id); }
@@ -1446,7 +1457,21 @@ q('#wkList').addEventListener('submit', e => {
   const title = f.querySelector('input').value.trim(); if(!title){ stepOpen = null; renderToday(); return; }
   upsert({ ...t, subtasks: [...subs(t), { id: uid(), title, done: false, doneAt: null }] });
 });
-q('#wkList').addEventListener('keydown', e => { if(e.key === 'Escape' && e.target.closest('.st-add')){ stepOpen = null; renderToday(); } });
+q('#wkList').addEventListener('keydown', e => {
+  if(e.key === 'Escape' && e.target.closest('.st-add')){ stepOpen = null; renderToday(); }
+  if(e.target.classList.contains('st-in')){
+    if(e.key === 'Enter'){ e.preventDefault(); e.target.blur(); }
+    if(e.key === 'Escape'){ e.target.dataset.cancel = '1'; e.target.blur(); }
+  }
+});
+q('#wkList').addEventListener('focusout', e => {           // finishing an in-place step edit
+  const inp = e.target; if(!inp.classList || !inp.classList.contains('st-in')) return;
+  const sid = inp.closest('[data-sid]').dataset.sid, t = W().tasks.find(x => x.id === inp.closest('.td').dataset.id);
+  const v = inp.value.trim(), cancel = inp.dataset.cancel === '1';
+  stepEdit = null;
+  if(t && !cancel && v && v !== (subs(t).find(s => s.id === sid) || {}).title) upsert({ ...t, subtasks: subs(t).map(s => s.id === sid ? { ...s, title: v } : s) });
+  else renderToday();
+});
 
 /* ----- workstream picker ----- */
 function openPicker(taskId){
