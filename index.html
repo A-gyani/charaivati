@@ -358,6 +358,11 @@
     .e-note .h button:hover{color:#e5736b}
     .e-note .x{white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; margin-top:3px; line-height:1.45}
     .e-noteadd{display:flex; gap:8px; align-items:flex-end}
+    .note-t{cursor:text; border-radius:6px}
+    .note-t:hover{background:rgba(42,163,146,.07)}
+    .note-empty{color:var(--dim); font-style:italic}
+    .note-in{margin:6px 0 0; font-size:14px; line-height:1.45; padding:8px 10px; border-color:var(--accent2)}
+    .note-help{font-size:11.5px; color:var(--dim); font-weight:600; margin-top:3px}
     .e-noteadd textarea{margin:0; font-size:14px; padding:9px 11px}
     .e-noteadd .wk-addBtn{height:42px}
     .wk-entry .ewith{font-weight:800; font-size:14px; margin-top:7px}
@@ -1541,6 +1546,7 @@ function addEditRow(s){
 }
 q('#wk_e_addsub').addEventListener('click', () => addEditRow(null).querySelector('input').focus());
 q('#wk_e_cancel').addEventListener('click', () => q('#wkEditor').close());
+q('#wkEditor').addEventListener('cancel', e => { if(document.activeElement && document.activeElement.classList.contains('note-in')) e.preventDefault(); });
 q('#wkEditor').addEventListener('close', () => { if(workVisible()) renderWork(); });
 q('#wkEditForm').addEventListener('submit', e => {
   e.preventDefault(); if(!editing) return;
@@ -1823,6 +1829,28 @@ function taskOptions(sel){
 function actionsHTML(e){
   return (e.actions || []).length ? `<div class="eacts">${e.actions.map(id => { const t = W().tasks.find(x => x.id === id); return t ? `<button type="button" class="eact${t.done ? ' done' : ''}" data-e="act" data-tid="${esc(t.id)}" title="${t.done ? 'Mark not done' : 'Mark done'}"><span class="st-c">${CHECK}</span>${esc(t.title)}</button>` : ''; }).join('')}</div>` : '';
 }
+let noteEdit = null;                                          // id of the note being edited in place
+function noteBody(e, cls){
+  if(noteEdit === e.id) return `<textarea class="note-in" rows="${Math.min(10, Math.max(2, (e.text || '').split('\n').length + 1))}" maxlength="4000" aria-label="Edit note">${esc(e.text || '')}</textarea><div class="note-help">Ctrl+Enter or click away to save \u00b7 Esc to cancel</div>`;
+  return `<div class="${cls} note-t" data-note="${esc(e.id)}" title="Click to edit">${e.text ? esc(e.text) : '<span class="note-empty">Add text\u2026</span>'}</div>`;
+}
+function startNoteEdit(id, rerender){
+  noteEdit = id; rerender();
+  const ta = document.querySelector('.note-in'); if(ta){ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+}
+function finishNoteEdit(ta, rerender){
+  const id = noteEdit; noteEdit = null;
+  if(ta.dataset.cancel !== '1'){
+    const v = ta.value.replace(/\s+$/, ''), en = W().entries.find(x => x.id === id);
+    if(en && v !== (en.text || '')){ W().entries = W().entries.map(x => x.id === id ? { ...x, text: v, editedAt: Date.now(), updatedAt: Date.now() } : x); save(); toast('Note updated'); }
+  }
+  rerender();
+}
+function noteKeys(e){
+  if(!e.target.classList.contains('note-in')) return;
+  if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); e.target.dataset.cancel = '1'; e.target.blur(); }
+  if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); e.target.blur(); }
+}
 function renderLog(){
   if(logTask && !W().tasks.some(t => t.id === logTask)) logTask = '';
   q('#wk_log_task').innerHTML = taskOptions(logTask);
@@ -1842,13 +1870,17 @@ function renderLogList(){
     const k = dayKey(e.at), tt = taskTitle(e.taskId);
     if(k !== lastDay){ html += `<div class="wk-dayh">${k === today() ? 'Today' : k === addDays(today(), -1) ? 'Yesterday' : esc(fmtDay(k))}</div>`; lastDay = k; }
     html += `<div class="wk-entry" data-eid="${esc(e.id)}">
-      <div class="ehead"><span>${esc(fmtTime(e.at))}</span>${tt ? `<button type="button" class="etask-link" data-e="open" data-tid="${esc(e.taskId)}"><i class="ph ph-check-square"></i> ${esc(tt)}</button>` : e.with ? `<span class="etask"><i class="ph ph-users-three"></i> ${esc(e.with)}</span>` : '<span class="etask">General note</span>'}<button type="button" data-e="del" class="edel2" title="Delete note" aria-label="Delete note"><i class="ph ph-x"></i></button></div>
-      ${e.text ? `<div class="etxt">${esc(e.text)}</div>` : ''}${actionsHTML(e)}</div>`;
+      <div class="ehead"><span>${esc(fmtTime(e.at))}${e.editedAt ? ' \u00b7 edited' : ''}</span>${tt ? `<button type="button" class="etask-link" data-e="open" data-tid="${esc(e.taskId)}"><i class="ph ph-check-square"></i> ${esc(tt)}</button>` : e.with ? `<span class="etask"><i class="ph ph-users-three"></i> ${esc(e.with)}</span>` : '<span class="etask">General note</span>'}<button type="button" data-e="del" class="edel2" title="Delete note" aria-label="Delete note"><i class="ph ph-x"></i></button></div>
+      ${noteBody(e, 'etxt')}${actionsHTML(e)}</div>`;
   });
   if(es.length > logLimit) html += `<button type="button" class="wk-moreBtn" data-e="more">Show older notes (${es.length - logLimit} more)</button>`;
   el.innerHTML = html;
 }
 q('#wk_log_task').addEventListener('change', e => { logTask = e.target.value; });
+q('#wkLogList').addEventListener('keydown', noteKeys);
+q('#wkLogList').addEventListener('focusout', e => { if(e.target.classList.contains('note-in')) finishNoteEdit(e.target, renderLogList); });
+q('#wk_e_notes').addEventListener('keydown', noteKeys);
+q('#wk_e_notes').addEventListener('focusout', e => { if(e.target.classList.contains('note-in')) finishNoteEdit(e.target, renderEditorNotes); });
 q('#wkLogSearch').addEventListener('input', e => { logSearch = e.target.value.trim(); logLimit = 100; renderLogList(); });
 q('#wk_log_text').addEventListener('keydown', e => { if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); q('#wkLogForm').requestSubmit(); } });
 q('#wkLogForm').addEventListener('submit', e => {
@@ -1865,6 +1897,7 @@ function toggleAction(id){
   upsert(t.done ? { ...withPlan(t, 'today'), done: false, completedAt: null } : { ...t, done: true, completedAt: now, subtasks: subs(t).map(s => s.done ? s : { ...s, done: true, doneAt: now }) });
 }
 q('#wkLogList').addEventListener('click', e => {
+  const nt = e.target.closest('.note-t'); if(nt && !e.target.closest('a')){ startNoteEdit(nt.dataset.note, renderLogList); return; }
   const b = e.target.closest('[data-e]'); if(!b) return;
   if(b.dataset.e === 'more'){ logLimit += 100; renderLogList(); return; }
   if(b.dataset.e === 'act'){ toggleAction(b.dataset.tid); return; }
@@ -1877,7 +1910,7 @@ q('#wkLogList').addEventListener('click', e => {
 function renderEditorNotes(){
   if(!editing) return;
   const ns = notesOf(editing.id);
-  q('#wk_e_notes').innerHTML = ns.length ? ns.map(n => `<div class="e-note" data-eid="${esc(n.id)}"><div class="h">${esc(fmtDay(dayKey(n.at)))}, ${esc(fmtTime(n.at))}<button type="button" data-n="del" title="Delete note" aria-label="Delete note"><i class="ph ph-x"></i></button></div>${n.text ? `<div class="x">${esc(n.text)}</div>` : ''}${actionsHTML(n)}</div>`).join('')
+  q('#wk_e_notes').innerHTML = ns.length ? ns.map(n => `<div class="e-note" data-eid="${esc(n.id)}"><div class="h">${esc(fmtDay(dayKey(n.at)))}, ${esc(fmtTime(n.at))}<button type="button" data-n="del" title="Delete note" aria-label="Delete note"><i class="ph ph-x"></i></button></div>${noteBody(n, 'x')}${actionsHTML(n)}</div>`).join('')
     : '<p class="wk-dsub" style="margin:0 0 6px">No notes yet.</p>';
 }
 q('#wk_e_addnote').addEventListener('click', () => {
@@ -1888,6 +1921,7 @@ q('#wk_e_addnote').addEventListener('click', () => {
 });
 q('#wk_e_note').addEventListener('keydown', e => { if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); q('#wk_e_addnote').click(); } });
 q('#wk_e_notes').addEventListener('click', e => {
+  const nt = e.target.closest('.note-t'); if(nt){ startNoteEdit(nt.dataset.note, renderEditorNotes); return; }
   const b = e.target.closest('[data-n="del"]'), a = e.target.closest('[data-e="act"]');
   if(a){ const t = W().tasks.find(x => x.id === a.dataset.tid); if(t){ const now = new Date().toISOString(); const i = W().tasks.indexOf(t);
     W().tasks[i] = t.done ? { ...withPlan(t, 'today'), done: false, completedAt: null, updatedAt: Date.now() } : { ...t, done: true, completedAt: now, updatedAt: Date.now() }; save(); renderEditorNotes(); } return; }
