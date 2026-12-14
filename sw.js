@@ -1,5 +1,5 @@
 // Momentum service worker — offline-first cache of the app shell.
-const CACHE = 'charaivati-v21';
+const CACHE = 'charaivati-v22';
 const SHELL = ['index.html', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e => {
@@ -38,5 +38,16 @@ self.addEventListener('fetch', e => {
       caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
       return res;
     }).catch(() => caches.match('index.html')))
+  );
+});
+
+// Clicking a reminder / focus notification brings the open app forward, or opens it on the Work tab.
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+      for (const c of cs) { if ('focus' in c) return c.focus(); }
+      return self.clients.openWindow('./#work');
+    })
   );
 });

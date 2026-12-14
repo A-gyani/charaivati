@@ -177,7 +177,7 @@
     .wk-goal.empty{color:var(--dim)}
     .wk-goal i{font-size:15px; color:var(--dim); margin-left:6px; vertical-align:-1px}
     .wk-goalInput{font-family:'Baloo 2','Nunito',sans-serif; font-weight:700; font-size:20px; margin:0 0 14px; padding:9px 12px}
-    .wk-tabs{display:grid; grid-template-columns:1fr 1fr; gap:4px; background:var(--card2); border:1px solid var(--line); padding:4px; border-radius:14px; margin:0 0 14px}
+    .wk-tabs{display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px; background:var(--card2); border:1px solid var(--line); padding:4px; border-radius:14px; margin:0 0 14px}
     .wk-tab{background:transparent; border-radius:10px; padding:10px; font-weight:700; color:var(--dim); font-size:14px}
     .wk-tab.on{background:var(--card); color:var(--accent); box-shadow:var(--shadow)}
     .wk-tab i{margin-right:5px; font-size:15px; vertical-align:-2px}
@@ -273,15 +273,105 @@
     .wk-figs dt small{display:block; font-size:12px; color:var(--dim); font-weight:600}
     .wk-figs dd{margin:0; padding:9px 0 9px 12px; border-bottom:1px solid var(--line); font-weight:800; text-align:right; color:var(--accent); font-size:15px; white-space:nowrap}
     .wk-figs div:last-child dt,.wk-figs div:last-child dd{border-bottom:0}
-    #wkEditor{border:0; border-radius:20px; padding:0; background:var(--card); color:var(--txt); box-shadow:var(--shadow); width:min(460px,calc(100vw - 28px)); max-width:none}
-    #wkEditor::backdrop{background:rgba(52,66,61,.45)}
-    #wkEditor form{padding:18px}
-    #wkEditor h2{font-size:18px; margin:0 0 10px; font-weight:800}
-    #wkEditor .wk-opts{border-top:0; padding-top:0}
+    #wkEditor,.wk-dlg{border:0; border-radius:20px; padding:0; background:var(--card); color:var(--txt); box-shadow:var(--shadow); width:min(460px,calc(100vw - 28px)); max-width:none}
+    #wkEditor::backdrop,.wk-dlg::backdrop{background:rgba(52,66,61,.45)}
+    #wkEditor form,.wk-dlg form{padding:18px}
+    #wkEditor h2,.wk-dlg h2{font-size:18px; margin:0 0 10px; font-weight:800}
+    #wkEditor .wk-opts,.wk-dlg .wk-opts{border-top:0; padding-top:0}
+    .wk-dsub{color:var(--dim); font-size:14px; font-weight:600; margin:-4px 0 10px}
+
+    /* header, reminders bell */
+    .wk-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .wk-iconBtn{background:var(--card); border:1px solid var(--line); border-radius:12px; width:42px; height:42px; display:grid; place-items:center; font-size:20px; color:var(--accent); position:relative; box-shadow:var(--shadow); padding:0}
+    .wk-iconBtn span{position:absolute; top:-6px; right:-6px; background:var(--coral); color:#fff; font-size:11px; font-weight:800; border-radius:999px; min-width:18px; height:18px; padding:0 5px; display:grid; place-items:center}
+    .wk-iconBtn span:empty{display:none}
+
+    /* pomodoro bar */
+    .wk-pomo{border-radius:18px; margin:0 0 14px; display:flex; align-items:center; gap:12px; min-height:52px}
+    .wk-pomo.idle{background:none; justify-content:space-between}
+    .wk-pomo .pstart{background:var(--card); border:1px solid var(--line); color:var(--accent); font-weight:800; font-size:14px; padding:11px 14px; border-radius:14px; display:flex; align-items:center; gap:6px; box-shadow:var(--shadow)}
+    .wk-pomo .pstart i{font-size:17px}
+    .wk-pomo.run,.wk-pomo.brk{padding:12px 14px; box-shadow:var(--shadow)}
+    .wk-pomo.run{background:linear-gradient(135deg,#1e8778,#2aa392); color:#fff}
+    .wk-pomo.brk{background:#fff4e9; border:1px solid #ffd9c2; color:var(--txt)}
+    .wk-pomo .pmain{flex:1; min-width:0}
+    .wk-pomo .plabel{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; opacity:.85}
+    .wk-pomo .ptime{font-family:'Baloo 2','Nunito',sans-serif; font-size:32px; font-weight:800; line-height:1.05; font-variant-numeric:tabular-nums}
+    .wk-pomo .ptask{font-weight:700; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; opacity:.92}
+    .wk-pomo .pbtns{display:flex; gap:8px}
+    .wk-pomo .pbtns button{width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-size:18px; padding:0; background:rgba(255,255,255,.22); color:inherit}
+    .wk-pomo.brk .pbtns button{background:var(--card); border:1px solid var(--line); color:var(--accent)}
+    .wk-pomo .prounds{display:flex; gap:5px}
+    .wk-pomo .prounds i{width:9px; height:9px; border-radius:50%; background:var(--card2); border:1px solid var(--line)}
+    .wk-pomo .prounds i.on{background:var(--accent2); border-color:var(--accent2)}
+
+    /* task row actions, carry-over chip */
+    .wk-acts{display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:8px}
+    .wk-acts button{background:none; padding:0; color:var(--accent); font-weight:700; font-size:12px; display:inline-flex; align-items:center; gap:3px}
+    .wk-acts .now{color:var(--accent2); font-weight:800; font-size:12px; display:inline-flex; align-items:center; gap:3px}
+    .wk-meta .carry{background:#fff1d6; border-color:#f6dca8; color:#a86f12}
+    .wk-meta i{vertical-align:-1px}
+    .wk-split{font-size:11px; color:var(--dim); font-weight:800; text-transform:uppercase; letter-spacing:.6px; margin:14px 0 8px}
+
+    /* plan-your-day / plan-your-week card */
+    .wk-plancard{background:#fff8ef; border:1px solid #ffd9c2; border-radius:18px; padding:14px; margin-bottom:12px}
+    .wk-plancard h3{margin:0; font-size:16px; font-weight:800; display:flex; align-items:center; gap:6px}
+    .wk-plancard p{margin:4px 0 10px; font-size:13px; color:var(--dim); font-weight:600}
+    .wk-pick{display:flex; flex-direction:column; gap:6px; max-height:280px; overflow:auto}
+    .wk-pick button{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 11px; text-align:left; font-weight:700; font-size:14px; display:flex; gap:9px; align-items:center}
+    .wk-pick button i{font-size:18px; color:var(--line)}
+    .wk-pick button.on{border-color:var(--accent2); background:#eef8f5}
+    .wk-pick button.on i{color:var(--accent2)}
+    .wk-plancard .r{display:flex; gap:8px; justify-content:flex-end; margin-top:10px}
+
+    /* work log */
+    .wk-tags{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0}
+    .wk-tags .chip{padding:7px 12px; font-size:13px}
+    .wk-log-row{display:flex; gap:8px}
+    .wk-log-row select{margin-top:0; flex:1; min-width:0; padding:10px 12px; font-size:14px}
+    #wk_log_text{margin-top:0; font-size:15px}
+    .wk-search{margin:0 0 10px; padding:10px 12px; font-size:14px}
+    .wk-dayh{font-size:12px; color:var(--dim); font-weight:800; text-transform:uppercase; letter-spacing:.6px; margin:16px 0 8px}
+    .wk-entry{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 14px; margin-bottom:8px; box-shadow:var(--shadow)}
+    .wk-entry.resolved{opacity:.6}
+    .wk-entry .ehead{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-size:12px; color:var(--dim); font-weight:700}
+    .etag{padding:2px 9px; border-radius:999px; font-weight:800; font-size:12px; display:inline-flex; align-items:center; gap:4px}
+    .t-progress{background:#e3f3ef; color:var(--accent)}
+    .t-thought{background:#e8eefb; color:#4a6bb8}
+    .t-idea{background:#fff3d6; color:#a86f12}
+    .t-bottleneck{background:#ffe9e0; color:#d2694a}
+    .wk-entry .etxt{white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.45; margin-top:7px}
+    .wk-entry .etask{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:60%}
+    .wk-entry .edel{color:#e5736b}
+    .wk-entry .emade{color:var(--accent2); font-weight:700; font-size:12px}
+    .wk-moreBtn{width:100%; background:none; border:1px dashed var(--line); color:var(--accent); padding:11px; border-radius:12px; font-weight:700; font-size:13px; margin-top:4px}
+
+    /* notes from Claude */
+    .wk-notes{border-color:#cfe9e2; background:linear-gradient(180deg,#f2fbf8,#fff)}
+    .wk-notes h2 i{color:var(--accent2)}
+    .wk-note{font-size:14px; line-height:1.5}
+    .wk-note p{margin:0 0 8px}
+    .wk-note ul{margin:0 0 8px; padding-left:20px}
+    .wk-note li{margin-bottom:3px}
+    .wk-note h4{margin:10px 0 4px; font-size:14px}
+    .wk-oldnote{border-top:1px solid var(--line); padding-top:10px; margin-top:10px}
+    .wk-oldnote .d{font-size:12px; color:var(--dim); font-weight:800; margin-bottom:4px}
+
+    /* reminders & settings dialog */
+    .wk-rem{display:flex; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px}
+    .wk-rem .w{color:var(--accent); font-weight:800; white-space:nowrap; font-size:13px}
+    .wk-rem .x{flex:1; min-width:0; overflow-wrap:anywhere; font-weight:600}
+    .wk-rem button{background:none; color:#e5736b; font-size:16px; padding:0 4px}
+    .wk-rem.past{opacity:.55}
+    .wk-nudge{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:6px 0}
+    .wk-nudge input[type=time]{width:auto; margin:0; padding:8px 10px; font-size:14px}
+    .wk-notif{background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; font-weight:600; color:var(--dim); display:flex; justify-content:space-between; align-items:center; gap:10px}
+    .wk-notif.on{background:#eef8f5; border-color:#cfe9e2; color:var(--accent)}
+    .wk-notif button{background:var(--accent); color:#fff; border-radius:10px; padding:8px 12px; font-weight:800; font-size:13px; white-space:nowrap}
     .wk-dfoot{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:16px}
     .wk-dfoot .r{display:flex; gap:8px}
     .wk-btn{background:var(--card2); border:1px solid var(--line); color:var(--txt); padding:11px 16px; border-radius:12px; font-weight:700; font-size:14px}
-    .wk-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+    .wk-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff; width:auto; padding:11px 16px; font-size:14px; box-shadow:none}
     .wk-btn.danger{background:none; border-color:transparent; color:#e5736b}
     @media (prefers-reduced-motion:reduce){ .wk-tip,.wk-check{transition:none} }
   </style>
@@ -412,18 +502,24 @@
   <!-- ============ WORK — to-do + progress tracker (synced with everything else) ============ -->
   <section id="work" class="hidden">
     <button class="back" onclick="show('home')"><i class="ph ph-arrow-left"></i>back</button>
-    <h1>Work</h1>
+    <div class="wk-head">
+      <h1>Work</h1>
+      <button class="wk-iconBtn" id="wkBell" type="button" aria-label="Reminders and focus settings" title="Reminders and focus settings"><i class="ph ph-bell"></i><span id="wkBellN"></span></button>
+    </div>
     <button class="wk-goal empty" id="wkGoal" title="Tap to set the one goal this tracks">What are you working towards? <i class="ph ph-pencil-simple"></i></button>
+
+    <div class="wk-pomo idle" id="wkPomo"></div>
 
     <div class="wk-tabs" role="tablist" aria-label="Work views">
       <button class="wk-tab on" id="wkTabTasks" role="tab" aria-selected="true" onclick="wkView('tasks')"><i class="ph ph-check-square"></i>Tasks</button>
+      <button class="wk-tab" id="wkTabLog" role="tab" aria-selected="false" onclick="wkView('log')"><i class="ph ph-notebook"></i>Log</button>
       <button class="wk-tab" id="wkTabProgress" role="tab" aria-selected="false" onclick="wkView('progress')"><i class="ph ph-chart-bar"></i>Progress</button>
     </div>
 
     <div id="wkTasks">
       <form class="wk-composer" id="wkComposer" autocomplete="off">
         <div class="wk-row">
-          <input id="wk_title" placeholder="Add a work task" aria-label="Task title" required>
+          <input id="wk_title" placeholder="Add to Today" aria-label="Task title" required>
           <button class="wk-addBtn" type="submit">Add</button>
         </div>
         <div class="wk-opts hidden" id="wkOpts">
@@ -437,17 +533,37 @@
       </form>
 
       <div class="wk-filters" id="wkFilters">
-        <button type="button" class="chip on" data-f="open">Open<span class="n" id="wkNOpen"></span></button>
-        <button type="button" class="chip" data-f="today">Due today<span class="n" id="wkNToday"></span></button>
-        <button type="button" class="chip" data-f="upcoming">Upcoming<span class="n" id="wkNUpcoming"></span></button>
+        <button type="button" class="chip on" data-f="today">Today<span class="n" id="wkNToday"></span></button>
+        <button type="button" class="chip" data-f="week">This week<span class="n" id="wkNWeek"></span></button>
+        <button type="button" class="chip" data-f="later">Later<span class="n" id="wkNLater"></span></button>
         <button type="button" class="chip" data-f="done">Done<span class="n" id="wkNDone"></span></button>
         <select id="wkCatFilter" aria-label="Filter by category"><option value="">All categories</option></select>
       </div>
+      <div id="wkPlanCard"></div>
       <div id="wkList"></div>
     </div>
 
+    <div id="wkLog" class="hidden">
+      <form class="wk-composer" id="wkLogForm" autocomplete="off">
+        <textarea id="wk_log_text" rows="2" maxlength="4000" placeholder="What's happening? Progress, a thought, an idea, a blocker…" aria-label="Log entry"></textarea>
+        <div class="wk-tags" id="wkLogTags" role="radiogroup" aria-label="Kind of entry"></div>
+        <div class="wk-log-row">
+          <select id="wk_log_task" aria-label="Link to a task"><option value="">No task</option></select>
+          <button class="wk-addBtn" type="submit">Log</button>
+        </div>
+      </form>
+      <div class="wk-filters" id="wkLogFilters"></div>
+      <input class="wk-search" id="wkLogSearch" type="search" placeholder="Search the log" aria-label="Search the log">
+      <div id="wkLogList"></div>
+    </div>
+
     <div id="wkProgress" class="hidden">
+      <div class="wk-panel wk-notes hidden" id="wkNotes"></div>
       <div class="wk-tiles" id="wkTiles"></div>
+      <div class="wk-panel">
+        <div class="wk-ph"><h2>Week by week</h2><p>What you planned, finished and carried on</p></div>
+        <div id="wkHist"></div>
+      </div>
       <div class="wk-panel">
         <div class="wk-ph"><h2>Tasks done per day</h2><p>Last 30 days</p></div>
         <div class="wk-chart" id="wkChartDays"></div>
@@ -492,6 +608,8 @@
       <div><label for="wk_e_pri">Priority</label><select id="wk_e_pri"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
       <div><label for="wk_e_due">Due</label><input id="wk_e_due" type="date"></div>
       <div><label for="wk_e_est">Estimate (min)</label><input id="wk_e_est" type="number" min="1"></div>
+      <div><label for="wk_e_plan">Plan for</label><select id="wk_e_plan"><option value="today">Today</option><option value="week">This week</option><option value="later">Later</option></select></div>
+      <div><label for="wk_e_rem">Remind me</label><input id="wk_e_rem" type="datetime-local"></div>
     </div>
     <label class="wk-elabel" for="wk_e_subs">Steps</label>
     <div id="wk_e_subs"></div>
@@ -503,15 +621,51 @@
   </form>
 </dialog>
 
+<!-- reminders, daily nudges, focus timer lengths -->
+<dialog id="wkRemind" class="wk-dlg">
+  <form method="dialog" id="wkRemForm" autocomplete="off">
+    <h2>Reminders &amp; focus</h2>
+    <div class="wk-notif" id="wkNotif"></div>
+    <label class="wk-elabel" for="wk_r_text">New reminder</label>
+    <input id="wk_r_text" placeholder="e.g. Call accounts" maxlength="200" style="margin-top:0">
+    <div class="wk-row" style="margin-top:6px"><input id="wk_r_when" type="datetime-local" aria-label="When" style="margin-top:0"><button class="wk-addBtn" type="button" id="wk_r_add">Add</button></div>
+    <label class="wk-elabel">Coming up</label>
+    <div id="wkRemList"></div>
+    <label class="wk-elabel">Daily nudges</label>
+    <div id="wkNudges"></div>
+    <label class="wk-elabel">Focus timer (minutes)</label>
+    <div class="wk-opts" id="wkPomoSet"></div>
+    <div class="wk-dfoot"><span></span><button class="wk-btn primary" type="submit">Close</button></div>
+  </form>
+</dialog>
+
+<!-- shown when a focus round ends -->
+<dialog id="wkPomoLog" class="wk-dlg">
+  <form method="dialog" id="wkPomoForm" autocomplete="off">
+    <h2>Round done</h2>
+    <p class="wk-dsub" id="wkPomoSub"></p>
+    <textarea id="wk_pl_text" rows="3" maxlength="4000" placeholder="What did you get done?" aria-label="What did you get done?" style="margin-top:0"></textarea>
+    <div class="wk-dfoot"><button class="wk-btn" type="button" id="wk_pl_skip">Skip</button><button class="wk-btn primary" type="submit">Save to log</button></div>
+  </form>
+</dialog>
+
 <script>
 const KEY='momentum.v1';
+var WORK_ARRS = ['tasks','entries','reminders','sessions','reviews'], WORK_OBJS = ['pomo','prefs','planned'];   // var: the sync module reads these off window
 let state = load();
 let timer = null, remaining = 0, total = 0, currentId = null;
 let filterMin = 0, mood = null;
 let pendingNext = null;                 // a paired follow-on task queued after Done
 const RING_C = 327;   // circumference of the r=52 timer ring
 
-function normWork(w){ w = w || {}; return { goal: typeof w.goal === 'string' ? w.goal : '', goalAt: +w.goalAt || 0, tasks: Array.isArray(w.tasks) ? w.tasks : [] }; }
+/* work = { goal, goalAt, tasks[], entries[] (log), reminders[], sessions[] (focus rounds), reviews[] (notes from Claude),
+   pomo (running timer), prefs, planned ({day, week}) }. Arrays merge per item by updatedAt; the three objects by `at`. */
+function normWork(w){
+  w = w || {}; const o = { goal: typeof w.goal === 'string' ? w.goal : '', goalAt: +w.goalAt || 0 };
+  WORK_ARRS.forEach(k => o[k] = Array.isArray(w[k]) ? w[k] : []);
+  WORK_OBJS.forEach(k => o[k] = (w[k] && typeof w[k] === 'object') ? w[k] : null);
+  return o;
+}
 function load(){
   try{
     const d = JSON.parse(localStorage.getItem(KEY)) || {};
@@ -952,27 +1106,64 @@ const fmtMin = m => { if(!m) return ''; const h = Math.floor(m/60), r = m%60; re
 const fmtHours = h => h == null ? '–' : h < 1 ? Math.round(h*60)+' min' : h < 48 ? (Math.round(h*10)/10)+' h' : (Math.round(h/24*10)/10)+' days';
 const PRI = { high:0, medium:1, low:2 };
 
-let view = 'tasks', filter = 'open', cat = '', editing = null;
+let view = 'tasks', filter = 'today', cat = '', editing = null;
 const expanded = new Set();                                   // task ids showing their steps
 const subs = t => Array.isArray(t.subtasks) ? t.subtasks : [];
-try{ if(localStorage.getItem('wk.view') === 'progress') view = 'progress';
-     const f = localStorage.getItem('wk.filter'); if(['open','today','upcoming','done'].includes(f)) filter = f; }catch(e){}
+try{ const v = localStorage.getItem('wk.view'); if(['tasks','log','progress'].includes(v)) view = v;
+     const f = localStorage.getItem('wk.filter'); if(['today','week','later','done'].includes(f)) filter = f; }catch(e){}
 
 const W = () => state.work;
+const workVisible = () => !document.getElementById('work').classList.contains('hidden');
 function commit(){ save(); renderWork(); }
 function upsert(t){ t = { ...t, updatedAt: Date.now() }; const ts = W().tasks; const i = ts.findIndex(x => x.id === t.id); if(i >= 0) ts[i] = t; else ts.push(t); commit(); }
-function remove(id){ W().tasks = W().tasks.filter(x => x.id !== id); forget(id); commit(); }
+function remove(id){
+  W().tasks = W().tasks.filter(x => x.id !== id); forget(id);
+  W().reminders.filter(r => r.taskId === id).forEach(r => forget(r.id));
+  W().reminders = W().reminders.filter(r => r.taskId !== id);
+  commit();
+}
+const fmtTime = ms => new Date(ms).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+const fmtWhen = ms => { const k = dayKey(ms), tk = today(); return (k === tk ? '' : k === addDays(tk, 1) ? 'Tomorrow ' : fmtDay(k) + ', ') + fmtTime(ms); };
+const toLocalInput = ms => { const d = new Date(ms); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes()); };
+
+/* ----- planning: every open task sits in Today, This week or Later.
+   days[] / weeks[] record each day / week (Monday key) the task was planned for,
+   which is what "planned vs done" and "carried over" are counted from. ----- */
+const BUCKETS = { today:'Today', week:'This week', later:'Later' };
+const planOf = t => t.plan || 'week';                         // tasks from before planning existed start in This week
+function withPlan(t, p){
+  const tk = today(), ws = weekStart(tk);
+  let days = Array.isArray(t.days) ? t.days.slice() : [], weeks = Array.isArray(t.weeks) ? t.weeks.slice() : [];
+  if(p === 'today'){ if(days[days.length-1] !== tk) days.push(tk); if(weeks[weeks.length-1] !== ws) weeks.push(ws); }
+  else { days = days.filter(d => d !== tk); if(p === 'later') weeks = weeks.filter(w => w !== ws); else if(weeks[weeks.length-1] !== ws) weeks.push(ws); }
+  return { ...t, plan: p, days, weeks };
+}
+/* a new day / week: whatever is still open in Today or This week is carried into it */
+function rollover(){
+  const tk = today(), ws = weekStart(tk); let n = 0;
+  W().tasks = W().tasks.map(t => {
+    if(t.done) return t;
+    const p = planOf(t), days = Array.isArray(t.days) ? t.days : [], weeks = Array.isArray(t.weeks) ? t.weeks : [];
+    const needDay = p === 'today' && days[days.length-1] !== tk, needWeek = p !== 'later' && weeks[weeks.length-1] !== ws;
+    if(!needDay && !needWeek && t.plan) return t;
+    n++;
+    return { ...t, plan: p, days: needDay ? [...days, tk] : days, weeks: needWeek ? [...weeks, ws] : weeks, updatedAt: Date.now() };
+  });
+  if(n) save();
+  return n > 0;
+}
+window.__wkRollover = rollover;
 
 /* ----- entry points used by the rest of the app ----- */
 window.openWork = function(){ show('work'); renderWork(); };
 window.wkView = function(v){ view = v; try{ localStorage.setItem('wk.view', v); }catch(e){} renderWork(); };
 window.renderWork = function(){
-  renderGoal();
-  q('#wkTabTasks').classList.toggle('on', view === 'tasks'); q('#wkTabTasks').setAttribute('aria-selected', String(view === 'tasks'));
-  q('#wkTabProgress').classList.toggle('on', view === 'progress'); q('#wkTabProgress').setAttribute('aria-selected', String(view === 'progress'));
-  q('#wkTasks').classList.toggle('hidden', view !== 'tasks');
-  q('#wkProgress').classList.toggle('hidden', view !== 'progress');
-  if(view === 'tasks') renderList(); else renderProgress();
+  rollover();
+  renderGoal(); renderPomoBar(true); renderBell();
+  [['tasks', '#wkTabTasks', '#wkTasks'], ['log', '#wkTabLog', '#wkLog'], ['progress', '#wkTabProgress', '#wkProgress']].forEach(([v, tab, pane]) => {
+    q(tab).classList.toggle('on', view === v); q(tab).setAttribute('aria-selected', String(view === v)); q(pane).classList.toggle('hidden', view !== v);
+  });
+  if(view === 'tasks') renderList(); else if(view === 'log') renderLog(); else renderProgress();
 };
 
 /* ----- goal line ----- */
@@ -993,7 +1184,7 @@ q('#wkGoal').addEventListener('click', () => {
   input.addEventListener('blur', () => finish(true));
 });
 
-/* ----- composer ----- */
+/* ----- composer: adds to the section you're looking at ----- */
 q('#wkMore').addEventListener('click', e => {
   const open = q('#wkOpts').classList.contains('hidden');
   q('#wkOpts').classList.toggle('hidden', !open);
@@ -1004,16 +1195,15 @@ q('#wkComposer').addEventListener('submit', e => {
   e.preventDefault();
   const title = q('#wk_title').value.trim(); if(!title){ toast('Give it a title'); return; }
   const est = parseInt(q('#wk_est').value, 10);
-  const t = { id: uid(), title, category: q('#wk_cat').value.trim(), priority: q('#wk_pri').value, due: q('#wk_due').value || null,
-    estimate: est > 0 ? est : null, done: false, createdAt: new Date().toISOString(), completedAt: null };
-  const tk = today();
-  if(filter === 'done' || (filter === 'today' && !(t.due && t.due <= tk)) || (filter === 'upcoming' && t.due && t.due <= tk)) setFilter('open');
+  if(filter === 'done') setFilter('today');
+  const t = withPlan({ id: uid(), title, category: q('#wk_cat').value.trim(), priority: q('#wk_pri').value, due: q('#wk_due').value || null,
+    estimate: est > 0 ? est : null, done: false, createdAt: new Date().toISOString(), completedAt: null }, filter);
   upsert(t);
   q('#wk_title').value = ''; q('#wk_est').value = ''; q('#wk_title').focus();
-  toast('Added');
+  toast('Added to ' + BUCKETS[filter]);
 });
 
-/* ----- filters ----- */
+/* ----- sections ----- */
 function setFilter(f){ filter = f; try{ localStorage.setItem('wk.filter', f); }catch(e){} }
 q('#wkFilters').addEventListener('click', e => { const b = e.target.closest('.chip'); if(b){ setFilter(b.dataset.f); renderList(); } });
 q('#wkCatFilter').addEventListener('change', e => { cat = e.target.value; renderList(); });
@@ -1026,62 +1216,83 @@ function sortOpen(a, b){
   if(PRI[a.priority] !== PRI[b.priority]) return PRI[a.priority] - PRI[b.priority];
   return a.createdAt < b.createdAt ? -1 : 1;
 }
+const byDoneDesc = (a, b) => (b.completedAt || '') < (a.completedAt || '') ? -1 : 1;
 function visible(){
   const tk = today();
-  let ts = W().tasks.filter(x => !cat || (x.category || '') === cat);
-  switch(filter){
-    case 'today': ts = ts.filter(x => !x.done && x.due && x.due <= tk); break;
-    case 'upcoming': ts = ts.filter(x => !x.done && (!x.due || x.due > tk)); break;
-    case 'done': ts = ts.filter(x => x.done); break;
-    default: ts = ts.filter(x => !x.done);
-  }
-  return filter === 'done' ? ts.sort((a, b) => (b.completedAt || '') < (a.completedAt || '') ? -1 : 1) : ts.sort(sortOpen);
+  const ts = W().tasks.filter(x => !cat || (x.category || '') === cat);
+  if(filter === 'done') return { open: ts.filter(x => x.done).sort(byDoneDesc), doneToday: [] };
+  const open = ts.filter(x => !x.done && planOf(x) === filter).sort(sortOpen);
+  const doneToday = filter === 'today' ? ts.filter(x => x.done && x.completedAt && dayKey(x.completedAt) === tk).sort(byDoneDesc) : [];
+  return { open, doneToday };
 }
 function dueChip(t){
   if(!t.due || t.done) return '';
   const tk = today();
   if(t.due < tk){ const n = Math.round((fromKey(tk) - fromKey(t.due))/864e5); return `<span class="over">Overdue ${n}d</span>`; }
-  if(t.due === tk) return `<span class="today">Today</span>`;
-  if(t.due === addDays(tk, 1)) return `<span>Tomorrow</span>`;
-  return `<span>${esc(fmtDay(t.due))}</span>`;
+  if(t.due === tk) return `<span class="today">Due today</span>`;
+  if(t.due === addDays(tk, 1)) return `<span>Due tomorrow</span>`;
+  return `<span>Due ${esc(fmtDay(t.due))}</span>`;
 }
+function carryChip(t){
+  if(t.done) return '';
+  const tk = today(), ws = weekStart(tk), p = planOf(t);
+  if(p === 'today'){ const n = (t.days || []).filter(d => d < tk).length; if(n) return `<span class="carry"><i class="ph ph-arrow-bend-down-right"></i> Carried over${n > 1 ? ' ×' + n : ''}</span>`; }
+  if(p !== 'later'){ const n = (t.weeks || []).filter(w => w < ws).length; if(n && p === 'week') return `<span class="carry"><i class="ph ph-arrow-bend-down-right"></i> From last week${n > 1 ? ' ×' + n : ''}</span>`; }
+  return '';
+}
+function focusByTask(){ const m = {}; W().sessions.forEach(s => { if(s.taskId) m[s.taskId] = (m[s.taskId] || 0) + (s.min || 0); }); return m; }
 function renderList(){
-  const tk = today(), all = W().tasks, open = all.filter(x => !x.done);
-  q('#wkNOpen').textContent = open.length || '';
-  q('#wkNToday').textContent = open.filter(x => x.due && x.due <= tk).length || '';
-  q('#wkNUpcoming').textContent = open.filter(x => !x.due || x.due > tk).length || '';
+  const all = W().tasks, open = all.filter(x => !x.done), cnt = b => open.filter(x => planOf(x) === b).length || '';
+  q('#wkNToday').textContent = cnt('today'); q('#wkNWeek').textContent = cnt('week'); q('#wkNLater').textContent = cnt('later');
   q('#wkNDone').textContent = all.filter(x => x.done).length || '';
   document.querySelectorAll('#wkFilters .chip').forEach(b => b.classList.toggle('on', b.dataset.f === filter));
+  q('#wk_title').placeholder = 'Add to ' + BUCKETS[filter === 'done' ? 'today' : filter];
 
   const cats = [...new Set(all.map(x => x.category).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   if(cat && !cats.includes(cat)) cat = '';
   q('#wkCats').innerHTML = cats.map(c => `<option value="${esc(c)}">`).join('');
   q('#wkCatFilter').innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option value="${esc(c)}"${c === cat ? ' selected' : ''}>${esc(c)}</option>`).join('');
 
-  const ts = visible(), list = q('#wkList');
-  if(!ts.length){
-    const msg = { open: ['Nothing open', all.length ? 'Everything is ticked off. Add the next thing.' : 'Add your first work task above.'],
-      today: ['Nothing due today', 'No overdue or due-today tasks.'], upcoming: ['Nothing upcoming', 'No tasks scheduled ahead.'],
+  renderPlanCard();
+  const { open: ts, doneToday } = visible(), list = q('#wkList'), fm = focusByTask();
+  if(!ts.length && !doneToday.length){
+    const msg = { today: ['Nothing planned for today', all.length ? 'Pull something in from This week, or add one above.' : 'Add your first work task above.'],
+      week: ['Nothing in This week', 'Add what you want to get through this week, or move tasks in from Later.'],
+      later: ['Later is empty', 'Park tasks here that aren’t for this week.'],
       done: ['Nothing finished yet', 'Completed tasks will show here.'] }[filter];
     list.innerHTML = `<div class="wk-empty"><b>${msg[0]}</b>${msg[1]}</div>`; return;
   }
-  list.innerHTML = ts.map(x => `
+  let html = ts.map(x => taskHTML(x, fm)).join('');
+  if(!ts.length) html = `<div class="wk-empty"><b>All done for today</b>Everything planned is ticked off.</div>`;
+  if(doneToday.length) html += `<div class="wk-split">Done today · ${doneToday.length}</div>` + doneToday.map(x => taskHTML(x, fm)).join('');
+  list.innerHTML = html;
+}
+function taskHTML(x, fm){
+  const r = taskReminder(x.id), p = W().pomo, focusing = p && p.phase === 'focus' && p.taskId === x.id;
+  const moves = Object.keys(BUCKETS).filter(b => b !== planOf(x));
+  return `
     <div class="wk-task${x.done ? ' done' : ''}" data-id="${esc(x.id)}" data-p="${esc(x.priority || 'medium')}">
       <button type="button" class="wk-check" aria-label="${x.done ? 'Mark as not done' : 'Mark done'}" aria-pressed="${x.done}"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button>
       <div class="wk-body">
         <button type="button" class="wk-title" aria-label="Edit task: ${esc(x.title)}">${esc(x.title)}</button>
         <div class="wk-meta">
+          ${carryChip(x)}
           ${x.category ? `<span class="cat">${esc(x.category)}</span>` : ''}
           ${x.priority === 'high' ? '<span>High priority</span>' : x.priority === 'low' ? '<span class="plain">Low priority</span>' : ''}
           ${dueChip(x)}
-          ${x.estimate ? `<span class="plain">${fmtMin(x.estimate)}</span>` : ''}
+          ${r && !x.done ? `<span><i class="ph ph-bell"></i> ${esc(fmtWhen(r.when))}</span>` : ''}
+          ${x.estimate || fm[x.id] ? `<span class="plain">${fm[x.id] ? '<i class="ph ph-timer"></i> ' + fmtMin(fm[x.id]) + (x.estimate ? ' of ' + fmtMin(x.estimate) : ' focused') : fmtMin(x.estimate)}</span>` : ''}
           ${x.done && x.completedAt ? `<span class="plain">Done ${esc(fmtDay(dayKey(x.completedAt)))}</span>` : ''}
           ${stepsChip(x)}
         </div>
         ${subs(x).length && !expanded.has(x.id) ? `<div class="wk-subbar"><i style="width:${subs(x).filter(s => s.done).length / subs(x).length * 100}%"></i></div>` : ''}
         ${renderSubs(x)}
+        ${x.done ? '' : `<div class="wk-acts">
+          ${focusing ? '<span class="now"><i class="ph-fill ph-timer"></i> Focusing</span>' : '<button type="button" data-act="focus"><i class="ph ph-play"></i> Focus</button>'}
+          ${moves.map(b => `<button type="button" data-move="${b}"><i class="ph ph-arrow-right"></i> ${BUCKETS[b]}</button>`).join('')}
+        </div>`}
       </div>
-    </div>`).join('');
+    </div>`;
 }
 function stepsChip(x){
   const ss = subs(x), open = expanded.has(x.id);
@@ -1101,11 +1312,16 @@ function renderSubs(x){
 q('#wkList').addEventListener('click', e => {
   const row = e.target.closest('.wk-task'); if(!row) return;
   const t = W().tasks.find(x => x.id === row.dataset.id); if(!t) return;
+  const mv = e.target.closest('[data-move]');
   if(e.target.closest('.wk-check')){
     const done = !t.done, now = new Date().toISOString();
     const subtasks = done ? subs(t).map(s => s.done ? s : { ...s, done: true, doneAt: now }) : subs(t);
     upsert({ ...t, done, completedAt: done ? now : null, subtasks });
     if(done) toast('Done. Nice one.');
+  } else if(mv){
+    upsert(withPlan(t, mv.dataset.move)); toast('Moved to ' + BUCKETS[mv.dataset.move]);
+  } else if(e.target.closest('[data-act="focus"]')){
+    pomoStart(t.id);
   } else if(e.target.closest('[data-act="toggle"]')){
     if(expanded.has(t.id)) expanded.delete(t.id); else expanded.add(t.id);
     renderList();
@@ -1114,7 +1330,7 @@ q('#wkList').addEventListener('click', e => {
     const sid = e.target.closest('.wk-subrow').dataset.sid;
     const subtasks = subs(t).map(s => s.id === sid ? { ...s, done: !s.done, doneAt: !s.done ? new Date().toISOString() : null } : s);
     upsert({ ...t, subtasks });
-    if(!t.done && subtasks.length && subtasks.every(s => s.done)) toast('All steps done \u2014 tick the task when you\u2019re ready');
+    if(!t.done && subtasks.length && subtasks.every(s => s.done)) toast('All steps done — tick the task when you’re ready');
   } else if(e.target.closest('.wk-title')) openEditor(t);
 });
 q('#wkList').addEventListener('submit', e => {
@@ -1126,11 +1342,51 @@ q('#wkList').addEventListener('submit', e => {
   const inp = q(`.wk-task[data-id="${t.id}"] .wk-subadd input`); if(inp) inp.focus();
 });
 
+/* ----- plan your week / plan your day ----- */
+let planHidden = '';                                          // "not now" for this session only
+function renderPlanCard(){
+  const el = q('#wkPlanCard'), tk = today(), ws = weekStart(tk), pl = W().planned || {};
+  const open = W().tasks.filter(t => !t.done && (!cat || (t.category || '') === cat));
+  let kind = '';
+  if(pl.week !== ws && (filter === 'today' || filter === 'week') && planHidden !== 'week' + ws && open.length) kind = 'week';
+  else if(pl.day !== tk && filter === 'today' && planHidden !== 'day' + tk && open.some(t => planOf(t) !== 'later')) kind = 'day';
+  if(!kind){ el.innerHTML = ''; return; }
+  const src = kind === 'week' ? open : open.filter(t => planOf(t) !== 'later');
+  const isOn = t => kind === 'week' ? planOf(t) !== 'later' : planOf(t) === 'today';
+  src.sort((a, b) => (isOn(b) - isOn(a)) || sortOpen(a, b));
+  const head = kind === 'week'
+    ? ['<i class="ph ph-calendar-check"></i> Plan this week', 'Tick what you’ll take on this week. Unticked tasks wait in Later.']
+    : ['<i class="ph ph-sun-horizon"></i> Plan today', 'Tick what you’ll do today. The rest stays in This week.'];
+  el.innerHTML = `<div class="wk-plancard" data-kind="${kind}"><h3>${head[0]}</h3><p>${head[1]}</p>
+    <div class="wk-pick">${src.map(t => `<button type="button" data-pick="${esc(t.id)}" class="${isOn(t) ? 'on' : ''}" aria-pressed="${isOn(t)}"><i class="ph-fill ph-check-circle"></i>${esc(t.title)}</button>`).join('')}</div>
+    <div class="r"><button type="button" class="wk-btn" data-plan="later">Not now</button><button type="button" class="wk-btn primary" data-plan="done">Done planning</button></div></div>`;
+}
+q('#wkPlanCard').addEventListener('click', e => {
+  const card = e.target.closest('.wk-plancard'); if(!card) return;
+  const kind = card.dataset.kind, tk = today(), ws = weekStart(tk);
+  const pick = e.target.closest('[data-pick]'), act = e.target.closest('[data-plan]');
+  if(pick){
+    const t = W().tasks.find(x => x.id === pick.dataset.pick); if(!t) return;
+    const next = kind === 'week' ? (planOf(t) === 'later' ? 'week' : 'later') : (planOf(t) === 'today' ? 'week' : 'today');
+    t.updatedAt = Date.now();
+    const i = W().tasks.findIndex(x => x.id === t.id); W().tasks[i] = { ...withPlan(t, next), updatedAt: Date.now() };
+    save();
+    const on = kind === 'week' ? next !== 'later' : next === 'today';
+    pick.classList.toggle('on', on); pick.setAttribute('aria-pressed', String(on));   // keep the list in place while picking
+  } else if(act){
+    if(act.dataset.plan === 'done'){ W().planned = { ...(W().planned || {}), [kind]: kind === 'week' ? ws : tk, at: Date.now() }; save(); toast(kind === 'week' ? 'Week planned' : 'Day planned'); }
+    else planHidden = kind + (kind === 'week' ? ws : tk);
+    renderList();
+  }
+});
+
 /* ----- editor ----- */
 function openEditor(t){
   editing = t;
   q('#wk_e_title').value = t.title; q('#wk_e_cat').value = t.category || ''; q('#wk_e_pri').value = t.priority || 'medium';
   q('#wk_e_due').value = t.due || ''; q('#wk_e_est').value = t.estimate || '';
+  q('#wk_e_plan').value = planOf(t); q('#wk_e_plan').disabled = !!t.done;
+  const r = taskReminder(t.id); q('#wk_e_rem').value = r ? toLocalInput(r.when) : '';
   q('#wk_e_subs').innerHTML = '';
   subs(t).forEach(s => addEditRow(s));
   q('#wkEditor').showModal();
@@ -1152,16 +1408,297 @@ q('#wkEditForm').addEventListener('submit', e => {
   const est = parseInt(q('#wk_e_est').value, 10);
   const subtasks = [...document.querySelectorAll('#wk_e_subs .wk-erow')].map(r => ({
     id: r.dataset.sid || uid(), title: r.querySelector('input').value.trim(), done: !!r.dataset.done, doneAt: r.dataset.doneAt || null })).filter(x => x.title);
-  upsert({ ...editing, title, category: q('#wk_e_cat').value.trim(), priority: q('#wk_e_pri').value, due: q('#wk_e_due').value || null, estimate: est > 0 ? est : null, subtasks });
+  let t = { ...editing, title, category: q('#wk_e_cat').value.trim(), priority: q('#wk_e_pri').value, due: q('#wk_e_due').value || null, estimate: est > 0 ? est : null, subtasks };
+  const p = q('#wk_e_plan').value;
+  if(!editing.done && p !== planOf(editing)) t = withPlan(t, p);
+  setTaskReminder(editing.id, q('#wk_e_rem').value);
+  upsert(t);
   q('#wkEditor').close();
 });
 q('#wk_e_delete').addEventListener('click', () => {
   if(!editing) return; const id = editing.id; q('#wkEditor').close(); remove(id); toast('Deleted');
 });
 
+/* ============ REMINDERS + DAILY NUDGES ============
+   reminders[] = {id, text, taskId, when(ms), fired, firedAt}. Every open copy of the app
+   checks them; the first to fire one marks it fired, and that syncs to the others. */
+const DEF_PREFS = { pomo: { focus:25, short:5, long:15, every:4 },
+  nudges: { day: { on:false, time:'09:30' }, week: { on:false, time:'09:30' }, log: { on:false, time:'18:30' } } };
+function getPrefs(){
+  const p = W().prefs || {}, n = p.nudges || {};
+  return { pomo: { ...DEF_PREFS.pomo, ...(p.pomo || {}) },
+    nudges: { day: { ...DEF_PREFS.nudges.day, ...(n.day || {}) }, week: { ...DEF_PREFS.nudges.week, ...(n.week || {}) }, log: { ...DEF_PREFS.nudges.log, ...(n.log || {}) } } };
+}
+function setPrefs(ch){ const p = getPrefs(); W().prefs = { pomo: { ...p.pomo, ...(ch.pomo || {}) }, nudges: { ...p.nudges, ...(ch.nudges || {}) }, at: Date.now() }; save(); }
+const taskReminder = id => W().reminders.find(r => r.taskId === id && !r.fired);
+function setTaskReminder(id, val){
+  const ex = taskReminder(id), when = val ? new Date(val).getTime() : 0;
+  if(ex && !when){ W().reminders = W().reminders.filter(r => r.id !== ex.id); forget(ex.id); return; }
+  if(!when || (ex && ex.when === when)) return;
+  if(ex) W().reminders = W().reminders.map(r => r.id === ex.id ? { ...r, when, updatedAt: Date.now() } : r);
+  else W().reminders.push({ id: uid(), text: '', taskId: id, when, fired: false, firedAt: null, updatedAt: Date.now() });
+}
+async function notify(title, body, tag){
+  try{ playChime(); }catch(e){}
+  if(!('Notification' in window) || Notification.permission !== 'granted'){ toast(title + (body ? ' — ' + body : '')); return; }
+  const opts = { body: body || '', tag: tag || 'charaivati', icon: 'icon.svg', badge: 'icon.svg', renotify: true };
+  try{ const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if(reg){ await reg.showNotification(title, opts); return; } }catch(e){}
+  try{ new Notification(title, opts); }catch(e){ toast(title); }
+}
+function checkReminders(){
+  const now = Date.now(); let ch = false; const keep = [];
+  W().reminders.forEach(r => {
+    if(r.fired && (r.firedAt || 0) < now - 30*864e5){ forget(r.id); ch = true; return; }   // tidy up a month after
+    if(!r.fired && r.when <= now){
+      const t = r.taskId ? W().tasks.find(x => x.id === r.taskId) : null;
+      if(now - r.when < 6*36e5 && !(t && t.done)) notify('Reminder', t ? t.title : r.text, 'rem-' + r.id);   // skip ones missed by hours
+      r = { ...r, fired: true, firedAt: now, updatedAt: now }; ch = true;
+    }
+    keep.push(r);
+  });
+  if(ch){ W().reminders = keep; save(); if(workVisible()) renderWork(); }
+  checkNudges();
+}
+const toMin = s => { const [h, m] = String(s || '0:0').split(':').map(Number); return (h || 0)*60 + (m || 0); };
+function checkNudges(){
+  const n = getPrefs().nudges, now = new Date(), tk = today(), ws = weekStart(tk), pl = W().planned || {};
+  let seen = {}; try{ seen = JSON.parse(localStorage.getItem('wk.nudged')) || {}; }catch(e){}
+  const hm = now.getHours()*60 + now.getMinutes();
+  const due = k => n[k].on && seen[k] !== tk && hm >= toMin(n[k].time) && hm < toMin(n[k].time) + 12*60;
+  const fire = (k, title, body) => { seen[k] = tk; try{ localStorage.setItem('wk.nudged', JSON.stringify(seen)); }catch(e){} notify(title, body, 'nudge-' + k); };
+  if(due('week') && pl.week !== ws) fire('week', 'Plan your week', 'Pick what you’ll take on this week.');
+  if(due('day') && pl.day !== tk) fire('day', 'Plan your day', 'Pull today’s tasks in from This week.');
+  if(due('log') && !W().entries.some(e => dayKey(e.at) === tk && toMin(fmt24(e.at)) >= toMin(n.log.time) - 60))
+    fire('log', 'Log your day', 'A line or two: progress, ideas, anything that blocked you.');
+}
+const fmt24 = ms => { const d = new Date(ms); return d.getHours() + ':' + d.getMinutes(); };
+
+function renderBell(){ const n = W().reminders.filter(r => !r.fired).length; q('#wkBellN').textContent = n || ''; }
+function renderNotif(){
+  const el = q('#wkNotif');
+  if(!('Notification' in window)){ el.className = 'wk-notif'; el.innerHTML = 'This browser can’t show notifications, so reminders appear inside the app.'; return; }
+  const p = Notification.permission;
+  el.className = 'wk-notif' + (p === 'granted' ? ' on' : '');
+  el.innerHTML = p === 'granted' ? '<span><i class="ph ph-bell-ringing"></i> Notifications are on</span>'
+    : p === 'denied' ? '<span>Notifications are blocked. Allow them for this site in the browser’s site settings.</span>'
+    : '<span>Turn on notifications so reminders pop up even when the app is in the background.</span><button type="button" id="wkNotifOn">Turn on</button>';
+  const b = q('#wkNotifOn'); if(b) b.addEventListener('click', () => Notification.requestPermission().then(renderNotif));
+}
+function renderRemList(){
+  const now = Date.now(), title = r => { const t = r.taskId && W().tasks.find(x => x.id === r.taskId); return t ? t.title : r.text || 'Reminder'; };
+  const up = W().reminders.filter(r => !r.fired).sort((a, b) => a.when - b.when);
+  const past = W().reminders.filter(r => r.fired && r.firedAt > now - 2*864e5).sort((a, b) => b.when - a.when).slice(0, 5);
+  q('#wkRemList').innerHTML = (up.length ? '' : '<div class="wk-rem past"><span class="x">Nothing coming up. Add one above, or set “Remind me” on a task.</span></div>')
+    + up.concat(past).map(r => `<div class="wk-rem${r.fired ? ' past' : ''}" data-rid="${esc(r.id)}"><span class="w">${esc(fmtWhen(r.when))}</span><span class="x">${r.taskId ? '<i class="ph ph-check-square"></i> ' : ''}${esc(title(r))}</span><button type="button" aria-label="Delete reminder"><i class="ph ph-x"></i></button></div>`).join('');
+}
+function renderSettings(){
+  const p = getPrefs();
+  const labels = { day: 'Plan your day', week: 'Plan your week', log: 'Log your day' };
+  q('#wkNudges').innerHTML = Object.keys(labels).map(k => `<div class="wk-nudge"><label class="chkline"><input type="checkbox" class="chk" data-n="${k}"${p.nudges[k].on ? ' checked' : ''}> ${labels[k]}</label><input type="time" data-nt="${k}" value="${esc(p.nudges[k].time)}" aria-label="${labels[k]} time"></div>`).join('');
+  const f = { focus: 'Focus', short: 'Short break', long: 'Long break', every: 'Long break after (rounds)' };
+  q('#wkPomoSet').innerHTML = Object.keys(f).map(k => `<div><label for="wk_pp_${k}">${f[k]}</label><input id="wk_pp_${k}" type="number" min="1" max="${k === 'every' ? 12 : 180}" data-pp="${k}" value="${p.pomo[k]}"></div>`).join('');
+}
+q('#wkBell').addEventListener('click', () => {
+  const d = new Date(Date.now() + 60*6e4); d.setMinutes(0, 0, 0);
+  q('#wk_r_text').value = ''; q('#wk_r_when').value = toLocalInput(d.getTime());
+  renderNotif(); renderRemList(); renderSettings();
+  q('#wkRemind').showModal();
+});
+q('#wk_r_add').addEventListener('click', () => {
+  const text = q('#wk_r_text').value.trim(), v = q('#wk_r_when').value;
+  if(!text){ toast('What should I remind you about?'); q('#wk_r_text').focus(); return; }
+  const when = v ? new Date(v).getTime() : 0;
+  if(!when || when < Date.now() - 6e4){ toast('Pick a time in the future'); return; }
+  W().reminders.push({ id: uid(), text, taskId: null, when, fired: false, firedAt: null, updatedAt: Date.now() });
+  save(); renderRemList(); renderBell(); q('#wk_r_text').value = ''; toast('Reminder set for ' + fmtWhen(when));
+  if('Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(renderNotif);
+});
+q('#wkRemList').addEventListener('click', e => {
+  const b = e.target.closest('button'), row = e.target.closest('[data-rid]'); if(!b || !row) return;
+  W().reminders = W().reminders.filter(r => r.id !== row.dataset.rid); forget(row.dataset.rid); save(); renderRemList(); renderBell();
+  if(workVisible() && view === 'tasks') renderList();
+});
+q('#wkNudges').addEventListener('change', e => {
+  const p = getPrefs(), k = e.target.dataset.n || e.target.dataset.nt; if(!k) return;
+  const nd = { ...p.nudges[k] };
+  if(e.target.dataset.n) nd.on = e.target.checked; else if(e.target.value) nd.time = e.target.value;
+  setPrefs({ nudges: { [k]: nd } });
+  if(nd.on && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(renderNotif);
+});
+q('#wkPomoSet').addEventListener('change', e => {
+  const k = e.target.dataset.pp; if(!k) return;
+  const v = Math.max(1, Math.min(k === 'every' ? 12 : 180, parseInt(e.target.value, 10) || DEF_PREFS.pomo[k]));
+  e.target.value = v; setPrefs({ pomo: { [k]: v } }); renderPomoBar(true);
+});
+
+/* ============ POMODORO ============
+   pomo = {phase: 'focus'|'short'|'long'|null, startedAt, endsAt, left (sec, when paused), min, taskId, round, at}.
+   It stores times, not a countdown, so a reload or another device shows the same clock.
+   Finished focus rounds go to sessions[] with id 's'+startedAt, so two devices can't double-count one. */
+function addSession(s){ if(!W().sessions.some(x => x.id === s.id)) W().sessions.push({ ...s, updatedAt: Date.now() }); }
+function pomoStart(taskId){
+  const now = Date.now(), pp = getPrefs().pomo, p = W().pomo;
+  if(p && p.phase === 'focus') endFocusEarly(p, now);
+  const recent = p && now - (+p.at || 0) < 3*36e5;
+  W().pomo = { phase: 'focus', taskId: taskId || null, startedAt: now, endsAt: now + pp.focus*6e4, left: null, min: pp.focus, round: recent ? (p.round || 0) : 0, at: now };
+  save(); try{ audioCtx(); }catch(e){}
+  if('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+  toast('Focus for ' + pp.focus + ' min');
+  if(workVisible()) renderWork();
+}
+function endFocusEarly(p, now){          // stopping part-way still counts if it was 5+ minutes
+  const leftS = p.left != null ? p.left : Math.max(0, (p.endsAt - now)/1000), m = Math.round((p.min*60 - leftS)/60);
+  if(m >= 5){ addSession({ id: 's' + p.startedAt, taskId: p.taskId || null, start: p.startedAt, end: now, min: m }); toast(fmtMin(m) + ' of focus saved'); }
+}
+function pomoPause(){ const p = W().pomo; if(!p || !p.phase || p.left != null) return; W().pomo = { ...p, left: Math.max(1, Math.ceil((p.endsAt - Date.now())/1000)), endsAt: null, at: Date.now() }; save(); renderPomoBar(true); }
+function pomoResume(){ const p = W().pomo; if(!p || p.left == null) return; W().pomo = { ...p, endsAt: Date.now() + p.left*1000, left: null, at: Date.now() }; save(); renderPomoBar(true); }
+function pomoStop(){
+  const p = W().pomo; if(!p || !p.phase) return; const now = Date.now();
+  if(p.phase === 'focus') endFocusEarly(p, now);
+  W().pomo = { ...p, phase: null, endsAt: null, left: null, at: now }; save();
+  if(workVisible()) renderWork(); else renderPomoBar(true);
+}
+function pomoTick(){
+  const p = W().pomo;
+  if(!p || !p.phase || p.left != null || Date.now() < p.endsAt){ renderPomoBar(false); return; }
+  const now = Date.now(), pp = getPrefs().pomo, fresh = now - p.endsAt < 10*6e4;
+  if(p.phase === 'focus'){
+    const s = { id: 's' + p.startedAt, taskId: p.taskId || null, start: p.startedAt, end: p.endsAt, min: p.min };
+    addSession(s);
+    const round = (p.round || 0) + 1, isLong = round % pp.every === 0, bl = isLong ? pp.long : pp.short;
+    W().pomo = { phase: isLong ? 'long' : 'short', taskId: p.taskId || null, startedAt: p.endsAt, endsAt: p.endsAt + bl*6e4, left: null, min: bl, round, at: now };
+    save();
+    if(fresh){ notify('Focus round done', 'Take a ' + bl + '-minute break.', 'pomo'); openPomoLog(s); }
+    if(workVisible()) renderWork();
+    return pomoTick();                    // the break may be over too, if the app was closed meanwhile
+  }
+  W().pomo = { ...p, phase: null, endsAt: null, left: null, at: now }; save();
+  if(fresh) notify('Break over', 'Ready for the next focus round?', 'pomo');
+  renderPomoBar(true);
+}
+let pomoKey = '';
+function renderPomoBar(full){
+  const el = q('#wkPomo'), p = W().pomo, pp = getPrefs().pomo, active = p && p.phase;
+  if(!active){
+    if(document.title !== 'Charaivati') document.title = 'Charaivati';
+    const recent = p && Date.now() - (+p.at || 0) < 3*36e5, done = recent ? (p.round || 0) % pp.every : 0;
+    const key = 'idle' + pp.focus + done;
+    if(!full && key === pomoKey) return; pomoKey = key;
+    el.className = 'wk-pomo idle';
+    el.innerHTML = `<button type="button" class="pstart" data-p="start"><i class="ph ph-timer"></i> Start a ${pp.focus}-min focus round</button>
+      ${recent && done ? `<span class="prounds" title="${done} of ${pp.every} rounds before a long break">${Array.from({ length: pp.every }, (_, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('')}</span>` : ''}`;
+    return;
+  }
+  const left = p.left != null ? p.left : Math.max(0, Math.ceil((p.endsAt - Date.now())/1000));
+  const mm = pad2(Math.floor(left/60)) + ':' + pad2(left % 60), isF = p.phase === 'focus';
+  document.title = (p.left != null ? '⏸ ' : '') + mm + ' ' + (isF ? 'Focus' : 'Break') + ' — Charaivati';
+  const key = [p.phase, p.left != null, p.taskId, p.round, p.startedAt].join('|');
+  if(!full && key === pomoKey && el.querySelector('.ptime')){ el.querySelector('.ptime').textContent = mm; return; }
+  pomoKey = key;
+  const t = p.taskId && W().tasks.find(x => x.id === p.taskId);
+  el.className = 'wk-pomo ' + (isF ? 'run' : 'brk');
+  el.innerHTML = `<div class="pmain"><div class="plabel">${isF ? 'Focus · round ' + ((p.round || 0) % pp.every + 1) + ' of ' + pp.every : p.phase === 'long' ? 'Long break' : 'Short break'}${p.left != null ? ' · paused' : ''}</div>
+      <div class="ptime" aria-live="off">${mm}</div>${isF && t ? `<div class="ptask">${esc(t.title)}</div>` : ''}</div>
+    <div class="pbtns">${p.left != null ? '<button type="button" data-p="resume" aria-label="Resume" title="Resume"><i class="ph-fill ph-play"></i></button>' : '<button type="button" data-p="pause" aria-label="Pause" title="Pause"><i class="ph-fill ph-pause"></i></button>'}
+      <button type="button" data-p="stop" aria-label="${isF ? 'Stop' : 'Skip break'}" title="${isF ? 'Stop' : 'Skip break'}"><i class="ph-fill ph-${isF ? 'stop' : 'skip-forward'}"></i></button></div>`;
+}
+q('#wkPomo').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]'); if(!b) return;
+  ({ start: () => pomoStart(null), pause: pomoPause, resume: pomoResume, stop: pomoStop })[b.dataset.p]();
+});
+let pomoSession = null;
+function openPomoLog(s){
+  pomoSession = s;
+  const t = s.taskId && W().tasks.find(x => x.id === s.taskId), d = q('#wkPomoLog');
+  q('#wkPomoSub').textContent = s.min + ' minutes' + (t ? ' on “' + t.title + '”' : '') + '. Your break has started.';
+  q('#wk_pl_text').value = '';
+  if(!d.open){ try{ d.showModal(); }catch(e){} }
+  setTimeout(() => q('#wk_pl_text').focus(), 50);
+}
+q('#wk_pl_skip').addEventListener('click', () => q('#wkPomoLog').close());
+q('#wk_pl_text').addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); q('#wkPomoForm').requestSubmit(); } });
+q('#wkPomoForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = q('#wk_pl_text').value.trim();
+  if(text){ addEntry({ text, tag: 'progress', taskId: pomoSession && pomoSession.taskId }); save(); toast('Saved to your log'); if(workVisible()) renderWork(); }
+  q('#wkPomoLog').close();
+});
+
+/* ============ WORK LOG ============
+   entries[] = {id, text, tag, taskId, at, resolved, resolvedAt, taskMade} */
+const TAGS = { progress: ['Progress', 'trend-up'], thought: ['Thought', 'chat-circle-dots'], idea: ['Idea', 'lightbulb'], bottleneck: ['Bottleneck', 'warning'] };
+let logTag = 'progress', logFilter = 'all', logSearch = '', logLimit = 100;
+function addEntry(e){ const now = Date.now(); W().entries.push({ id: uid(), text: e.text, tag: e.tag || 'progress', taskId: e.taskId || null, at: now, resolved: false, resolvedAt: null, taskMade: null, updatedAt: now }); }
+function updEntry(id, ch){ W().entries = W().entries.map(x => x.id === id ? { ...x, ...ch, updatedAt: Date.now() } : x); }
+const taskTitle = id => { const t = id && W().tasks.find(x => x.id === id); return t ? t.title : ''; };
+function renderLog(){
+  q('#wkLogTags').innerHTML = Object.entries(TAGS).map(([k, [l, ic]]) => `<button type="button" role="radio" aria-checked="${k === logTag}" class="chip${k === logTag ? ' on' : ''}" data-tag="${k}"><i class="ph ph-${ic}"></i>${l}</button>`).join('');
+  const sel = q('#wk_log_task'), cur = sel.value;
+  const open = W().tasks.filter(t => !t.done).sort((a, b) => (planOf(a) === 'today' ? 0 : planOf(a) === 'week' ? 1 : 2) - (planOf(b) === 'today' ? 0 : planOf(b) === 'week' ? 1 : 2) || sortOpen(a, b));
+  sel.innerHTML = '<option value="">No task</option>' + open.map(t => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('');
+  sel.value = open.some(t => t.id === cur) ? cur : '';
+  const es = W().entries, openB = es.filter(e => e.tag === 'bottleneck' && !e.resolved).length;
+  const chips = [['all', 'All', es.length], ...Object.entries(TAGS).map(([k, [l]]) => [k, k === 'bottleneck' ? 'Bottlenecks' : l + 's', k === 'bottleneck' ? openB : es.filter(e => e.tag === k).length])];
+  q('#wkLogFilters').innerHTML = chips.map(([k, l, n]) => `<button type="button" class="chip${k === logFilter ? ' on' : ''}" data-lf="${k}">${l}<span class="n">${n || ''}${k === 'bottleneck' && n ? ' open' : ''}</span></button>`).join('');
+  renderLogList();
+}
+function renderLogList(){
+  let es = W().entries.slice().sort((a, b) => b.at - a.at);
+  if(logFilter !== 'all') es = es.filter(e => e.tag === logFilter);
+  if(logFilter === 'bottleneck') es.sort((a, b) => (a.resolved - b.resolved) || (b.at - a.at));
+  if(logSearch){ const s = logSearch.toLowerCase(); es = es.filter(e => (e.text || '').toLowerCase().includes(s) || taskTitle(e.taskId).toLowerCase().includes(s)); }
+  const el = q('#wkLogList');
+  if(!es.length){
+    el.innerHTML = `<div class="wk-empty"><b>${logSearch ? 'No matches' : W().entries.length ? 'Nothing here yet' : 'Your log is empty'}</b>${logSearch ? 'Try a different word.' : 'Write what you did, what you’re thinking, ideas and what’s blocking you. Press Enter to save.'}</div>`;
+    return;
+  }
+  let html = '', lastDay = '';
+  es.slice(0, logLimit).forEach(e => {
+    const k = dayKey(e.at);
+    if(k !== lastDay && logFilter !== 'bottleneck'){ html += `<div class="wk-dayh">${k === today() ? 'Today' : k === addDays(today(), -1) ? 'Yesterday' : esc(fmtDay(k))}</div>`; lastDay = k; }
+    const [label, icon] = TAGS[e.tag] || TAGS.thought, tt = taskTitle(e.taskId);
+    html += `<div class="wk-entry${e.resolved ? ' resolved' : ''}" data-eid="${esc(e.id)}">
+      <div class="ehead"><span class="etag t-${esc(e.tag)}"><i class="ph ph-${icon}"></i>${label}</span><span>${logFilter === 'bottleneck' ? esc(fmtDay(k)) + ', ' : ''}${esc(fmtTime(e.at))}</span>${tt ? `<span class="etask"><i class="ph ph-link-simple"></i> ${esc(tt)}</span>` : ''}</div>
+      <div class="etxt">${esc(e.text)}</div>
+      <div class="wk-acts">
+        ${e.tag === 'idea' ? (e.taskMade ? '<span class="emade"><i class="ph ph-check"></i> Made into a task</span>' : '<button type="button" data-e="task"><i class="ph ph-plus"></i> Make it a task</button>') : ''}
+        ${e.tag === 'bottleneck' ? (e.resolved ? `<span class="emade"><i class="ph ph-check-circle"></i> Resolved ${e.resolvedAt ? esc(fmtDay(dayKey(e.resolvedAt))) : ''}</span><button type="button" data-e="reopen">Reopen</button>` : '<button type="button" data-e="resolve"><i class="ph ph-check-circle"></i> Mark resolved</button>') : ''}
+        <button type="button" data-e="del" class="edel"><i class="ph ph-trash"></i> Delete</button>
+      </div></div>`;
+  });
+  if(es.length > logLimit) html += `<button type="button" class="wk-moreBtn" data-e="more">Show older entries (${es.length - logLimit} more)</button>`;
+  el.innerHTML = html;
+}
+q('#wkLogTags').addEventListener('click', e => { const b = e.target.closest('[data-tag]'); if(b){ logTag = b.dataset.tag; renderLog(); q('#wk_log_text').focus(); } });
+q('#wkLogFilters').addEventListener('click', e => { const b = e.target.closest('[data-lf]'); if(b){ logFilter = b.dataset.lf; logLimit = 100; renderLog(); } });
+q('#wkLogSearch').addEventListener('input', e => { logSearch = e.target.value.trim(); logLimit = 100; renderLogList(); });
+q('#wk_log_text').addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); q('#wkLogForm').requestSubmit(); } });
+q('#wkLogForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = q('#wk_log_text').value.trim(); if(!text){ q('#wk_log_text').focus(); return; }
+  addEntry({ text, tag: logTag, taskId: q('#wk_log_task').value || null });
+  q('#wk_log_text').value = '';
+  if(logFilter !== 'all' && logFilter !== logTag) logFilter = 'all';
+  commit(); q('#wk_log_text').focus();
+  toast(TAGS[logTag][0] + ' logged');
+});
+q('#wkLogList').addEventListener('click', e => {
+  const b = e.target.closest('[data-e]'); if(!b) return;
+  if(b.dataset.e === 'more'){ logLimit += 100; renderLogList(); return; }
+  const row = b.closest('[data-eid]'), en = row && W().entries.find(x => x.id === row.dataset.eid); if(!en) return;
+  const act = b.dataset.e;
+  if(act === 'task'){
+    const title = en.text.split('\n')[0].slice(0, 140);
+    const t = withPlan({ id: uid(), title, category: '', priority: 'medium', due: null, estimate: null, done: false, createdAt: new Date().toISOString(), completedAt: null, updatedAt: Date.now() }, 'later');
+    W().tasks.push(t); updEntry(en.id, { taskMade: t.id }); commit(); toast('Added to Later');
+  } else if(act === 'resolve'){ updEntry(en.id, { resolved: true, resolvedAt: Date.now() }); commit(); toast('Marked resolved'); }
+  else if(act === 'reopen'){ updEntry(en.id, { resolved: false, resolvedAt: null }); commit(); }
+  else if(act === 'del'){ if(!confirm('Delete this log entry?')) return; W().entries = W().entries.filter(x => x.id !== en.id); forget(en.id); commit(); toast('Deleted'); }
+});
+
 /* ----- analytics ----- */
 function analytics(){
-  const tasks = W().tasks, tk = today();
+  const tasks = W().tasks, sessions = W().sessions, tk = today();
   const done = tasks.filter(t => t.done && t.completedAt), open = tasks.filter(t => !t.done);
   const byDay = {}; done.forEach(t => { const k = dayKey(t.completedAt); byDay[k] = (byDay[k] || 0) + 1; });
   const todayCount = byDay[tk] || 0;
@@ -1183,16 +1720,58 @@ function analytics(){
   const first = tasks.length ? tasks.map(t => t.createdAt).sort()[0] : null;
   let stepsDone = 0, stepsToday = 0, stepsOpen = 0;
   tasks.forEach(t => subs(t).forEach(s => { if(s.done){ stepsDone++; if(s.doneAt && dayKey(s.doneAt) === tk) stepsToday++; } else if(!t.done) stepsOpen++; }));
-  return { stepsDone, stepsToday, stepsOpen, done, open, todayCount, streak, thisWeek, lastWeek, withDue, onTime, avgCycle, days, wd, cats, overdue, minutesThisWeek, minutesOpen, highOpen, first, activeDays: Object.keys(byDay).length };
+  // planned vs done
+  const doneOn = (t, from, to) => t.done && t.completedAt && dayKey(t.completedAt) >= from && dayKey(t.completedAt) < to;
+  const planToday = tasks.filter(t => (t.days || []).includes(tk));
+  const planTodayDone = planToday.filter(t => doneOn(t, tk, addDays(tk, 1))).length;
+  const carriedToday = planToday.filter(t => (t.days || []).some(d => d < tk)).length;
+  const unplannedToday = done.filter(t => dayKey(t.completedAt) === tk && !(t.days || []).includes(tk)).length;
+  const focusIn = (from, to) => sessions.filter(s => { const d = dayKey(s.start); return d >= from && d < to; }).reduce((a, s) => a + (s.min || 0), 0);
+  const weekRow = w => { const we = addDays(w, 7), pl = tasks.filter(t => (t.weeks || []).includes(w));
+    return { w, planned: pl.length, done: pl.filter(t => doneOn(t, w, we)).length, carriedIn: pl.filter(t => t.weeks.some(x => x < w)).length,
+      carriedOn: pl.filter(t => t.weeks.some(x => x > w)).length, allDone: done.filter(t => doneOn(t, w, we)).length, focus: focusIn(w, we) }; };
+  const hist = []; for(let i = 0; i < 8; i++) hist.push(weekRow(addDays(ws, -7*i)));
+  const openBlocks = W().entries.filter(e => e.tag === 'bottleneck' && !e.resolved).length;
+  return { stepsDone, stepsToday, stepsOpen, done, open, todayCount, streak, thisWeek, lastWeek, withDue, onTime, avgCycle, days, wd, cats, overdue, minutesThisWeek, minutesOpen, highOpen, first, activeDays: Object.keys(byDay).length,
+    planToday, planTodayDone, carriedToday, unplannedToday, hist, focusToday: focusIn(tk, addDays(tk, 1)), openBlocks };
+}
+/* notes from Claude: plain text with "- " bullets, "## " headings and **bold** */
+function md(s){
+  let html = '', inList = false;
+  const inline = x => x.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  esc(s || '').split(/\r?\n/).forEach(l => {
+    const m = l.match(/^\s*[-*•]\s+(.*)/);
+    if(m){ if(!inList){ html += '<ul>'; inList = true; } html += '<li>' + inline(m[1]) + '</li>'; return; }
+    if(inList){ html += '</ul>'; inList = false; }
+    if(!l.trim()) return;
+    html += /^#+\s/.test(l) ? '<h4>' + inline(l.replace(/^#+\s*/, '')) + '</h4>' : '<p>' + inline(l) + '</p>';
+  });
+  return html + (inList ? '</ul>' : '');
+}
+function renderNotes(){
+  const rs = W().reviews.slice().sort((a, b) => b.at - a.at), el = q('#wkNotes');
+  el.classList.toggle('hidden', !rs.length);
+  if(!rs.length){ el.innerHTML = ''; return; }
+  const head = r => esc((r.period ? r.period + ' · ' : '') + fmtDay(dayKey(r.at)));
+  el.innerHTML = `<div class="wk-ph"><h2><i class="ph ph-sparkle"></i> Notes from Claude</h2><p>${head(rs[0])}</p></div>
+    <div class="wk-note">${md(rs[0].text)}</div>
+    ${rs.length > 1 ? `<details class="wk-tbl"><summary>Earlier notes (${rs.length - 1})</summary>${rs.slice(1).map(r => `<div class="wk-oldnote"><div class="d">${head(r)}</div><div class="wk-note">${md(r.text)}</div></div>`).join('')}</details>` : ''}`;
 }
 function renderProgress(){
-  const a = analytics(), delta = a.thisWeek.length - a.lastWeek.length;
+  const a = analytics(), wk = a.hist[0];
   const onTimePct = a.withDue.length ? Math.round(a.onTime.length / a.withDue.length * 100) : null;
+  renderNotes();
   q('#wkTiles').innerHTML = `
-    <div class="wk-tile"><div class="l">Done today</div><div class="v">${a.todayCount}</div><div class="s">${a.open.length} still open${a.stepsToday ? ' \u00b7 ' + a.stepsToday + (a.stepsToday === 1 ? ' step' : ' steps') + ' ticked' : ''}</div></div>
+    <div class="wk-tile"><div class="l">Today</div><div class="v">${a.planTodayDone}<small>of ${a.planToday.length} planned</small></div><div class="s">${a.planToday.length ? (a.carriedToday ? a.carriedToday + ' carried over' : 'Planned for today') : 'Nothing planned yet'}${a.unplannedToday ? ' · +' + a.unplannedToday + ' unplanned done' : ''}</div></div>
+    <div class="wk-tile"><div class="l">This week</div><div class="v">${wk.done}<small>of ${wk.planned} planned</small></div><div class="s">${wk.carriedIn ? wk.carriedIn + ' carried from last week · ' : ''}${a.thisWeek.length} done in all</div></div>
+    <div class="wk-tile"><div class="l">Focus today</div><div class="v">${a.focusToday ? fmtMin(a.focusToday) : '0<small>min</small>'}</div><div class="s">${wk.focus ? fmtMin(wk.focus) + ' this week' : 'Start a focus round to track it'}</div></div>
     <div class="wk-tile"><div class="l">Streak</div><div class="v">${a.streak}<small>${a.streak === 1 ? 'day' : 'days'}</small></div><div class="s">${a.streak && !a.todayCount ? 'Finish one today to keep it' : a.streak ? 'Days in a row with a task done' : 'Finish a task to start one'}</div></div>
-    <div class="wk-tile"><div class="l">This week</div><div class="v">${a.thisWeek.length}</div><div class="s ${delta > 0 ? 'up' : delta < 0 ? 'down' : ''}">${delta > 0 ? '▲ ' + delta + ' vs' : delta < 0 ? '▼ ' + Math.abs(delta) + ' vs' : 'Same as'} last week (${a.lastWeek.length})</div></div>
+    <div class="wk-tile"><div class="l">Open bottlenecks</div><div class="v">${a.openBlocks}</div><div class="s">${a.openBlocks ? 'Resolve them in the Log' : 'Nothing logged as blocking you'}</div></div>
     <div class="wk-tile"><div class="l">On time</div><div class="v">${onTimePct == null ? '–' : onTimePct + '<small>%</small>'}</div><div class="s">${a.withDue.length ? a.onTime.length + ' of ' + a.withDue.length + ' dated tasks' : 'No dated tasks finished yet'}</div></div>`;
+  const rowsH = a.hist.filter((h, i) => i === 0 || h.planned || h.allDone || h.focus);
+  q('#wkHist').innerHTML = `<div class="wk-tbl"><table><thead><tr><th>Week of</th><th class="n">Planned</th><th class="n">Done</th><th class="n">Carried on</th><th class="n">Focus</th></tr></thead><tbody>${rowsH.map((h, i) =>
+    `<tr><td>${i === 0 ? 'This week' : esc(fmtShort(h.w))}</td><td class="n">${h.planned || '–'}</td><td class="n">${h.planned ? h.done : '–'}${h.allDone > h.done ? ` <span style="color:var(--dim)">+${h.allDone - h.done}</span>` : ''}</td><td class="n">${i === 0 ? '–' : h.carriedOn || '–'}</td><td class="n">${h.focus ? fmtMin(h.focus) : '–'}</td></tr>`).join('')}</tbody></table>
+    <p style="font-size:12px;color:var(--dim);font-weight:600;margin:8px 0 0">Done counts tasks you planned for that week; +n are extra tasks finished that week. Carried on = still open when the week ended.</p></div>`;
   renderDaysChart(a); renderWeekChart(a);
   const rows = Object.entries(a.cats).sort((x, y) => (y[1].done + y[1].open) - (x[1].done + x[1].open)).slice(0, 8);
   const max = Math.max(1, ...rows.map(([, v]) => v.done + v.open));
@@ -1207,6 +1786,8 @@ function renderProgress(){
     fig('Average time to finish', fmtHours(a.avgCycle), 'from adding a task to ticking it off') +
     fig('Planned work cleared this week', a.minutesThisWeek ? fmtMin(a.minutesThisWeek) : '–', 'estimates on tasks done this week') +
     fig('Planned work still open', a.minutesOpen ? fmtMin(a.minutesOpen) : '–', 'estimates on open tasks') +
+    fig('Focus rounds', W().sessions.length, W().sessions.length ? fmtMin(W().sessions.reduce((x, s) => x + (s.min || 0), 0)) + ' of focus, all time' : 'none yet') +
+    fig('Log entries', W().entries.length, 'progress, thoughts, ideas and bottlenecks') +
     fig('Steps ticked off', a.stepsDone, a.stepsOpen ? a.stepsOpen + ' still open inside tasks' : 'inside tasks, all time') +
     fig('Active days', a.activeDays, 'days with at least one task done');
 }
@@ -1268,6 +1849,17 @@ function renderWeekChart(a){
 let rt = null;
 window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
   if(view === 'progress' && !document.getElementById('work').classList.contains('hidden')) renderProgress(); }, 120); });
+
+/* ----- clocks: pomodoro every second; reminders, nudges and a new day every 15 s ----- */
+setInterval(pomoTick, 1000);
+let lastDay = today();
+function slowTick(){
+  if(today() !== lastDay){ lastDay = today(); if(rollover() && workVisible()) renderWork(); }
+  checkReminders();
+}
+setInterval(slowTick, 15000); setTimeout(slowTick, 2500);
+renderPomoBar(true);
+if(location.hash === '#work') openWork();          // the desktop startup shortcut opens straight into Work
 })();
 </script>
 
@@ -1302,9 +1894,9 @@ const signOutLink = '<a href="#" onclick="signOutMomentum();return false" style=
    result is the same whichever device runs it, so nothing one device did can
    be wiped by another device writing an older picture of the world. */
 const emptyWork = ()=>({goal:'', goalAt:0, tasks:[]});
-const norm = d => { d=d||{}; const w=d.work||{}; return {
+const norm = d => { d=d||{}; return {
   tasks:Array.isArray(d.tasks)?d.tasks:[], log:Array.isArray(d.log)?d.log:[],
-  work:{ goal:typeof w.goal==='string'?w.goal:'', goalAt:+w.goalAt||0, tasks:Array.isArray(w.tasks)?w.tasks:[] },
+  work:window.normWork(d.work),
   gone:Array.isArray(d.gone)?d.gone:[] }; };
 const canon = v => Array.isArray(v) ? v.map(canon)
   : (v && typeof v==='object' && !(v.toDate)) ? Object.keys(v).sort().reduce((o,k)=>{ if(v[k]!==undefined) o[k]=canon(v[k]); return o; },{})
@@ -1326,10 +1918,13 @@ function mergeData(localIn, remoteIn){
   const goneArr=Object.entries(gone).filter(([,at])=>at>cutoff).map(([id,at])=>({id,at}));
   const seen=new Set(), log=[];
   [...remote.log, ...local.log].forEach(l=>{ const k=(l.at||l.d); if(!seen.has(k)){ seen.add(k); log.push(l);} });
-  const g = (local.work.goalAt||0) > (remote.work.goalAt||0) ? local.work : remote.work;
-  return { tasks:mergeItems(local.tasks, remote.tasks, gone), log,
-           work:{ goal:g.goal||'', goalAt:g.goalAt||0, tasks:mergeItems(local.work.tasks, remote.work.tasks, gone) },
-           gone:goneArr };
+  const lw=local.work, rw=remote.work;
+  const g = (lw.goalAt||0) > (rw.goalAt||0) ? lw : rw;
+  const work = { goal:g.goal||'', goalAt:g.goalAt||0 };
+  window.WORK_ARRS.forEach(k => work[k] = mergeItems(lw[k], rw[k], gone));
+  // single objects (running timer, settings, planning marks): newer `at` wins, ties go to the cloud copy
+  window.WORK_OBJS.forEach(k => { const a=lw[k], b=rw[k]; work[k] = a&&b ? ((+a.at||0) > (+b.at||0) ? a : b) : (b||a||null); });
+  return { tasks:mergeItems(local.tasks, remote.tasks, gone), log, work, gone:goneArr };
 }
 window.__mergeData = mergeData;                                     // exposed for tests
 
