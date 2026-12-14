@@ -379,6 +379,7 @@
     @media (prefers-reduced-motion:reduce){ .wk-tip,.wk-check,.wk-task{transition:none} }
     /* ============ simple Today (Dec 2026) ============ */
     #work .wk-morning{display:flex; flex-direction:column; min-height:calc(100vh - 60px); padding-top:18px}
+    .wk-morning .m-top{display:flex; justify-content:space-between; align-items:center; margin-top:-8px}
     .wk-morning .hello{color:var(--dim); font-weight:700; font-size:15px}
     .wk-morning h1{font-family:'Baloo 2','Nunito',sans-serif; font-size:32px; line-height:1.15; margin:6px 0 16px; font-weight:800}
     .wk-morning textarea{min-height:200px; border-radius:18px; padding:16px; font-size:17px; line-height:1.7; box-shadow:var(--shadow); margin:0}
@@ -398,6 +399,7 @@
     .td-head h1 small{font-family:'Nunito',sans-serif; font-size:15px; color:var(--dim); font-weight:700; margin-left:6px}
     .td-gear{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:var(--dim); font-size:21px; background:none; padding:0}
     .td-gear:hover{background:var(--card2); color:var(--accent)}
+    .td-icons{display:flex; gap:2px}
     .td-add{display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:5px 6px 5px 14px; margin:14px 0 12px; box-shadow:var(--shadow)}
     .td-add>i{color:var(--accent); font-size:18px}
     .td-add input{flex:1; min-width:0; border:none; margin:0; padding:10px 0; font-size:16px; background:none; box-shadow:none}
@@ -627,7 +629,7 @@
 
     <!-- morning question: first open of each day -->
     <div id="wkMorning" class="wk-morning hidden">
-      <div class="hello" id="wkMDate"></div>
+      <div class="m-top"><div class="hello" id="wkMDate"></div><button type="button" class="td-gear" data-home title="Home screen" aria-label="Home screen"><i class="ph ph-house"></i></button></div>
       <h1>What will you do today?</h1>
       <textarea id="wkMText" placeholder="One to-do per line…&#10;- start a line with a dash to make it a step" aria-label="Today's to-dos"></textarea>
       <div class="tip">A line starting with “-” becomes a step of the to-do above it.</div>
@@ -638,7 +640,7 @@
     <div id="wkMain" class="hidden">
       <!-- TODAY -->
       <div id="wkToday">
-        <div class="td-head"><h1>Today<small id="wkTDate"></small></h1><button type="button" class="td-gear" id="wkGear" title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></div>
+        <div class="td-head"><h1>Today<small id="wkTDate"></small></h1><span class="td-icons"><button type="button" class="td-gear" data-home title="Home screen" aria-label="Home screen"><i class="ph ph-house"></i></button><button type="button" class="td-gear" id="wkGear" title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></span></div>
         <form class="td-add" id="wkAdd" autocomplete="off">
           <i class="ph ph-plus"></i><input id="wk_title" placeholder="Add a to-do…" aria-label="Add a to-do" maxlength="300">
           <button type="button" class="td-wspick" id="wkAddWs" title="Workstream"></button>
@@ -652,7 +654,7 @@
 
       <!-- LOG -->
       <div id="wkLog" class="hidden">
-        <div class="td-head"><h1>Log</h1><button type="button" class="td-gear" data-gear title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></div>
+        <div class="td-head"><h1>Log</h1><span class="td-icons"><button type="button" class="td-gear" data-home title="Home screen" aria-label="Home screen"><i class="ph ph-house"></i></button><button type="button" class="td-gear" data-gear title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></span></div>
         <form class="wk-composer" id="wkLogForm" autocomplete="off">
           <textarea id="wk_log_text" rows="2" maxlength="4000" placeholder="Progress, a thought, an idea, a blocker…" aria-label="Log entry"></textarea>
           <div class="wk-tags" id="wkLogTags" role="radiogroup" aria-label="Kind of entry"></div>
@@ -668,7 +670,7 @@
 
       <!-- PROGRESS -->
       <div id="wkProgress" class="hidden">
-        <div class="td-head"><h1>Progress</h1><button type="button" class="td-gear" data-gear title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></div>
+        <div class="td-head"><h1>Progress</h1><span class="td-icons"><button type="button" class="td-gear" data-home title="Home screen" aria-label="Home screen"><i class="ph ph-house"></i></button><button type="button" class="td-gear" data-gear title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></span></div>
         <div class="wk-panel wk-notes hidden" id="wkNotes"></div>
         <div class="wk-tiles" id="wkTiles"></div>
         <div class="wk-panel">
@@ -1596,6 +1598,7 @@ function openSettings(){
 }
 q('#wkGear').addEventListener('click', openSettings);
 document.querySelectorAll('#work [data-gear]').forEach(b => b.addEventListener('click', openSettings));
+document.querySelectorAll('#work [data-home]').forEach(b => b.addEventListener('click', () => show('home')));
 q('#wkSettings').addEventListener('close', () => { if(workVisible()) renderWork(); });
 q('#wkGoHome').addEventListener('click', () => { q('#wkSettings').close(); show('home'); });
 q('#wkNudges').addEventListener('change', e => {
