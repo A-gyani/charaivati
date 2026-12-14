@@ -428,6 +428,11 @@
     .td-gear{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:var(--dim); font-size:21px; background:none; padding:0}
     .td-gear:hover{background:var(--card2); color:var(--accent)}
     .td-icons{display:flex; gap:0}
+    body.sticky .wrap{padding:10px 12px 16px; max-width:none}
+    body.sticky .td-icons, body.sticky .td-nav, body.sticky .pg-sub{display:none !important}
+    body.sticky .td-head h1{font-size:22px}
+    body.sticky .td-add{margin:8px 0 8px}
+    body.sticky::before, body.sticky::after{display:none}
     .td-quick{color:var(--accent)}
     .pg-sub{color:var(--dim); font-size:13.5px; font-weight:600; margin:4px 0 0}
     .pg-count{color:var(--dim); font-size:13px; font-weight:700; margin:0 2px 6px}
@@ -1271,6 +1276,13 @@ function rerenderCurrent(){
 }
 window.__syncGetData = ()=>({tasks:state.tasks, log:state.log, work:state.work, gone:state.gone||[]});
 window.__applyRemote = (data)=>{ state.tasks=data.tasks||[]; state.log=data.log||[]; state.work=normWork(data.work); state.gone=Array.isArray(data.gone)?data.gone:[]; saveLocalOnly(); rerenderCurrent(); };
+/* other Charaivati windows on this PC (sticky notes) write the same localStorage: merge their changes in at once */
+window.addEventListener('storage', e=>{
+  if(e.key!==KEY || !e.newValue || !window.__mergeData) return;
+  let other; try{ other=JSON.parse(e.newValue); }catch(err){ return; }
+  const mine=window.__syncGetData(), merged=window.__mergeData(mine, other);
+  if(window.__dataJSON(merged)!==window.__dataJSON(mine)) window.__applyRemote(merged);
+});
 window.__setSyncStatus = (html)=>{ const b=document.getElementById('syncBar'); if(b) b.innerHTML=html; };
 
 renderStat();
@@ -1330,8 +1342,10 @@ const CHECK = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 const W = () => state.work;
 const subs = t => Array.isArray(t.subtasks) ? t.subtasks : [];
 const workVisible = () => !document.getElementById('work').classList.contains('hidden');
+const PANE = (() => { const p = new URLSearchParams(location.search).get('pane'); return ['ideas', 'distr'].includes(p) ? p : null; })();   // sticky-note window
 let view = 'today', editing = null, addWs = null, stepOpen = null, stepEdit = null, fold = '', pickFor = null, forceMorning = false;
 try{ const v = localStorage.getItem('wk.view'); if(['today','log','ideas','distr','progress'].includes(v)) view = v; }catch(e){}
+if(PANE){ view = PANE; document.body.classList.add('sticky'); }
 
 function commit(){ save(); renderWork(); }
 function upsert(t){ t = { ...t, updatedAt: Date.now() }; const ts = W().tasks; const i = ts.findIndex(x => x.id === t.id); if(i >= 0) ts[i] = t; else ts.push(t); commit(); }
@@ -1390,7 +1404,8 @@ window.openWork = function(){ show('work'); renderWork(); };
 window.wkView = function(v){ view = v; try{ localStorage.setItem('wk.view', v); }catch(e){} renderWork(); window.scrollTo(0, 0); };
 window.renderWork = function(){
   rollover();
-  const morning = forceMorning || (W().planned || {}).day !== today();
+  if(PANE) view = PANE;
+  const morning = !PANE && (forceMorning || (W().planned || {}).day !== today());
   q('#wkMorning').classList.toggle('hidden', !morning);
   q('#wkMain').classList.toggle('hidden', morning);
   q('#wkNav').classList.toggle('hidden', morning);
@@ -1807,13 +1822,14 @@ let pomoKey = '';
 function renderPomoBar(full){
   const el = q('#wkPomo'), p = W().pomo, pp = getPrefs().pomo, active = p && p.phase;
   if(!active){
-    if(document.title !== 'Charaivati') document.title = 'Charaivati';
+    const base = PANE === 'ideas' ? 'Ideas \u2014 Charaivati' : PANE === 'distr' ? 'Distractions \u2014 Charaivati' : 'Charaivati';
+    if(document.title !== base) document.title = base;
     if(pomoKey !== 'idle'){ el.className = 'wk-pomo hidden'; el.innerHTML = ''; pomoKey = 'idle'; }
     return;
   }
   const left = p.left != null ? p.left : Math.max(0, Math.ceil((p.endsAt - Date.now())/1000));
   const mm = pad2(Math.floor(left/60)) + ':' + pad2(left % 60), isF = p.phase === 'focus';
-  document.title = (p.left != null ? '⏸ ' : '') + mm + ' ' + (isF ? 'Focus' : 'Break') + ' — Charaivati';
+  if(!PANE) document.title = (p.left != null ? '⏸ ' : '') + mm + ' ' + (isF ? 'Focus' : 'Break') + ' — Charaivati';
   const key = [p.phase, p.left != null, p.taskId, p.round, p.startedAt].join('|');
   if(!full && key === pomoKey && el.querySelector('.ptime')){ el.querySelector('.ptime').textContent = mm; return; }
   pomoKey = key;
@@ -2229,14 +2245,15 @@ window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() =
   if(view === 'progress' && !document.getElementById('work').classList.contains('hidden')) renderProgress(); }, 120); });
 
 /* ----- clocks: focus timer every second; reminders, nudges and a new day every 15 s ----- */
-setInterval(pomoTick, 1000);
+if(!PANE) setInterval(pomoTick, 1000);                         // sticky windows leave timers and reminders to the main window
 let lastDay = today();
 function slowTick(){
   if(today() !== lastDay){ lastDay = today(); rollover(); if(workVisible()) renderWork(); }
   checkReminders();
 }
-setInterval(slowTick, 15000); setTimeout(slowTick, 2500);
-if(location.hash === '#work') openWork();                      // the desktop startup shortcut opens straight into Work
+if(!PANE){ setInterval(slowTick, 15000); setTimeout(slowTick, 2500); }
+if(PANE) openWork();
+else if(location.hash === '#work') openWork();                      // the desktop startup shortcut opens straight into Work
 else if(location.hash === '#evening'){ openWork(); openEvening(); }
 })();
 </script>
@@ -2304,7 +2321,8 @@ function mergeData(localIn, remoteIn){
   window.WORK_OBJS.forEach(k => { const a=lw[k], b=rw[k]; work[k] = a&&b ? ((+a.at||0) > (+b.at||0) ? a : b) : (b||a||null); });
   return { tasks:mergeItems(local.tasks, remote.tasks, gone), log, work, gone:goneArr };
 }
-window.__mergeData = mergeData;                                     // exposed for tests
+window.__mergeData = mergeData;
+window.__dataJSON = dataJSON;                                     // exposed for tests
 
 const dirty = { get:()=>{ try{ return localStorage.getItem('momentum.dirty')==='1'; }catch(e){ return false; } },
                 set:v=>{ try{ localStorage.setItem('momentum.dirty', v?'1':'0'); }catch(e){} } };
