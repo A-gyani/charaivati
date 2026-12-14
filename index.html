@@ -344,6 +344,22 @@
     .t-idea{background:#fff3d6; color:#a86f12}
     .t-bottleneck{background:#ffe9e0; color:#d2694a}
     .t-meeting{background:#efe9fb; color:#6a4fb0}
+    .wk-hint2{flex:1; color:var(--dim); font-size:12px; font-weight:600; align-self:center}
+    .etask-link{background:none; padding:0; color:var(--accent); font-weight:800; font-size:12.5px; display:inline-flex; gap:4px; align-items:center; text-align:left; overflow-wrap:anywhere}
+    .etask-link:hover{text-decoration:underline}
+    .edel2{margin-left:auto; color:var(--dim); background:none; font-size:14px; padding:0 2px}
+    .edel2:hover{color:#e5736b}
+    @media (hover:hover){ .edel2{opacity:0} .wk-entry:hover .edel2{opacity:1} }
+    .td-notes{display:flex; align-items:center; gap:3px; font-size:12px; font-weight:800; color:var(--dim); background:none; padding:2px}
+    .td-notes i{font-size:15px}
+    .e-note{background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:8px 10px; margin-bottom:6px}
+    .e-note .h{font-size:11.5px; color:var(--dim); font-weight:800; display:flex; justify-content:space-between}
+    .e-note .h button{background:none; color:var(--dim); padding:0 2px}
+    .e-note .h button:hover{color:#e5736b}
+    .e-note .x{white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; margin-top:3px; line-height:1.45}
+    .e-noteadd{display:flex; gap:8px; align-items:flex-end}
+    .e-noteadd textarea{margin:0; font-size:14px; padding:9px 11px}
+    .e-noteadd .wk-addBtn{height:42px}
     .wk-entry .ewith{font-weight:800; font-size:14px; margin-top:7px}
     .eacts{margin-top:8px; display:flex; flex-direction:column; gap:2px}
     .eact{display:flex; align-items:flex-start; gap:8px; text-align:left; background:none; padding:3px 0; font-size:14px; font-weight:700; color:var(--txt)}
@@ -666,18 +682,13 @@
 
       <!-- LOG -->
       <div id="wkLog" class="hidden">
-        <div class="td-head"><h1>Log</h1><span class="td-icons"><button type="button" class="td-gear" data-home title="Home screen" aria-label="Home screen"><i class="ph ph-house"></i></button><button type="button" class="td-gear" data-gear title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></span></div>
+        <div class="td-head"><h1>Notes</h1><span class="td-icons"><button type="button" class="td-gear" data-home title="Home screen" aria-label="Home screen"><i class="ph ph-house"></i></button><button type="button" class="td-gear" data-gear title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></span></div>
         <form class="wk-composer" id="wkLogForm" autocomplete="off">
-          <input id="wk_log_with" class="hidden" maxlength="120" placeholder="Meeting with… (e.g. Secretary, GIL team)" aria-label="Meeting with" style="margin:0 0 8px">
-          <textarea id="wk_log_text" rows="2" maxlength="4000" placeholder="Progress, a thought, an idea, a blocker…" aria-label="Log entry"></textarea>
-          <div class="wk-tags" id="wkLogTags" role="radiogroup" aria-label="Kind of entry"></div>
-          <div class="wk-log-row">
-            <select id="wk_log_ws" aria-label="Workstream"><option value="">No workstream</option></select>
-            <button class="wk-addBtn" type="submit">Save</button>
-          </div>
+          <select id="wk_log_task" aria-label="Which to-do is this note for?" style="margin:0 0 8px"></select>
+          <textarea id="wk_log_text" rows="4" maxlength="4000" placeholder="Write a note… Enter for a new line.&#10;> start a line with > to make it a new to-do on Today" aria-label="Note"></textarea>
+          <div class="wk-log-row" style="margin-top:8px"><span class="wk-hint2">Ctrl+Enter to save</span><button class="wk-addBtn" type="submit">Save note</button></div>
         </form>
-        <div class="wk-filters" id="wkLogFilters"></div>
-        <input class="wk-search" id="wkLogSearch" type="search" placeholder="Search the log" aria-label="Search the log">
+        <input class="wk-search" id="wkLogSearch" type="search" placeholder="Search notes" aria-label="Search notes">
         <div id="wkLogList"></div>
       </div>
 
@@ -713,7 +724,7 @@
 
     <nav class="td-nav hidden" id="wkNav" aria-label="Work views">
       <button type="button" data-v="today"><i class="ph ph-sun"></i>Today</button>
-      <button type="button" data-v="log"><i class="ph ph-notebook"></i>Log</button>
+      <button type="button" data-v="log"><i class="ph ph-notebook"></i>Notes</button>
       <button type="button" data-v="progress"><i class="ph ph-chart-bar"></i>Progress</button>
     </nav>
   </section>
@@ -745,6 +756,9 @@
     <label class="wk-elabel">Steps</label>
     <div id="wk_e_subs"></div>
     <button class="wk-eadd" type="button" id="wk_e_addsub"><i class="ph ph-plus"></i> add a step</button>
+    <label class="wk-elabel">Notes</label>
+    <div id="wk_e_notes"></div>
+    <div class="e-noteadd"><textarea id="wk_e_note" rows="2" maxlength="4000" placeholder="Add a note…  (> line = new to-do)" aria-label="Add a note"></textarea><button type="button" class="wk-addBtn" id="wk_e_addnote">Add</button></div>
     <div class="wk-dfoot">
       <button class="wk-btn danger" type="button" id="wk_e_delete"><i class="ph ph-trash"></i> Delete</button>
       <div class="r"><button class="wk-btn" type="button" id="wk_e_cancel">Cancel</button><button class="wk-btn primary" type="submit">Save</button></div>
@@ -1387,7 +1401,7 @@ function renderAddWs(){
   q('#wkAddWs').classList.toggle('set', !!s);
 }
 function rowHTML(t, opts){
-  const s = streamOf(t.ws), ss = subs(t), nd = ss.filter(x => x.done).length, p = W().pomo;
+  const s = streamOf(t.ws), ss = subs(t), nd = ss.filter(x => x.done).length, p = W().pomo, nc = W().entries.filter(e => e.taskId === t.id).length;
   const focusing = p && p.phase === 'focus' && p.taskId === t.id;
   const compact = opts && opts.compact;
   return `<div class="td${t.done ? ' done' : ''}${compact ? ' compact' : ''}" data-id="${esc(t.id)}">
@@ -1395,6 +1409,7 @@ function rowHTML(t, opts){
       <button type="button" class="td-c" data-a="tick" aria-label="${t.done ? 'Mark not done' : 'Mark done'}" title="${t.done ? 'Mark not done' : 'Done'}">${CHECK}</button>
       <button type="button" class="td-t" data-a="edit" title="Edit">${esc(t.title)}${focusing ? ' <i class="ph-fill ph-timer td-live" title="Focusing"></i>' : ''}</button>
       ${ss.length && !compact ? `<span class="td-n">${nd} of ${ss.length}</span>` : ''}
+      ${nc ? `<button type="button" class="td-notes" data-a="edit" title="${nc} note${nc === 1 ? '' : 's'}"><i class="ph ph-note"></i>${nc}</button>` : ''}
       ${t.done || compact ? '' : `<span class="td-hov"><button type="button" data-a="focus" title="Focus ${getPrefs().pomo.focus} min" aria-label="Focus"><i class="ph-fill ph-play-circle"></i></button><button type="button" data-a="addstep" title="Add a step" aria-label="Add a step"><i class="ph ph-list-plus"></i></button></span>`}
       <button type="button" class="td-ws${s ? '' : ' empty'}" data-a="ws" title="Workstream">${s ? dot(s.color) + '<span>' + esc(s.name) + '</span>' : '<i class="ph ph-tag"></i>'}</button>
       ${compact ? `<button type="button" class="td-pull" data-a="pull" title="Do it today"><i class="ph ph-sun"></i> Today</button>` : ''}
@@ -1512,6 +1527,7 @@ function openEditor(t){
   const r = taskReminder(t.id); q('#wk_e_rem').value = r ? toLocalInput(r.when) : '';
   q('#wk_e_subs').innerHTML = '';
   subs(t).forEach(s => addEditRow(s));
+  q('#wk_e_note').value = ''; renderEditorNotes();
   q('#wkEditor').showModal();
 }
 function addEditRow(s){
@@ -1525,6 +1541,7 @@ function addEditRow(s){
 }
 q('#wk_e_addsub').addEventListener('click', () => addEditRow(null).querySelector('input').focus());
 q('#wk_e_cancel').addEventListener('click', () => q('#wkEditor').close());
+q('#wkEditor').addEventListener('close', () => { if(workVisible()) renderWork(); });
 q('#wkEditForm').addEventListener('submit', e => {
   e.preventDefault(); if(!editing) return;
   const title = q('#wk_e_title').value.trim(); if(!title) return;
@@ -1679,7 +1696,7 @@ function openEvening(){
   const tk = today(), all = W().tasks;
   const doneN = all.filter(t => t.done && t.completedAt && dayKey(t.completedAt) === tk).length;
   const openN = all.filter(t => !t.done && planOf(t) === 'today').length;
-  q('#wkEveSub').textContent = (doneN + openN ? `${doneN} of ${doneN + openN} to-dos done today. ` : '') + 'A line or two is enough; it goes to your Log.';
+  q('#wkEveSub').textContent = (doneN + openN ? `${doneN} of ${doneN + openN} to-dos done today. ` : '') + 'A line or two is enough; it goes to your Notes.';
   q('#wk_eve_text').value = '';
   const d = q('#wkEvening'); if(!d.open){ try{ d.showModal(); }catch(e){} }
   setTimeout(() => q('#wk_eve_text').focus(), 50);
@@ -1689,7 +1706,7 @@ q('#wk_eve_skip').addEventListener('click', () => q('#wkEvening').close());
 q('#wkEveForm').addEventListener('submit', e => {
   e.preventDefault();
   const text = q('#wk_eve_text').value.trim();
-  if(text){ addEntry({ text, tag: 'progress' }); save(); toast('Saved to your log'); if(workVisible()) renderWork(); }
+  if(text){ addNote(text, null); save(); toast('Saved to your notes'); if(workVisible()) renderWork(); }
   q('#wkEvening').close();
 });
 
@@ -1775,104 +1792,109 @@ q('#wk_pl_text').addEventListener('keydown', e => { if(e.key === 'Enter' && !e.s
 q('#wkPomoForm').addEventListener('submit', e => {
   e.preventDefault();
   const text = q('#wk_pl_text').value.trim();
-  if(text){ const t = pomoSession && W().tasks.find(x => x.id === pomoSession.taskId); addEntry({ text, tag: 'progress', taskId: pomoSession && pomoSession.taskId, ws: t ? t.ws : null }); save(); toast('Saved to your log'); if(workVisible()) renderWork(); }
+  if(text){ const t = pomoSession && W().tasks.find(x => x.id === pomoSession.taskId); addEntry({ text, tag: 'progress', taskId: pomoSession && pomoSession.taskId, ws: t ? t.ws : null }); save(); toast('Saved as a note on the to-do'); if(workVisible()) renderWork(); }
   q('#wkPomoLog').close();
 });
 
-/* ============ LOG ============
-   entries[] = {id, text, tag, ws, taskId, at, resolved, resolvedAt, taskMade} */
-const TAGS = { progress: ['Progress', 'trend-up'], thought: ['Thought', 'chat-circle-dots'], idea: ['Idea', 'lightbulb'], bottleneck: ['Bottleneck', 'warning'], meeting: ['Meeting', 'users-three'] };
-let logTag = 'progress', logFilter = 'all', logSearch = '', logLimit = 100;
-function addEntry(e){ const now = Date.now(), en = { id: e.id || uid(), text: e.text, tag: e.tag || 'progress', ws: e.ws || null, taskId: e.taskId || null, with: e.with || null, actions: e.actions || [], at: now, resolved: false, resolvedAt: null, taskMade: null, updatedAt: now }; W().entries.push(en); return en; }
-function updEntry(id, ch){ W().entries = W().entries.map(x => x.id === id ? { ...x, ...ch, updatedAt: Date.now() } : x); }
-function setLogMode(){
-  const m = logTag === 'meeting';
-  q('#wk_log_with').classList.toggle('hidden', !m);
-  q('#wk_log_text').rows = m ? 6 : 2;
-  q('#wk_log_text').placeholder = m ? 'Points from the meeting, one per line.\n> start a line with > for an action point; it becomes a to-do on Today.\nCtrl+Enter to save.' : 'Progress, a thought, an idea, a blocker\u2026';
-}
+/* ============ NOTES (the Log) ============
+   entries[] = {id, text, taskId, at, ...}. A note belongs to a to-do (taskId) or to nothing (a general note).
+   Older entries may also carry tag / ws / with / actions from earlier versions; they still show. */
+let logTask = '', logSearch = '', logLimit = 100;
+function addEntry(e){ const now = Date.now(), en = { id: e.id || uid(), text: e.text, tag: e.tag || 'note', ws: e.ws || null, taskId: e.taskId || null, with: e.with || null, actions: e.actions || [], at: now, resolved: false, resolvedAt: null, taskMade: null, updatedAt: now }; W().entries.push(en); return en; }
 const taskTitle = id => { const t = id && W().tasks.find(x => x.id === id); return t ? t.title : ''; };
+const notesOf = id => W().entries.filter(e => e.taskId === id).sort((a, b) => a.at - b.at);
+/* a note: lines starting with ">" become new to-dos on Today (same workstream as the to-do) */
+function addNote(text, taskId){
+  const t = taskId ? W().tasks.find(x => x.id === taskId) : null, keep = [], ids = [];
+  text.split(/\r?\n/).forEach(l => { const m = l.match(/^\s*>\s*(.+)/); if(m){ const n = { ...newTask(m[1].trim().slice(0, 300), 'today', t ? t.ws : null), fromTask: taskId || null }; W().tasks.push(n); ids.push(n.id); } else keep.push(l.replace(/\s+$/, '')); });
+  const body = keep.join('\n').trim();
+  if(ids.length && (W().planned || {}).day !== today()) markPlanned();
+  if(body || ids.length) addEntry({ text: body, taskId: taskId || null, actions: ids });
+  return ids.length;
+}
+function taskOptions(sel){
+  const tk = today(), all = W().tasks;
+  const groups = [['Today', all.filter(t => !t.done && planOf(t) === 'today')], ['This week', all.filter(t => !t.done && planOf(t) === 'week')],
+    ['Later', all.filter(t => !t.done && planOf(t) === 'later')], ['Done today', all.filter(t => t.done && t.completedAt && dayKey(t.completedAt) === tk)]];
+  const extra = sel && !groups.some(([, ts]) => ts.some(t => t.id === sel)) ? all.filter(t => t.id === sel) : [];
+  return '<option value="">General note (no to-do)</option>' + groups.concat(extra.length ? [['Earlier', extra]] : []).filter(([, ts]) => ts.length)
+    .map(([g, ts]) => `<optgroup label="${g}">${ts.sort(byCreated).map(t => `<option value="${esc(t.id)}"${t.id === sel ? ' selected' : ''}>${esc(t.title)}</option>`).join('')}</optgroup>`).join('');
+}
+function actionsHTML(e){
+  return (e.actions || []).length ? `<div class="eacts">${e.actions.map(id => { const t = W().tasks.find(x => x.id === id); return t ? `<button type="button" class="eact${t.done ? ' done' : ''}" data-e="act" data-tid="${esc(t.id)}" title="${t.done ? 'Mark not done' : 'Mark done'}"><span class="st-c">${CHECK}</span>${esc(t.title)}</button>` : ''; }).join('')}</div>` : '';
+}
 function renderLog(){
-  setLogMode();
-  q('#wkLogTags').innerHTML = Object.entries(TAGS).map(([k, [l, ic]]) => `<button type="button" role="radio" aria-checked="${k === logTag}" class="chip${k === logTag ? ' on' : ''}" data-tag="${k}"><i class="ph ph-${ic}"></i>${l}</button>`).join('');
-  const sel = q('#wk_log_ws'), cur = sel.value;
-  sel.innerHTML = streamOptions(null); sel.value = streams().some(s => s.id === cur) ? cur : '';
-  const es = W().entries, openB = es.filter(e => e.tag === 'bottleneck' && !e.resolved).length;
-  const chips = [['all', 'All', es.length], ...Object.entries(TAGS).map(([k, [l]]) => [k, k === 'bottleneck' ? 'Bottlenecks' : k === 'progress' ? 'Progress' : l + 's', k === 'bottleneck' ? openB : es.filter(e => e.tag === k).length])];
-  q('#wkLogFilters').innerHTML = chips.map(([k, l, n]) => `<button type="button" class="chip${k === logFilter ? ' on' : ''}" data-lf="${k}">${l}<span class="n">${n || ''}${k === 'bottleneck' && n ? ' open' : ''}</span></button>`).join('');
+  if(logTask && !W().tasks.some(t => t.id === logTask)) logTask = '';
+  q('#wk_log_task').innerHTML = taskOptions(logTask);
+  q('#wk_log_task').value = logTask;
   renderLogList();
 }
 function renderLogList(){
   let es = W().entries.slice().sort((a, b) => b.at - a.at);
-  if(logFilter !== 'all') es = es.filter(e => e.tag === logFilter);
-  if(logFilter === 'bottleneck') es.sort((a, b) => (a.resolved - b.resolved) || (b.at - a.at));
-  if(logSearch){ const s = logSearch.toLowerCase(); es = es.filter(e => (e.text || '').toLowerCase().includes(s) || taskTitle(e.taskId).toLowerCase().includes(s) || ((streamOf(e.ws) || {}).name || '').toLowerCase().includes(s) || (e.with || '').toLowerCase().includes(s)); }
+  if(logSearch){ const s = logSearch.toLowerCase(); es = es.filter(e => (e.text || '').toLowerCase().includes(s) || taskTitle(e.taskId).toLowerCase().includes(s) || (e.with || '').toLowerCase().includes(s)); }
   const el = q('#wkLogList');
   if(!es.length){
-    el.innerHTML = `<div class="wk-empty"><b>${logSearch ? 'No matches' : W().entries.length ? 'Nothing here yet' : 'Your log is empty'}</b>${logSearch ? 'Try a different word.' : 'Write what you did, what you’re thinking, ideas and what’s blocking you.'}</div>`;
+    el.innerHTML = `<div class="wk-empty"><b>${logSearch ? 'No matches' : 'No notes yet'}</b>${logSearch ? 'Try a different word.' : 'Pick a to-do above and write a note. Notes also show inside the to-do.'}</div>`;
     return;
   }
   let html = '', lastDay = '';
   es.slice(0, logLimit).forEach(e => {
-    const k = dayKey(e.at);
-    if(k !== lastDay && logFilter !== 'bottleneck'){ html += `<div class="wk-dayh">${k === today() ? 'Today' : k === addDays(today(), -1) ? 'Yesterday' : esc(fmtDay(k))}</div>`; lastDay = k; }
-    const [label, icon] = TAGS[e.tag] || TAGS.thought, s = streamOf(e.ws), tt = taskTitle(e.taskId);
-    html += `<div class="wk-entry${e.resolved ? ' resolved' : ''}" data-eid="${esc(e.id)}">
-      <div class="ehead"><span class="etag t-${esc(e.tag)}"><i class="ph ph-${icon}"></i>${label}</span><span>${logFilter === 'bottleneck' ? esc(fmtDay(k)) + ', ' : ''}${esc(fmtTime(e.at))}</span>${s ? `<span class="etask">${dot(s.color)} ${esc(s.name)}</span>` : tt ? `<span class="etask"><i class="ph ph-link-simple"></i> ${esc(tt)}</span>` : ''}</div>
-      ${e.tag === 'meeting' && e.with ? `<div class="ewith">With ${esc(e.with)}</div>` : ''}
-      ${e.text ? `<div class="etxt">${esc(e.text)}</div>` : ''}
-      ${(e.actions || []).length ? `<div class="eacts">${e.actions.map(id => { const t = W().tasks.find(x => x.id === id); return t ? `<button type="button" class="eact${t.done ? ' done' : ''}" data-e="act" data-tid="${esc(t.id)}" title="${t.done ? 'Mark not done' : 'Mark done'}"><span class="st-c">${CHECK}</span>${esc(t.title)}</button>` : ''; }).join('')}</div>` : ''}
-      <div class="wk-acts">
-        ${e.tag === 'idea' ? (e.taskMade ? '<span class="emade"><i class="ph ph-check"></i> Made into a to-do</span>' : '<button type="button" data-e="task"><i class="ph ph-plus"></i> Make it a to-do</button>') : ''}
-        ${e.tag === 'bottleneck' ? (e.resolved ? `<span class="emade"><i class="ph ph-check-circle"></i> Resolved ${e.resolvedAt ? esc(fmtDay(dayKey(e.resolvedAt))) : ''}</span><button type="button" data-e="reopen">Reopen</button>` : '<button type="button" data-e="resolve"><i class="ph ph-check-circle"></i> Mark resolved</button>') : ''}
-        <button type="button" data-e="del" class="edel"><i class="ph ph-trash"></i> Delete</button>
-      </div></div>`;
+    const k = dayKey(e.at), tt = taskTitle(e.taskId);
+    if(k !== lastDay){ html += `<div class="wk-dayh">${k === today() ? 'Today' : k === addDays(today(), -1) ? 'Yesterday' : esc(fmtDay(k))}</div>`; lastDay = k; }
+    html += `<div class="wk-entry" data-eid="${esc(e.id)}">
+      <div class="ehead"><span>${esc(fmtTime(e.at))}</span>${tt ? `<button type="button" class="etask-link" data-e="open" data-tid="${esc(e.taskId)}"><i class="ph ph-check-square"></i> ${esc(tt)}</button>` : e.with ? `<span class="etask"><i class="ph ph-users-three"></i> ${esc(e.with)}</span>` : '<span class="etask">General note</span>'}<button type="button" data-e="del" class="edel2" title="Delete note" aria-label="Delete note"><i class="ph ph-x"></i></button></div>
+      ${e.text ? `<div class="etxt">${esc(e.text)}</div>` : ''}${actionsHTML(e)}</div>`;
   });
-  if(es.length > logLimit) html += `<button type="button" class="wk-moreBtn" data-e="more">Show older entries (${es.length - logLimit} more)</button>`;
+  if(es.length > logLimit) html += `<button type="button" class="wk-moreBtn" data-e="more">Show older notes (${es.length - logLimit} more)</button>`;
   el.innerHTML = html;
 }
-q('#wkLogTags').addEventListener('click', e => { const b = e.target.closest('[data-tag]'); if(b){ logTag = b.dataset.tag; renderLog(); q('#wk_log_text').focus(); } });
-q('#wkLogFilters').addEventListener('click', e => { const b = e.target.closest('[data-lf]'); if(b){ logFilter = b.dataset.lf; logLimit = 100; renderLog(); } });
+q('#wk_log_task').addEventListener('change', e => { logTask = e.target.value; });
 q('#wkLogSearch').addEventListener('input', e => { logSearch = e.target.value.trim(); logLimit = 100; renderLogList(); });
-q('#wk_log_text').addEventListener('keydown', e => {
-  if(e.key !== 'Enter') return;
-  if(logTag === 'meeting' ? (e.ctrlKey || e.metaKey) : !e.shiftKey){ e.preventDefault(); q('#wkLogForm').requestSubmit(); }
-});
+q('#wk_log_text').addEventListener('keydown', e => { if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); q('#wkLogForm').requestSubmit(); } });
 q('#wkLogForm').addEventListener('submit', e => {
   e.preventDefault();
   const text = q('#wk_log_text').value.trim(); if(!text){ q('#wk_log_text').focus(); return; }
-  const ws = q('#wk_log_ws').value || null;
-  if(logTag === 'meeting'){
-    const points = [], acts = [], id = uid();
-    text.split(/\r?\n/).forEach(l => { const m = l.match(/^\s*>\s*(.+)/); if(m) acts.push(m[1].trim()); else if(l.trim()) points.push(l.replace(/\s+$/, '')); });
-    const ids = acts.map(a => { const t = { ...newTask(a.slice(0, 300), 'today', ws), meetingId: id }; W().tasks.push(t); return t.id; });
-    if(ids.length && (W().planned || {}).day !== today()) markPlanned();
-    addEntry({ id, text: points.join('\n'), tag: 'meeting', ws, with: q('#wk_log_with').value.trim() || null, actions: ids });
-    q('#wk_log_with').value = '';
-    if(ids.length) setTimeout(() => toast(ids.length + (ids.length === 1 ? ' action point' : ' action points') + ' added to Today'), 1700);
-  } else addEntry({ text, tag: logTag, ws });
+  const n = addNote(text, q('#wk_log_task').value || null);
   q('#wk_log_text').value = '';
-  if(logFilter !== 'all' && logFilter !== logTag) logFilter = 'all';
   commit(); q('#wk_log_text').focus();
-  toast(TAGS[logTag][0] + ' saved');
+  toast(n ? `Note saved · ${n} new to-do${n === 1 ? '' : 's'} on Today` : 'Note saved');
 });
+function toggleAction(id){
+  const t = W().tasks.find(x => x.id === id); if(!t) return;
+  const now = new Date().toISOString();
+  upsert(t.done ? { ...withPlan(t, 'today'), done: false, completedAt: null } : { ...t, done: true, completedAt: now, subtasks: subs(t).map(s => s.done ? s : { ...s, done: true, doneAt: now }) });
+}
 q('#wkLogList').addEventListener('click', e => {
   const b = e.target.closest('[data-e]'); if(!b) return;
   if(b.dataset.e === 'more'){ logLimit += 100; renderLogList(); return; }
+  if(b.dataset.e === 'act'){ toggleAction(b.dataset.tid); return; }
+  if(b.dataset.e === 'open'){ const t = W().tasks.find(x => x.id === b.dataset.tid); if(t) openEditor(t); return; }
   const row = b.closest('[data-eid]'), en = row && W().entries.find(x => x.id === row.dataset.eid); if(!en) return;
-  const act = b.dataset.e;
-  if(act === 'act'){
-    const t = W().tasks.find(x => x.id === b.dataset.tid); if(!t) return;
-    const now = new Date().toISOString();
-    upsert(t.done ? { ...withPlan(t, 'today'), done: false, completedAt: null } : { ...t, done: true, completedAt: now, subtasks: subs(t).map(s => s.done ? s : { ...s, done: true, doneAt: now }) });
-    return;
-  }
-  if(act === 'task'){
-    const t = newTask(en.text.split('\n')[0].slice(0, 140), 'later', en.ws);
-    W().tasks.push(t); updEntry(en.id, { taskMade: t.id }); commit(); toast('Added to Later');
-  } else if(act === 'resolve'){ updEntry(en.id, { resolved: true, resolvedAt: Date.now() }); commit(); toast('Marked resolved'); }
-  else if(act === 'reopen'){ updEntry(en.id, { resolved: false, resolvedAt: null }); commit(); }
-  else if(act === 'del'){ if(!confirm('Delete this log entry?')) return; W().entries = W().entries.filter(x => x.id !== en.id); forget(en.id); commit(); toast('Deleted'); }
+  if(b.dataset.e === 'del'){ if(!confirm('Delete this note?')) return; W().entries = W().entries.filter(x => x.id !== en.id); forget(en.id); commit(); toast('Deleted'); }
+});
+
+/* notes inside the to-do editor: added and deleted straight away */
+function renderEditorNotes(){
+  if(!editing) return;
+  const ns = notesOf(editing.id);
+  q('#wk_e_notes').innerHTML = ns.length ? ns.map(n => `<div class="e-note" data-eid="${esc(n.id)}"><div class="h">${esc(fmtDay(dayKey(n.at)))}, ${esc(fmtTime(n.at))}<button type="button" data-n="del" title="Delete note" aria-label="Delete note"><i class="ph ph-x"></i></button></div>${n.text ? `<div class="x">${esc(n.text)}</div>` : ''}${actionsHTML(n)}</div>`).join('')
+    : '<p class="wk-dsub" style="margin:0 0 6px">No notes yet.</p>';
+}
+q('#wk_e_addnote').addEventListener('click', () => {
+  const v = q('#wk_e_note').value.trim(); if(!editing || !v){ q('#wk_e_note').focus(); return; }
+  const n = addNote(v, editing.id); save();
+  q('#wk_e_note').value = ''; renderEditorNotes(); q('#wk_e_note').focus();
+  if(n) toast(`${n} new to-do${n === 1 ? '' : 's'} on Today`);
+});
+q('#wk_e_note').addEventListener('keydown', e => { if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); q('#wk_e_addnote').click(); } });
+q('#wk_e_notes').addEventListener('click', e => {
+  const b = e.target.closest('[data-n="del"]'), a = e.target.closest('[data-e="act"]');
+  if(a){ const t = W().tasks.find(x => x.id === a.dataset.tid); if(t){ const now = new Date().toISOString(); const i = W().tasks.indexOf(t);
+    W().tasks[i] = t.done ? { ...withPlan(t, 'today'), done: false, completedAt: null, updatedAt: Date.now() } : { ...t, done: true, completedAt: now, updatedAt: Date.now() }; save(); renderEditorNotes(); } return; }
+  if(!b) return;
+  const id = b.closest('[data-eid]').dataset.eid;
+  if(!confirm('Delete this note?')) return;
+  W().entries = W().entries.filter(x => x.id !== id); forget(id); save(); renderEditorNotes();
 });
 
 /* notification clicks (from the service worker) */
@@ -1952,7 +1974,7 @@ function renderProgress(){
     <div class="wk-tile"><div class="l">This week</div><div class="v">${wk.done}<small>of ${wk.planned} planned</small></div><div class="s">${wk.carriedIn ? wk.carriedIn + ' carried from last week · ' : ''}${a.thisWeek.length} done in all</div></div>
     <div class="wk-tile"><div class="l">Focus today</div><div class="v">${a.focusToday ? fmtMin(a.focusToday) : '0<small>min</small>'}</div><div class="s">${wk.focus ? fmtMin(wk.focus) + ' this week' : 'Start a focus round to track it'}</div></div>
     <div class="wk-tile"><div class="l">Streak</div><div class="v">${a.streak}<small>${a.streak === 1 ? 'day' : 'days'}</small></div><div class="s">${a.streak && !a.todayCount ? 'Finish one today to keep it' : a.streak ? 'Days in a row with a task done' : 'Finish a task to start one'}</div></div>
-    <div class="wk-tile"><div class="l">Open bottlenecks</div><div class="v">${a.openBlocks}</div><div class="s">${a.openBlocks ? 'Resolve them in the Log' : 'Nothing logged as blocking you'}</div></div>
+    <div class="wk-tile"><div class="l">Notes this week</div><div class="v">${W().entries.filter(e => dayKey(e.at) >= weekStart(today())).length}</div><div class="s">${W().entries.length} in all</div></div>
     <div class="wk-tile"><div class="l">On time</div><div class="v">${onTimePct == null ? '–' : onTimePct + '<small>%</small>'}</div><div class="s">${a.withDue.length ? a.onTime.length + ' of ' + a.withDue.length + ' dated tasks' : 'No dated tasks finished yet'}</div></div>`;
   const rowsH = a.hist.filter((h, i) => i === 0 || h.planned || h.allDone || h.focus);
   q('#wkHist').innerHTML = `<div class="wk-tbl"><table><thead><tr><th>Week of</th><th class="n">Planned</th><th class="n">Done</th><th class="n">Carried on</th><th class="n">Focus</th></tr></thead><tbody>${rowsH.map((h, i) =>
