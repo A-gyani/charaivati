@@ -343,6 +343,13 @@
     .t-thought{background:#e8eefb; color:#4a6bb8}
     .t-idea{background:#fff3d6; color:#a86f12}
     .t-bottleneck{background:#ffe9e0; color:#d2694a}
+    .t-meeting{background:#efe9fb; color:#6a4fb0}
+    .wk-entry .ewith{font-weight:800; font-size:14px; margin-top:7px}
+    .eacts{margin-top:8px; display:flex; flex-direction:column; gap:2px}
+    .eact{display:flex; align-items:flex-start; gap:8px; text-align:left; background:none; padding:3px 0; font-size:14px; font-weight:700; color:var(--txt)}
+    .eact .st-c{margin-top:1px}
+    .eact.done{color:var(--dim); text-decoration:line-through; font-weight:600}
+    .eact.done .st-c{background:var(--accent2); border-color:var(--accent2)} .eact.done .st-c svg{opacity:1}
     .wk-entry .etxt{white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.45; margin-top:7px}
     .wk-entry .etask{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:60%}
     .wk-entry .edel{color:#e5736b}
@@ -661,6 +668,7 @@
       <div id="wkLog" class="hidden">
         <div class="td-head"><h1>Log</h1><span class="td-icons"><button type="button" class="td-gear" data-home title="Home screen" aria-label="Home screen"><i class="ph ph-house"></i></button><button type="button" class="td-gear" data-gear title="Settings" aria-label="Settings"><i class="ph ph-gear-six"></i></button></span></div>
         <form class="wk-composer" id="wkLogForm" autocomplete="off">
+          <input id="wk_log_with" class="hidden" maxlength="120" placeholder="Meeting with… (e.g. Secretary, GIL team)" aria-label="Meeting with" style="margin:0 0 8px">
           <textarea id="wk_log_text" rows="2" maxlength="4000" placeholder="Progress, a thought, an idea, a blocker…" aria-label="Log entry"></textarea>
           <div class="wk-tags" id="wkLogTags" role="radiogroup" aria-label="Kind of entry"></div>
           <div class="wk-log-row">
@@ -1773,17 +1781,24 @@ q('#wkPomoForm').addEventListener('submit', e => {
 
 /* ============ LOG ============
    entries[] = {id, text, tag, ws, taskId, at, resolved, resolvedAt, taskMade} */
-const TAGS = { progress: ['Progress', 'trend-up'], thought: ['Thought', 'chat-circle-dots'], idea: ['Idea', 'lightbulb'], bottleneck: ['Bottleneck', 'warning'] };
+const TAGS = { progress: ['Progress', 'trend-up'], thought: ['Thought', 'chat-circle-dots'], idea: ['Idea', 'lightbulb'], bottleneck: ['Bottleneck', 'warning'], meeting: ['Meeting', 'users-three'] };
 let logTag = 'progress', logFilter = 'all', logSearch = '', logLimit = 100;
-function addEntry(e){ const now = Date.now(); W().entries.push({ id: uid(), text: e.text, tag: e.tag || 'progress', ws: e.ws || null, taskId: e.taskId || null, at: now, resolved: false, resolvedAt: null, taskMade: null, updatedAt: now }); }
+function addEntry(e){ const now = Date.now(), en = { id: e.id || uid(), text: e.text, tag: e.tag || 'progress', ws: e.ws || null, taskId: e.taskId || null, with: e.with || null, actions: e.actions || [], at: now, resolved: false, resolvedAt: null, taskMade: null, updatedAt: now }; W().entries.push(en); return en; }
 function updEntry(id, ch){ W().entries = W().entries.map(x => x.id === id ? { ...x, ...ch, updatedAt: Date.now() } : x); }
+function setLogMode(){
+  const m = logTag === 'meeting';
+  q('#wk_log_with').classList.toggle('hidden', !m);
+  q('#wk_log_text').rows = m ? 6 : 2;
+  q('#wk_log_text').placeholder = m ? 'Points from the meeting, one per line.\n> start a line with > for an action point; it becomes a to-do on Today.\nCtrl+Enter to save.' : 'Progress, a thought, an idea, a blocker\u2026';
+}
 const taskTitle = id => { const t = id && W().tasks.find(x => x.id === id); return t ? t.title : ''; };
 function renderLog(){
+  setLogMode();
   q('#wkLogTags').innerHTML = Object.entries(TAGS).map(([k, [l, ic]]) => `<button type="button" role="radio" aria-checked="${k === logTag}" class="chip${k === logTag ? ' on' : ''}" data-tag="${k}"><i class="ph ph-${ic}"></i>${l}</button>`).join('');
   const sel = q('#wk_log_ws'), cur = sel.value;
   sel.innerHTML = streamOptions(null); sel.value = streams().some(s => s.id === cur) ? cur : '';
   const es = W().entries, openB = es.filter(e => e.tag === 'bottleneck' && !e.resolved).length;
-  const chips = [['all', 'All', es.length], ...Object.entries(TAGS).map(([k, [l]]) => [k, k === 'bottleneck' ? 'Bottlenecks' : l + 's', k === 'bottleneck' ? openB : es.filter(e => e.tag === k).length])];
+  const chips = [['all', 'All', es.length], ...Object.entries(TAGS).map(([k, [l]]) => [k, k === 'bottleneck' ? 'Bottlenecks' : k === 'progress' ? 'Progress' : l + 's', k === 'bottleneck' ? openB : es.filter(e => e.tag === k).length])];
   q('#wkLogFilters').innerHTML = chips.map(([k, l, n]) => `<button type="button" class="chip${k === logFilter ? ' on' : ''}" data-lf="${k}">${l}<span class="n">${n || ''}${k === 'bottleneck' && n ? ' open' : ''}</span></button>`).join('');
   renderLogList();
 }
@@ -1791,7 +1806,7 @@ function renderLogList(){
   let es = W().entries.slice().sort((a, b) => b.at - a.at);
   if(logFilter !== 'all') es = es.filter(e => e.tag === logFilter);
   if(logFilter === 'bottleneck') es.sort((a, b) => (a.resolved - b.resolved) || (b.at - a.at));
-  if(logSearch){ const s = logSearch.toLowerCase(); es = es.filter(e => (e.text || '').toLowerCase().includes(s) || taskTitle(e.taskId).toLowerCase().includes(s) || ((streamOf(e.ws) || {}).name || '').toLowerCase().includes(s)); }
+  if(logSearch){ const s = logSearch.toLowerCase(); es = es.filter(e => (e.text || '').toLowerCase().includes(s) || taskTitle(e.taskId).toLowerCase().includes(s) || ((streamOf(e.ws) || {}).name || '').toLowerCase().includes(s) || (e.with || '').toLowerCase().includes(s)); }
   const el = q('#wkLogList');
   if(!es.length){
     el.innerHTML = `<div class="wk-empty"><b>${logSearch ? 'No matches' : W().entries.length ? 'Nothing here yet' : 'Your log is empty'}</b>${logSearch ? 'Try a different word.' : 'Write what you did, what you’re thinking, ideas and what’s blocking you.'}</div>`;
@@ -1804,7 +1819,9 @@ function renderLogList(){
     const [label, icon] = TAGS[e.tag] || TAGS.thought, s = streamOf(e.ws), tt = taskTitle(e.taskId);
     html += `<div class="wk-entry${e.resolved ? ' resolved' : ''}" data-eid="${esc(e.id)}">
       <div class="ehead"><span class="etag t-${esc(e.tag)}"><i class="ph ph-${icon}"></i>${label}</span><span>${logFilter === 'bottleneck' ? esc(fmtDay(k)) + ', ' : ''}${esc(fmtTime(e.at))}</span>${s ? `<span class="etask">${dot(s.color)} ${esc(s.name)}</span>` : tt ? `<span class="etask"><i class="ph ph-link-simple"></i> ${esc(tt)}</span>` : ''}</div>
-      <div class="etxt">${esc(e.text)}</div>
+      ${e.tag === 'meeting' && e.with ? `<div class="ewith">With ${esc(e.with)}</div>` : ''}
+      ${e.text ? `<div class="etxt">${esc(e.text)}</div>` : ''}
+      ${(e.actions || []).length ? `<div class="eacts">${e.actions.map(id => { const t = W().tasks.find(x => x.id === id); return t ? `<button type="button" class="eact${t.done ? ' done' : ''}" data-e="act" data-tid="${esc(t.id)}" title="${t.done ? 'Mark not done' : 'Mark done'}"><span class="st-c">${CHECK}</span>${esc(t.title)}</button>` : ''; }).join('')}</div>` : ''}
       <div class="wk-acts">
         ${e.tag === 'idea' ? (e.taskMade ? '<span class="emade"><i class="ph ph-check"></i> Made into a to-do</span>' : '<button type="button" data-e="task"><i class="ph ph-plus"></i> Make it a to-do</button>') : ''}
         ${e.tag === 'bottleneck' ? (e.resolved ? `<span class="emade"><i class="ph ph-check-circle"></i> Resolved ${e.resolvedAt ? esc(fmtDay(dayKey(e.resolvedAt))) : ''}</span><button type="button" data-e="reopen">Reopen</button>` : '<button type="button" data-e="resolve"><i class="ph ph-check-circle"></i> Mark resolved</button>') : ''}
@@ -1817,11 +1834,23 @@ function renderLogList(){
 q('#wkLogTags').addEventListener('click', e => { const b = e.target.closest('[data-tag]'); if(b){ logTag = b.dataset.tag; renderLog(); q('#wk_log_text').focus(); } });
 q('#wkLogFilters').addEventListener('click', e => { const b = e.target.closest('[data-lf]'); if(b){ logFilter = b.dataset.lf; logLimit = 100; renderLog(); } });
 q('#wkLogSearch').addEventListener('input', e => { logSearch = e.target.value.trim(); logLimit = 100; renderLogList(); });
-q('#wk_log_text').addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); q('#wkLogForm').requestSubmit(); } });
+q('#wk_log_text').addEventListener('keydown', e => {
+  if(e.key !== 'Enter') return;
+  if(logTag === 'meeting' ? (e.ctrlKey || e.metaKey) : !e.shiftKey){ e.preventDefault(); q('#wkLogForm').requestSubmit(); }
+});
 q('#wkLogForm').addEventListener('submit', e => {
   e.preventDefault();
   const text = q('#wk_log_text').value.trim(); if(!text){ q('#wk_log_text').focus(); return; }
-  addEntry({ text, tag: logTag, ws: q('#wk_log_ws').value || null });
+  const ws = q('#wk_log_ws').value || null;
+  if(logTag === 'meeting'){
+    const points = [], acts = [], id = uid();
+    text.split(/\r?\n/).forEach(l => { const m = l.match(/^\s*>\s*(.+)/); if(m) acts.push(m[1].trim()); else if(l.trim()) points.push(l.replace(/\s+$/, '')); });
+    const ids = acts.map(a => { const t = { ...newTask(a.slice(0, 300), 'today', ws), meetingId: id }; W().tasks.push(t); return t.id; });
+    if(ids.length && (W().planned || {}).day !== today()) markPlanned();
+    addEntry({ id, text: points.join('\n'), tag: 'meeting', ws, with: q('#wk_log_with').value.trim() || null, actions: ids });
+    q('#wk_log_with').value = '';
+    if(ids.length) setTimeout(() => toast(ids.length + (ids.length === 1 ? ' action point' : ' action points') + ' added to Today'), 1700);
+  } else addEntry({ text, tag: logTag, ws });
   q('#wk_log_text').value = '';
   if(logFilter !== 'all' && logFilter !== logTag) logFilter = 'all';
   commit(); q('#wk_log_text').focus();
@@ -1832,6 +1861,12 @@ q('#wkLogList').addEventListener('click', e => {
   if(b.dataset.e === 'more'){ logLimit += 100; renderLogList(); return; }
   const row = b.closest('[data-eid]'), en = row && W().entries.find(x => x.id === row.dataset.eid); if(!en) return;
   const act = b.dataset.e;
+  if(act === 'act'){
+    const t = W().tasks.find(x => x.id === b.dataset.tid); if(!t) return;
+    const now = new Date().toISOString();
+    upsert(t.done ? { ...withPlan(t, 'today'), done: false, completedAt: null } : { ...t, done: true, completedAt: now, subtasks: subs(t).map(s => s.done ? s : { ...s, done: true, doneAt: now }) });
+    return;
+  }
   if(act === 'task'){
     const t = newTask(en.text.split('\n')[0].slice(0, 140), 'later', en.ws);
     W().tasks.push(t); updEntry(en.id, { taskMade: t.id }); commit(); toast('Added to Later');
