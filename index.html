@@ -468,7 +468,7 @@
     .td-n{font-size:12px; font-weight:800; color:var(--dim); white-space:nowrap}
     .td-hov{display:flex; gap:2px}
     .td-hov button{color:var(--accent); font-size:19px; padding:2px 3px; background:none; line-height:1}
-    .td-ws{display:flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--dim); white-space:nowrap; background:none; padding:2px 2px; max-width:36%; overflow:hidden}
+    .td-ws{display:flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--dim); white-space:nowrap; background:none; padding:2px 2px; max-width:22%; overflow:hidden}
     .td-ws span{overflow:hidden; text-overflow:ellipsis}
     .td-ws.empty{font-size:16px}
     @media (hover:hover){
@@ -502,6 +502,19 @@
     .td-pull:hover{border-color:#f6dca8; background:#fff3d6; color:#a86f12}
     .td-foldtip{color:var(--dim); font-size:12px; font-weight:600; margin:8px 2px 0}
     #wkPomo.wk-pomo{margin:0 0 10px}
+    .td-time{color:var(--accent)}
+    #wkPomo .pbtns{gap:6px; align-items:center}
+    #wkPomo .pbtns button{width:40px; height:40px; font-size:16px}
+    #wkPomo .pbtns .pfin{width:auto; border-radius:999px; padding:0 13px; background:#fff; color:var(--accent); font-weight:800; font-size:14px; display:flex; align-items:center; gap:5px}
+    .pof{font-weight:600; opacity:.8}
+    #wkFocusList button i{color:var(--accent); font-size:20px}
+    #wkFocusList button span{flex:1; min-width:0; overflow-wrap:anywhere}
+    #wkFocusList button small{color:var(--accent); font-weight:800}
+    .e-time{display:flex; align-items:center; gap:6px; padding:5px 0; font-size:13px; font-weight:600; color:var(--dim); border-bottom:1px solid var(--line)}
+    .e-time span{flex:1; min-width:0; overflow-wrap:anywhere}
+    .e-time input{width:64px; margin:0; padding:5px 7px; font-size:13px}
+    .e-time button{background:none; color:var(--dim); padding:2px 4px}
+    .e-time button:hover{color:#e5736b}
 
     .td-nav{position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:min(520px,100%); background:rgba(247,242,232,.96); backdrop-filter:blur(8px); border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(5,1fr); padding:6px 10px calc(10px + env(safe-area-inset-bottom)); z-index:20}
     .td-nav button{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; min-width:0; font-weight:800; color:var(--dim); padding:6px; background:none}
@@ -740,7 +753,7 @@
         <div class="wk-panel wk-notes hidden" id="wkNotes"></div>
         <div class="wk-tiles" id="wkTiles"></div>
         <div class="wk-panel">
-          <div class="wk-ph"><h2>By workstream</h2><p>Done this month and still open</p></div>
+          <div class="wk-ph"><h2>By workstream</h2><p>Done and time spent this month, still open</p></div>
           <div class="wk-cats" id="wkCatsChart"></div>
           <div class="wk-legend"><span><i style="background:var(--accent2)"></i>Done this month</span><span><i style="background:var(--line)"></i>Open</span></div>
         </div>
@@ -800,6 +813,7 @@
     <label class="wk-elabel">Steps</label>
     <div id="wk_e_subs"></div>
     <button class="wk-eadd" type="button" id="wk_e_addsub"><i class="ph ph-plus"></i> add a step</button>
+    <details class="wk-more2 hidden" id="wk_e_time"><summary></summary><div id="wk_e_times"></div></details>
     <label class="wk-elabel">Notes</label>
     <div id="wk_e_notes"></div>
     <div class="e-noteadd"><textarea id="wk_e_note" rows="2" maxlength="4000" placeholder="Add a note…  (> line = new to-do)" aria-label="Add a note"></textarea><button type="button" class="wk-addBtn" id="wk_e_addnote">Add</button></div>
@@ -807,6 +821,14 @@
       <button class="wk-btn danger" type="button" id="wk_e_delete"><i class="ph ph-trash"></i> Delete</button>
       <div class="r"><button class="wk-btn" type="button" id="wk_e_cancel">Cancel</button><button class="wk-btn primary" type="submit">Save</button></div>
     </div>
+  </form>
+</dialog>
+
+<!-- which to-do or step is the timer for? -->
+<dialog id="wkFocusPick" class="wk-dlg">
+  <form method="dialog">
+    <h2>What are you working on?</h2>
+    <div id="wkFocusList" class="wk-picklist"></div>
   </form>
 </dialog>
 
@@ -1350,6 +1372,7 @@ if(PANE){ view = PANE; document.body.classList.add('sticky'); }
 function commit(){ save(); renderWork(); }
 function upsert(t){ t = { ...t, updatedAt: Date.now() }; const ts = W().tasks; const i = ts.findIndex(x => x.id === t.id); if(i >= 0) ts[i] = t; else ts.push(t); commit(); }
 function remove(id){
+  endTimerOn(id);
   W().tasks = W().tasks.filter(x => x.id !== id); forget(id);
   W().reminders.filter(r => r.taskId === id).forEach(r => forget(r.id));
   W().reminders = W().reminders.filter(r => r.taskId !== id);
@@ -1464,26 +1487,33 @@ function renderAddWs(){
   q('#wkAddWs').innerHTML = s ? dot(s.color) + '<span>' + esc(s.name) + '</span>' : '<i class="ph ph-tag"></i>';
   q('#wkAddWs').classList.toggle('set', !!s);
 }
+let times = {};                                              // minutes spent, by to-do id and by step id
+function countTimes(){
+  times = {};
+  W().sessions.forEach(x => { [x.taskId, x.stepId].forEach(k => { if(k) times[k] = (times[k] || 0) + (x.min || 0); }); });
+}
 function rowHTML(t, opts){
   const s = streamOf(t.ws), ss = subs(t), nd = ss.filter(x => x.done).length, p = W().pomo, nc = W().entries.filter(e => e.taskId === t.id).length;
-  const focusing = p && p.phase === 'focus' && p.taskId === t.id;
+  const focusing = p && p.phase === 'focus' && p.taskId === t.id, live = ' <i class="ph-fill ph-timer td-live" title="Timer running"></i>';
+  const spent = fmtMin(times[t.id] || 0), info = [ss.length && !(opts && opts.compact) ? `${nd} of ${ss.length}` : '', spent ? `<span class="td-time" title="Time spent">${spent}</span>` : ''].filter(Boolean).join(' \u00b7 ');
   const compact = opts && opts.compact;
   return `<div class="td${t.done ? ' done' : ''}${compact ? ' compact' : ''}" data-id="${esc(t.id)}">
     <div class="td-row">
       <button type="button" class="td-c" data-a="tick" aria-label="${t.done ? 'Mark not done' : 'Mark done'}" title="${t.done ? 'Mark not done' : 'Done'}">${CHECK}</button>
-      <button type="button" class="td-t" data-a="edit" title="Edit">${esc(t.title)}${focusing ? ' <i class="ph-fill ph-timer td-live" title="Focusing"></i>' : ''}</button>
-      ${ss.length && !compact ? `<span class="td-n">${nd} of ${ss.length}</span>` : ''}
+      <button type="button" class="td-t" data-a="edit" title="Edit">${esc(t.title)}${focusing && !p.stepId ? live : ''}</button>
+      ${info ? `<span class="td-n">${info}</span>` : ''}
       ${nc ? `<button type="button" class="td-notes" data-a="edit" title="${nc} note${nc === 1 ? '' : 's'}"><i class="ph ph-note"></i>${nc}</button>` : ''}
-      ${t.done || compact ? '' : `<span class="td-hov"><button type="button" data-a="focus" title="Focus ${getPrefs().pomo.focus} min" aria-label="Focus"><i class="ph-fill ph-play-circle"></i></button><button type="button" data-a="addstep" title="Add a step" aria-label="Add a step"><i class="ph ph-list-plus"></i></button></span>`}
-      <button type="button" class="td-ws${s ? '' : ' empty'}" data-a="ws" title="Workstream">${s ? dot(s.color) + '<span>' + esc(s.name) + '</span>' : '<i class="ph ph-tag"></i>'}</button>
+      ${t.done || compact ? '' : `<span class="td-hov"><button type="button" data-a="focus" title="Start the timer" aria-label="Start the timer"><i class="ph-fill ph-play-circle"></i></button><button type="button" data-a="addstep" title="Add a step" aria-label="Add a step"><i class="ph ph-list-plus"></i></button></span>`}
+      <button type="button" class="td-ws${s ? '' : ' empty'}" data-a="ws" title="${s ? esc(s.name) : 'Workstream'}">${s ? dot(s.color) + '<span>' + esc(s.name) + '</span>' : '<i class="ph ph-tag"></i>'}</button>
       ${compact ? `<button type="button" class="td-pull" data-a="pull" title="Do it today"><i class="ph ph-sun"></i> Today</button>` : ''}
     </div>
-    ${ss.length && !t.done && !compact ? `<div class="td-steps">${ss.map(x => `<div class="st${x.done ? ' done' : ''}" data-sid="${esc(x.id)}"><button type="button" class="st-c" data-a="step" aria-label="${x.done ? 'Mark step not done' : 'Mark step done'}">${CHECK}</button>${stepEdit === x.id ? `<input class="st-in" value="${esc(x.title)}" maxlength="200" aria-label="Edit step">` : `<span class="st-t" data-a="stepedit" title="Click to edit">${esc(x.title)}</span>`}<button type="button" class="st-x" data-a="stepdel" title="Delete step" aria-label="Delete step"><i class="ph ph-x"></i></button></div>`).join('')}</div>` : ''}
+    ${ss.length && !t.done && !compact ? `<div class="td-steps">${ss.map(x => `<div class="st${x.done ? ' done' : ''}" data-sid="${esc(x.id)}"><button type="button" class="st-c" data-a="step" aria-label="${x.done ? 'Mark step not done' : 'Mark step done'}">${CHECK}</button>${stepEdit === x.id ? `<input class="st-in" value="${esc(x.title)}" maxlength="200" aria-label="Edit step">` : `<span class="st-t" data-a="stepedit" title="Click to edit">${esc(x.title)}${focusing && p.stepId === x.id ? live : ''}</span>`}${times[x.id] ? `<span class="td-n td-time" title="Time spent">${fmtMin(times[x.id])}</span>` : ''}<button type="button" class="st-x" data-a="stepdel" title="Delete step" aria-label="Delete step"><i class="ph ph-x"></i></button></div>`).join('')}</div>` : ''}
     ${stepOpen === t.id && !t.done ? `<form class="st-add" data-a="stepform"><input placeholder="Add a step, press Enter" maxlength="200" aria-label="New step"></form>` : ''}
   </div>`;
 }
 function renderToday(){
   const tk = today(), all = W().tasks, d = new Date();
+  countTimes();
   q('#wkTDate').textContent = ' ' + DAYS[dowMon(tk)] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
   renderAddWs();
   const open = all.filter(t => !t.done && planOf(t) === 'today').sort(byCreated);
@@ -1515,22 +1545,23 @@ function onListClick(e){
   const a = (e.target.closest('[data-a]') || {}).dataset; const act = a && a.a;
   if(act === 'tick'){
     const done = !t.done, now = new Date().toISOString();
-    if(done){ row.classList.add('done', 'leaving'); if(stepOpen === t.id) stepOpen = null;
+    if(done){ row.classList.add('done', 'leaving'); if(stepOpen === t.id) stepOpen = null; endTimerOn(t.id);
       setTimeout(() => upsert({ ...t, done: true, completedAt: now, subtasks: subs(t).map(s => s.done ? s : { ...s, done: true, doneAt: now }) }), 330); }
     else upsert({ ...withPlan(t, 'today'), done: false, completedAt: null });
   } else if(act === 'step'){
     const sid = e.target.closest('[data-sid]').dataset.sid;
+    if(!(subs(t).find(s => s.id === sid) || {}).done) endTimerOn(t.id, sid);
     const subtasks = subs(t).map(s => s.id === sid ? { ...s, done: !s.done, doneAt: !s.done ? new Date().toISOString() : null } : s);
     upsert({ ...t, subtasks });
     if(subtasks.length && subtasks.every(s => s.done)) toast('All steps done — tick the to-do when you’re ready');
   } else if(act === 'stepdel'){
-    const sid = e.target.closest('[data-sid]').dataset.sid;
+    const sid = e.target.closest('[data-sid]').dataset.sid; endTimerOn(t.id, sid);
     upsert({ ...t, subtasks: subs(t).filter(s => s.id !== sid) });
   } else if(act === 'stepedit'){
     stepEdit = e.target.closest('[data-sid]').dataset.sid; renderToday();
     const inp = q('.st-in'); if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   } else if(act === 'addstep'){ stepOpen = stepOpen === t.id ? null : t.id; renderToday(); }
-  else if(act === 'focus'){ pomoStart(t.id); }
+  else if(act === 'focus'){ chooseFocus(t); }
   else if(act === 'ws'){ openPicker(t.id); }
   else if(act === 'pull'){ if((W().planned || {}).day !== today()) markPlanned(); upsert(withPlan(t, 'today')); toast('Moved to Today'); }
   else if(act === 'edit'){ openEditor(t); }
@@ -1592,8 +1623,27 @@ function openEditor(t){
   q('#wk_e_subs').innerHTML = '';
   subs(t).forEach(s => addEditRow(s));
   q('#wk_e_note').value = ''; renderEditorNotes();
+  q('#wk_e_time').open = false; renderEditorTimes();
   q('#wkEditor').showModal();
 }
+/* time spent: each saved stretch, correctable (e.g. the timer was left running) */
+function renderEditorTimes(){
+  const xs = W().sessions.filter(x => x.taskId === editing.id).sort((a, b) => b.start - a.start), el = q('#wk_e_time');
+  el.classList.toggle('hidden', !xs.length);
+  el.querySelector('summary').textContent = 'Time spent \u00b7 ' + fmtMin(xs.reduce((a, x) => a + (x.min || 0), 0));
+  q('#wk_e_times').innerHTML = xs.map(x => { const st = x.stepId && subs(editing).find(y => y.id === x.stepId);
+    return `<div class="e-time" data-id="${esc(x.id)}"><span>${esc(fmtDay(dayKey(x.start)))}, ${esc(fmtTime(x.start))}${st ? ' \u00b7 ' + esc(st.title) : ''}</span><input type="number" min="1" max="720" value="${x.min}" aria-label="Minutes"> min<button type="button" title="Delete this time" aria-label="Delete this time"><i class="ph ph-x"></i></button></div>`; }).join('');
+}
+q('#wk_e_times').addEventListener('change', e => {
+  const id = e.target.closest('[data-id]').dataset.id, v = parseInt(e.target.value, 10);
+  if(v >= 1) W().sessions = W().sessions.map(x => x.id === id ? { ...x, min: Math.min(720, v), updatedAt: Date.now() } : x);
+  save(); renderEditorTimes();
+});
+q('#wk_e_times').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b || !confirm('Delete this time?')) return;
+  const id = b.closest('[data-id]').dataset.id;
+  W().sessions = W().sessions.filter(x => x.id !== id); forget(id); save(); renderEditorTimes();
+});
 function addEditRow(s){
   const row = document.createElement('div'); row.className = 'wk-erow';
   row.dataset.sid = s && s.id ? s.id : ''; row.dataset.done = s && s.done ? '1' : ''; row.dataset.doneAt = s && s.doneAt ? s.doneAt : '';
@@ -1775,80 +1825,126 @@ q('#wkEveForm').addEventListener('submit', e => {
   q('#wkEvening').close();
 });
 
-/* ============ FOCUS TIMER (pomodoro) — shows only while running ============
-   pomo = {phase: 'focus'|'short'|'long'|null, startedAt, endsAt, left (sec, when paused), min, taskId, round, at}. */
+/* ============ TIMER (pomodoro) + TIME SPENT ============
+   pomo = {phase: 'focus'|'short'|'long'|'ready'|null, startedAt, endsAt, left (sec, when paused), min, taskId, stepId, round, at}.
+   'ready' = the break is over, offering the same item again. Every stretch of focus is saved to
+   sessions[] = {id, taskId, stepId, start, end, min}; a step's time also counts for its to-do. */
 function addSession(s){ if(!W().sessions.some(x => x.id === s.id)) W().sessions.push({ ...s, updatedAt: Date.now() }); }
-function pomoStart(taskId){
+function pomoItem(p){                                         // what the timer is on, and whether it's still open
+  const t = p && p.taskId ? W().tasks.find(x => x.id === p.taskId) : null, st = t && p.stepId ? subs(t).find(x => x.id === p.stepId) : null;
+  return { t, st, title: st ? st.title : t ? t.title : '', open: !!t && !t.done && (!p.stepId || (!!st && !st.done)) };
+}
+function chooseFocus(t){
+  const open = subs(t).filter(x => !x.done);
+  if(!open.length){ pomoStart(t.id, null); return; }
+  countTimes();
+  const row = (sid, title, min) => `<button type="button" data-sid="${esc(sid)}"><i class="ph-fill ph-play-circle"></i><span>${title}</span>${min ? `<small>${fmtMin(min)}</small>` : ''}</button>`;
+  q('#wkFocusList').dataset.tid = t.id;
+  q('#wkFocusList').innerHTML = row('', '<b>' + esc(t.title) + '</b>', times[t.id]) + open.map(x => row(x.id, esc(x.title), times[x.id])).join('');
+  q('#wkFocusPick').showModal();
+}
+q('#wkFocusList').addEventListener('click', e => {
+  const b = e.target.closest('[data-sid]'); if(!b) return;
+  q('#wkFocusPick').close(); pomoStart(q('#wkFocusList').dataset.tid, b.dataset.sid || null);
+});
+q('#wkFocusPick').addEventListener('click', e => { if(e.target === q('#wkFocusPick')) q('#wkFocusPick').close(); });
+function pomoStart(taskId, stepId){
   const now = Date.now(), pp = getPrefs().pomo, p = W().pomo;
-  if(p && p.phase === 'focus') endFocusEarly(p, now);
+  if(p && p.phase === 'focus') saveFocus(p, now);
   const recent = p && now - (+p.at || 0) < 3*36e5;
-  W().pomo = { phase: 'focus', taskId: taskId || null, startedAt: now, endsAt: now + pp.focus*6e4, left: null, min: pp.focus, round: recent ? (p.round || 0) : 0, at: now };
+  W().pomo = { phase: 'focus', taskId: taskId || null, stepId: stepId || null, startedAt: now, endsAt: now + pp.focus*6e4, left: null, min: pp.focus, round: recent ? (p.round || 0) : 0, at: now };
   save(); try{ audioCtx(); }catch(e){}
   if('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
-  toast('Focus for ' + pp.focus + ' min');
   if(workVisible()) renderWork();
 }
-function endFocusEarly(p, now){
-  const leftS = p.left != null ? p.left : Math.max(0, (p.endsAt - now)/1000), m = Math.round((p.min*60 - leftS)/60);
-  if(m >= 5){ addSession({ id: 's' + p.startedAt, taskId: p.taskId || null, start: p.startedAt, end: now, min: m }); toast(fmtMin(m) + ' of focus saved'); }
+/* save the focus time so far (pauses excluded); returns the minutes saved. Under half a minute is a mis-click. */
+function saveFocus(p, now){
+  const leftS = p.left != null ? p.left : Math.max(0, (p.endsAt - now)/1000), sec = p.min*60 - leftS;
+  if(sec < 30) return 0;
+  const m = Math.max(1, Math.round(sec/60));
+  addSession({ id: 's' + p.startedAt, taskId: p.taskId || null, stepId: p.stepId || null, start: p.startedAt, end: now, min: m });
+  return m;
 }
-function pomoPause(){ const p = W().pomo; if(!p || !p.phase || p.left != null) return; W().pomo = { ...p, left: Math.max(1, Math.ceil((p.endsAt - Date.now())/1000)), endsAt: null, at: Date.now() }; save(); renderPomoBar(true); }
+function endTimer(){
+  const p = W().pomo; if(!p || !p.phase) return 0; const now = Date.now();
+  const m = p.phase === 'focus' ? saveFocus(p, now) : 0;
+  W().pomo = { ...p, phase: null, endsAt: null, left: null, at: now }; save();
+  return m;
+}
+/* ticking off or deleting the thing being timed stops the clock and keeps the time */
+function endTimerOn(taskId, stepId){
+  const p = W().pomo;
+  if(p && p.phase === 'focus' && p.taskId === taskId && (!stepId || p.stepId === stepId)) endTimer();
+}
+function pomoPause(){ const p = W().pomo; if(!p || p.phase !== 'focus' || p.left != null) return; W().pomo = { ...p, left: Math.max(1, Math.ceil((p.endsAt - Date.now())/1000)), endsAt: null, at: Date.now() }; save(); renderPomoBar(true); }
 function pomoResume(){ const p = W().pomo; if(!p || p.left == null) return; W().pomo = { ...p, endsAt: Date.now() + p.left*1000, left: null, at: Date.now() }; save(); renderPomoBar(true); }
 function pomoStop(){
-  const p = W().pomo; if(!p || !p.phase) return; const now = Date.now();
-  if(p.phase === 'focus') endFocusEarly(p, now);
-  W().pomo = { ...p, phase: null, endsAt: null, left: null, at: now }; save();
+  const m = endTimer(); if(m) toast(fmtMin(m) + ' saved');
   if(workVisible()) renderWork(); else renderPomoBar(true);
 }
+function pomoFinish(){                                        // save the time and tick the item off
+  const p = W().pomo, { t, st } = pomoItem(p), m = endTimer(), now = new Date().toISOString();
+  countTimes();
+  const total = fmtMin(times[st ? st.id : t ? t.id : ''] || 0);
+  if(st) upsert({ ...t, subtasks: subs(t).map(x => x.id === st.id ? { ...x, done: true, doneAt: now } : x) });
+  else if(t) upsert({ ...t, done: true, completedAt: now, subtasks: subs(t).map(x => x.done ? x : { ...x, done: true, doneAt: now }) });
+  else if(workVisible()) renderWork();
+  toast('Finished' + (total ? ' \u00b7 ' + total + ' in all' : m ? ' \u00b7 ' + fmtMin(m) : ''));
+}
+function pomoAgain(){ const p = W().pomo; if(pomoItem(p).open) pomoStart(p.taskId, p.stepId); else pomoStop(); }
 function pomoTick(){
   const p = W().pomo;
-  if(!p || !p.phase || p.left != null || Date.now() < p.endsAt){ renderPomoBar(false); return; }
+  if(!p || !p.phase || p.phase === 'ready' || p.left != null || Date.now() < p.endsAt){ renderPomoBar(false); return; }
   const now = Date.now(), pp = getPrefs().pomo, fresh = now - p.endsAt < 10*6e4;
   if(p.phase === 'focus'){
-    const s = { id: 's' + p.startedAt, taskId: p.taskId || null, start: p.startedAt, end: p.endsAt, min: p.min };
+    const s = { id: 's' + p.startedAt, taskId: p.taskId || null, stepId: p.stepId || null, start: p.startedAt, end: p.endsAt, min: p.min };
     addSession(s);
     const round = (p.round || 0) + 1, isLong = round % pp.every === 0, bl = isLong ? pp.long : pp.short;
-    W().pomo = { phase: isLong ? 'long' : 'short', taskId: p.taskId || null, startedAt: p.endsAt, endsAt: p.endsAt + bl*6e4, left: null, min: bl, round, at: now };
+    W().pomo = { phase: isLong ? 'long' : 'short', taskId: p.taskId || null, stepId: p.stepId || null, startedAt: p.endsAt, endsAt: p.endsAt + bl*6e4, left: null, min: bl, round, at: now };
     save();
     if(fresh){ notify('Focus round done', 'Take a ' + bl + '-minute break.', 'pomo'); openPomoLog(s); }
     if(workVisible()) renderWork();
     return pomoTick();
   }
-  W().pomo = { ...p, phase: null, endsAt: null, left: null, at: now }; save();
-  if(fresh) notify('Break over', 'Ready for the next focus round?', 'pomo');
+  const it = pomoItem(p);
+  W().pomo = { ...p, phase: it.open ? 'ready' : null, endsAt: null, left: it.open ? 0 : null, at: p.endsAt }; save();
+  if(fresh) notify('Break over', it.open ? 'Back to \u201c' + it.title + '\u201d?' : 'Ready for the next one?', 'pomo');
   if(workVisible()) renderWork(); else renderPomoBar(true);
 }
 let pomoKey = '';
 function renderPomoBar(full){
-  const el = q('#wkPomo'), p = W().pomo, pp = getPrefs().pomo, active = p && p.phase;
-  if(!active){
+  const el = q('#wkPomo'), p = W().pomo, it = pomoItem(p), ready = p && p.phase === 'ready';
+  const active = p && p.phase && !(ready && (!it.open || Date.now() - (+p.at || 0) > 3*36e5));
+  if(!active || ready){
     const base = PANE === 'ideas' ? 'Ideas \u2014 Charaivati' : PANE === 'distr' ? 'Distractions \u2014 Charaivati' : 'Charaivati';
     if(document.title !== base) document.title = base;
+  }
+  if(!active){
     if(pomoKey !== 'idle'){ el.className = 'wk-pomo hidden'; el.innerHTML = ''; pomoKey = 'idle'; }
     return;
   }
   const left = p.left != null ? p.left : Math.max(0, Math.ceil((p.endsAt - Date.now())/1000));
-  const mm = pad2(Math.floor(left/60)) + ':' + pad2(left % 60), isF = p.phase === 'focus';
-  if(!PANE) document.title = (p.left != null ? '⏸ ' : '') + mm + ' ' + (isF ? 'Focus' : 'Break') + ' — Charaivati';
-  const key = [p.phase, p.left != null, p.taskId, p.round, p.startedAt].join('|');
-  if(!full && key === pomoKey && el.querySelector('.ptime')){ el.querySelector('.ptime').textContent = mm; return; }
+  const mm = pad2(Math.floor(left/60)) + ':' + pad2(left % 60), isF = p.phase === 'focus', paused = isF && p.left != null;
+  if(!PANE && !ready) document.title = (paused ? '\u23f8 ' : '') + mm + ' ' + (isF ? 'Focus' : 'Break') + ' \u2014 Charaivati';
+  const key = [p.phase, p.left != null, p.taskId, p.stepId, p.round, p.startedAt, it.open].join('|');
+  if(!full && key === pomoKey){ const c = el.querySelector('.ptime'); if(c) c.textContent = mm; return; }
   pomoKey = key;
-  const t = p.taskId && W().tasks.find(x => x.id === p.taskId);
+  const btn = (a, icon, label) => `<button type="button" data-p="${a}" aria-label="${label}" title="${label}"><i class="ph-fill ph-${icon}"></i></button>`;
   el.className = 'wk-pomo ' + (isF ? 'run' : 'brk');
-  el.innerHTML = `<div class="pmain"><div class="plabel">${isF ? 'Focus' : p.phase === 'long' ? 'Long break' : 'Break'}${p.left != null ? ' · paused' : ''}</div>
-      <div class="ptime">${mm}</div>${isF && t ? `<div class="ptask">${esc(t.title)}</div>` : ''}</div>
-    <div class="pbtns">${p.left != null ? '<button type="button" data-p="resume" aria-label="Resume" title="Resume"><i class="ph-fill ph-play"></i></button>' : '<button type="button" data-p="pause" aria-label="Pause" title="Pause"><i class="ph-fill ph-pause"></i></button>'}
-      <button type="button" data-p="stop" aria-label="${isF ? 'Stop' : 'Skip break'}" title="${isF ? 'Stop' : 'Skip break'}"><i class="ph-fill ph-${isF ? 'stop' : 'skip-forward'}"></i></button></div>`;
+  el.innerHTML = `<div class="pmain"><div class="plabel">${isF ? 'Focus' : ready ? 'Break over \u00b7 continue?' : p.phase === 'long' ? 'Long break' : 'Break'}${paused ? ' \u00b7 paused' : ''}</div>
+      ${ready ? '' : `<div class="ptime">${mm}</div>`}${it.t && (isF || ready) ? `<div class="ptask">${esc(it.title)}${it.st ? ` <span class="pof">in ${esc(it.t.title)}</span>` : ''}</div>` : ''}</div>
+    <div class="pbtns">${isF ? (paused ? btn('resume', 'play', 'Resume') : btn('pause', 'pause', 'Pause')) + btn('stop', 'stop', 'Stop for now (saves the time)') + (it.t ? `<button type="button" class="pfin" data-p="finish" title="Save the time and tick it off"><i class="ph-bold ph-check"></i> Finish</button>` : '')
+      : (it.open ? btn('again', 'play', 'Start the next round') : '') + btn('stop', ready ? 'x-circle' : 'skip-forward', ready ? 'Not now' : 'Skip break')}</div>`;
 }
 q('#wkPomo').addEventListener('click', e => {
   const b = e.target.closest('[data-p]'); if(!b) return;
-  ({ pause: pomoPause, resume: pomoResume, stop: pomoStop })[b.dataset.p]();
+  ({ pause: pomoPause, resume: pomoResume, stop: pomoStop, finish: pomoFinish, again: pomoAgain })[b.dataset.p]();
 });
 let pomoSession = null;
 function openPomoLog(s){
   pomoSession = s;
-  const t = s.taskId && W().tasks.find(x => x.id === s.taskId), d = q('#wkPomoLog');
-  q('#wkPomoSub').textContent = s.min + ' minutes' + (t ? ' on “' + t.title + '”' : '') + '. Your break has started.';
+  const it = pomoItem(s), t = it.t, d = q('#wkPomoLog');
+  q('#wkPomoSub').textContent = s.min + ' minutes' + (t ? ' saved to \u201c' + it.title + '\u201d' : '') + '. Your break has started.';
   q('#wk_pl_text').value = '';
   if(!d.open){ try{ d.showModal(); }catch(e){} }
   setTimeout(() => q('#wk_pl_text').focus(), 50);
@@ -2161,17 +2257,19 @@ function renderProgress(){
     <p style="font-size:12px;color:var(--dim);font-weight:600;margin:8px 0 0">Done counts tasks you planned for that week; +n are extra tasks finished that week. Carried on = still open when the week ended.</p></div>`;
   renderDaysChart(a); renderWeekChart(a);
   const mStart = today().slice(0, 8) + '01', doneM = t => t.done && t.completedAt && dayKey(t.completedAt) >= mStart;
-  const rows = W().streams.map(s => ({ name: s.name, color: s.color, archived: s.archived,
+  const rows = W().streams.map(s => ({ id: s.id, name: s.name, color: s.color, archived: s.archived,
       done: W().tasks.filter(t => t.ws === s.id && doneM(t)).length, open: W().tasks.filter(t => t.ws === s.id && !t.done).length }))
     .filter(r => !r.archived || r.done || r.open);
   const noWs = t => !t.ws || !streamOf(t.ws);
-  const none = { name: 'No workstream', color: '#cfc4b0', done: W().tasks.filter(t => noWs(t) && doneM(t)).length, open: W().tasks.filter(t => noWs(t) && !t.done).length };
+  const none = { id: '', name: 'No workstream', color: '#cfc4b0', done: W().tasks.filter(t => noWs(t) && doneM(t)).length, open: W().tasks.filter(t => noWs(t) && !t.done).length };
   if(none.done || none.open) rows.push(none);
   rows.sort((x, y) => (y.done + y.open) - (x.done + x.open));
+  const minWs = {};                                           // minutes this month, by workstream name
+  W().sessions.filter(x => dayKey(x.start) >= mStart).forEach(x => { const t = W().tasks.find(y => y.id === x.taskId), w = t && streamOf(t.ws), k = w ? w.id : ''; minWs[k] = (minWs[k] || 0) + (x.min || 0); });
   const max = Math.max(1, ...rows.map(v => v.done + v.open));
   q('#wkCatsChart').innerHTML = rows.length ? rows.map(v => `<div class="name" title="${esc(v.name)}">${dot(v.color)} ${esc(v.name)}</div>
       <div class="bar" role="img" aria-label="${esc(v.name)}: ${v.done} done this month, ${v.open} open">${v.done ? `<i class="d" style="width:${v.done/max*100}%;background:${esc(v.color)}"></i>` : ''}${v.open ? `<i class="o" style="width:${v.open/max*100}%"></i>` : ''}</div>
-      <div class="nums">${v.done} done · ${v.open} open</div>`).join('')
+      <div class="nums">${v.done} done · ${v.open} open${minWs[v.id] ? ' · ' + fmtMin(minWs[v.id]) : ''}</div>`).join('')
     : '<div class="nums" style="grid-column:1/-1">Add workstreams in Settings to see this breakdown.</div>';
   const fig = (l, v, s) => `<div><dt>${l}${s ? `<small>${s}</small>` : ''}</dt><dd>${v}</dd></div>`;
   q('#wkFigs').innerHTML =
@@ -2180,7 +2278,7 @@ function renderProgress(){
     fig('Average time to finish', fmtHours(a.avgCycle), 'from adding a task to ticking it off') +
     fig('Planned work cleared this week', a.minutesThisWeek ? fmtMin(a.minutesThisWeek) : '–', 'estimates on tasks done this week') +
     fig('Planned work still open', a.minutesOpen ? fmtMin(a.minutesOpen) : '–', 'estimates on open tasks') +
-    fig('Focus rounds', W().sessions.length, W().sessions.length ? fmtMin(W().sessions.reduce((x, s) => x + (s.min || 0), 0)) + ' of focus, all time' : 'none yet') +
+    fig('Times you worked with the timer', W().sessions.length, W().sessions.length ? fmtMin(W().sessions.reduce((x, s) => x + (s.min || 0), 0)) + ' of focus, all time' : 'none yet') +
     fig('Log entries', W().entries.length, 'progress, thoughts, ideas and bottlenecks') +
     fig('Steps ticked off', a.stepsDone, a.stepsOpen ? a.stepsOpen + ' still open inside tasks' : 'inside tasks, all time') +
     fig('Active days', a.activeDays, 'days with at least one task done');
