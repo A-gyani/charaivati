@@ -502,6 +502,11 @@
     .td-pull:hover{border-color:#f6dca8; background:#fff3d6; color:#a86f12}
     .td-foldtip{color:var(--dim); font-size:12px; font-weight:600; margin:8px 2px 0}
     #wkPomo.wk-pomo{margin:0 0 10px}
+    .snd-row{display:flex; gap:8px; margin-top:4px}
+    .snd-row select{flex:1; min-width:0; margin:0}
+    .snd-row .wk-btn{display:flex; align-items:center; gap:5px}
+    .snd-vol{display:flex; align-items:center; gap:8px; margin:10px 0; font-size:13px; font-weight:700; color:var(--dim)}
+    .snd-vol input{flex:1; min-width:0; margin:0; padding:0; accent-color:var(--accent)}
     .td-time{color:var(--accent)}
     #wkPomo .pbtns{gap:6px; align-items:center}
     #wkPomo .pbtns button{width:40px; height:40px; font-size:16px}
@@ -856,7 +861,10 @@
       <div class="wk-row" style="margin-top:6px"><input id="wk_r_when" type="datetime-local" aria-label="When" style="margin-top:0"><button class="wk-addBtn" type="button" id="wk_r_add">Add</button></div>
       <div id="wkRemList"></div>
     </details>
-    <details class="wk-more2"><summary>Focus timer (minutes)</summary><div class="wk-opts" id="wkPomoSet"></div></details>
+    <details class="wk-more2"><summary>Focus timer: sound and minutes</summary>
+      <div class="snd-row"><select id="wkSnd" aria-label="Timer sound"></select><button type="button" class="wk-btn" id="wkSndPlay"><i class="ph-fill ph-play"></i> Play</button></div>
+      <label class="snd-vol"><i class="ph ph-speaker-simple-high"></i> Volume <input type="range" id="wkSndVol" min="10" max="100" step="5"></label>
+      <div class="wk-opts" id="wkPomoSet"></div></details>
     <div class="wk-setlinks"><button type="button" id="wkGoHome"><i class="ph ph-house"></i> Home screen</button><span id="wkSyncState"></span></div>
     <div class="wk-dfoot"><span></span><button class="wk-btn primary" type="submit">Done</button></div>
   </form>
@@ -982,6 +990,41 @@ function tone(freq, dur, type='sine', vol=0.15, when=0){
   o.start(t0); o.stop(t0+dur+0.03);
 }
 function playChime(){ tone(880,0.5,'sine',0.18,0); tone(1318.5,0.6,'sine',0.13,0.12); }  // soft two-note bell at 0
+/* ---------- timer sounds: synthesised, so nothing to download and they work offline ----------
+   Each is built from decaying partials. kind 'end' = a focus round is over, 'back' = the break is over. */
+const TIMER_SOUNDS = { bowl:'Singing bowl', bell:'Temple bell', marimba:'Marimba', harp:'Harp', beep:'Simple beep', off:'No sound' };
+function ring(c, out, freq, when, dur, vol, partials, attack){           // partials: [ratio, level, share of dur]
+  partials.forEach(([r, l, d]) => {
+    const o=c.createOscillator(), g=c.createGain(), t=when, len=dur*d;
+    o.type='sine'; o.frequency.value=freq*r;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol*l, t+attack); g.gain.exponentialRampToValueAtTime(0.0001, t+len);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t+len+0.05);
+  });
+}
+function synthTimer(c, dest, name, kind, vol){
+  const out=c.createGain(), t=c.currentTime+0.05, end=kind!=='back'; out.gain.value=vol; out.connect(dest);
+  const BOWL=[[1,.5,1],[1.006,.4,1],[2.71,.22,.6],[2.725,.16,.55],[5.2,.07,.3]], BELL=[[.5,.22,1],[1,.4,.8],[1.19,.2,.6],[1.5,.12,.5],[2,.22,.45],[2.74,.1,.3],[4.1,.05,.18]],
+        WOOD=[[1,.6,1],[3.93,.14,.3],[9.2,.04,.12]], PLUCK=[[1,.5,1],[2,.2,.6],[3,.1,.4],[4,.05,.25]];
+  if(name==='bowl'){ if(end){ ring(c,out,220,t,7,.8,BOWL,.03); ring(c,out,220,t+2.6,7,.6,BOWL,.03); } else ring(c,out,330,t,5,.8,BOWL,.03); }
+  else if(name==='bell'){ (end?[0,1.5,3]:[0]).forEach((d,i) => ring(c,out,end?392:523.25,t+d,4,.75-i*.1,BELL,.004)); }
+  else if(name==='marimba'){ (end?[784,659.25,523.25,392,523.25]:[392,523.25,659.25,784]).forEach((f,i) => ring(c,out,f,t+i*.19,.9,.85,WOOD,.004)); }
+  else if(name==='harp'){ (end?[261.63,329.63,392,523.25,659.25,783.99]:[392,523.25,783.99]).forEach((f,i) => ring(c,out,f,t+i*.13,2.6,.42,PLUCK,.006)); }
+  else if(name==='beep'){ ring(c,out,880,t,.5,.6,[[1,1,1]],.02); ring(c,out,1318.5,t+.12,.6,.45,[[1,1,1]],.02); }
+  return out;
+}
+let timerOut=null;
+/* plays it and says whether it was really heard: browsers block sound until you've clicked in the window */
+async function playTimerSound(name, kind, vol){
+  if(name==='off') return true;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state!=='running') await Promise.race([actx.resume(), new Promise(r=>setTimeout(r,400))]);
+    if(actx.state!=='running') return false;
+    if(timerOut){ timerOut.gain.setTargetAtTime(0, actx.currentTime, 0.04); }   // don't pile sounds on top of each other
+    timerOut = synthTimer(actx, actx.destination, TIMER_SOUNDS[name] ? name : 'bowl', kind, vol);
+    return true;
+  }catch(e){ return false; }
+}
 function playTick(){ tone(523.25,0.04,'triangle',0.05,0); }                              // quiet final-10s tick (opt-in)
 function playStepDing(){ tone(659.25,0.16,'sine',0.12,0); }                              // tiny ding when a step is done
 
@@ -1677,13 +1720,13 @@ q('#wk_e_delete').addEventListener('click', () => {
 
 /* ============ SETTINGS, REMINDERS ============ */
 const DEF_PREFS = { pomo: { focus:25, short:5, long:15, every:4 },
-  nudges: { morning: { on:true, time:'10:00' }, evening: { on:true, time:'18:30' } } };
+  nudges: { morning: { on:true, time:'10:00' }, evening: { on:true, time:'18:30' } }, sound: { name:'bowl', vol:70 } };
 function getPrefs(){
   const p = W().prefs || {}, n = p.nudges || {};
-  return { pomo: { ...DEF_PREFS.pomo, ...(p.pomo || {}) },
+  return { pomo: { ...DEF_PREFS.pomo, ...(p.pomo || {}) }, sound: { ...DEF_PREFS.sound, ...(p.sound || {}) },
     nudges: { morning: { ...DEF_PREFS.nudges.morning, ...(n.morning || {}) }, evening: { ...DEF_PREFS.nudges.evening, ...(n.evening || {}) } } };
 }
-function setPrefs(ch){ const p = getPrefs(); W().prefs = { pomo: { ...p.pomo, ...(ch.pomo || {}) }, nudges: { ...p.nudges, ...(ch.nudges || {}) }, at: Date.now() }; save(); }
+function setPrefs(ch){ const p = getPrefs(); W().prefs = { pomo: { ...p.pomo, ...(ch.pomo || {}) }, nudges: { ...p.nudges, ...(ch.nudges || {}) }, sound: { ...p.sound, ...(ch.sound || {}) }, at: Date.now() }; save(); }
 const taskReminder = id => W().reminders.find(r => r.taskId === id && !r.fired);
 function setTaskReminder(id, val){
   const ex = taskReminder(id), when = val ? new Date(val).getTime() : 0;
@@ -1692,10 +1735,12 @@ function setTaskReminder(id, val){
   if(ex) W().reminders = W().reminders.map(r => r.id === ex.id ? { ...r, when, updatedAt: Date.now() } : r);
   else W().reminders.push({ id: uid(), text: '', taskId: id, when, fired: false, firedAt: null, updatedAt: Date.now() });
 }
-async function notify(title, body, tag){
-  try{ playChime(); }catch(e){}
+async function notify(title, body, tag, timerKind){
+  let silent = false;                                         // when our own timer sound plays, Windows needn't ding as well
+  if(timerKind){ const snd = getPrefs().sound; silent = await playTimerSound(snd.name, timerKind, snd.vol/100); }
+  else try{ playChime(); }catch(e){}
   if(!('Notification' in window) || Notification.permission !== 'granted'){ toast(title + (body ? ' — ' + body : '')); return; }
-  const opts = { body: body || '', tag: tag || 'charaivati', icon: 'icon.svg', badge: 'icon.svg', renotify: true, requireInteraction: /^nudge/.test(tag || '') };
+  const opts = { body: body || '', tag: tag || 'charaivati', icon: 'icon.svg', badge: 'icon.svg', renotify: true, silent, requireInteraction: /^nudge/.test(tag || '') };
   try{ const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if(reg){ await reg.showNotification(title, opts); return; } }catch(e){}
   try{ new Notification(title, opts); }catch(e){ toast(title); }
 }
@@ -1752,6 +1797,8 @@ function renderSettings(){
   const p = getPrefs(), labels = { morning: ['Morning', '“What will you do today?” if your list is still empty'], evening: ['Evening', '“How did today go?”'] };
   q('#wkNudges').innerHTML = Object.keys(labels).map(k => `<div class="wk-nudge"><label class="chkline"><input type="checkbox" class="chk" data-n="${k}"${p.nudges[k].on ? ' checked' : ''}><span><b>${labels[k][0]}</b><br><small>${labels[k][1]}</small></span></label><input type="time" data-nt="${k}" value="${esc(p.nudges[k].time)}" aria-label="${labels[k][0]} reminder time"></div>`).join('');
   const f = { focus: 'Focus', short: 'Short break', long: 'Long break', every: 'Long break after (rounds)' };
+  q('#wkSnd').innerHTML = Object.entries(TIMER_SOUNDS).map(([k, l]) => `<option value="${k}"${k === p.sound.name ? ' selected' : ''}>${l}</option>`).join('');
+  q('#wkSndVol').value = p.sound.vol;
   q('#wkPomoSet').innerHTML = Object.keys(f).map(k => `<div><label for="wk_pp_${k}">${f[k]}</label><input id="wk_pp_${k}" type="number" min="1" max="${k === 'every' ? 12 : 180}" data-pp="${k}" value="${p.pomo[k]}"></div>`).join('');
   renderNotif(); renderStreams(); renderRemList();
   const sb = document.getElementById('syncBar'); q('#wkSyncState').innerHTML = sb ? sb.innerHTML : '';
@@ -1773,6 +1820,10 @@ q('#wkNudges').addEventListener('change', e => {
   setPrefs({ nudges: { [k]: nd } });
   if(nd.on && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(renderNotif);
 });
+function previewSound(){ const x = getPrefs().sound; playTimerSound(x.name, 'end', x.vol/100); }
+q('#wkSnd').addEventListener('change', e => { setPrefs({ sound: { name: e.target.value } }); if(e.target.value === 'off' && timerOut) timerOut.gain.value = 0; previewSound(); });
+q('#wkSndVol').addEventListener('change', e => { setPrefs({ sound: { vol: +e.target.value } }); previewSound(); });
+q('#wkSndPlay').addEventListener('click', previewSound);
 q('#wkPomoSet').addEventListener('change', e => {
   const k = e.target.dataset.pp; if(!k) return;
   const v = Math.max(1, Math.min(k === 'every' ? 12 : 180, parseInt(e.target.value, 10) || DEF_PREFS.pomo[k]));
@@ -1902,13 +1953,13 @@ function pomoTick(){
     const round = (p.round || 0) + 1, isLong = round % pp.every === 0, bl = isLong ? pp.long : pp.short;
     W().pomo = { phase: isLong ? 'long' : 'short', taskId: p.taskId || null, stepId: p.stepId || null, startedAt: p.endsAt, endsAt: p.endsAt + bl*6e4, left: null, min: bl, round, at: now };
     save();
-    if(fresh){ notify('Focus round done', 'Take a ' + bl + '-minute break.', 'pomo'); openPomoLog(s); }
+    if(fresh){ notify('Focus round done', 'Take a ' + bl + '-minute break.', 'pomo', 'end'); openPomoLog(s); }
     if(workVisible()) renderWork();
     return pomoTick();
   }
   const it = pomoItem(p);
   W().pomo = { ...p, phase: it.open ? 'ready' : null, endsAt: null, left: it.open ? 0 : null, at: p.endsAt }; save();
-  if(fresh) notify('Break over', it.open ? 'Back to \u201c' + it.title + '\u201d?' : 'Ready for the next one?', 'pomo');
+  if(fresh) notify('Break over', it.open ? 'Back to \u201c' + it.title + '\u201d?' : 'Ready for the next one?', 'pomo', 'back');
   if(workVisible()) renderWork(); else renderPomoBar(true);
 }
 let pomoKey = '';
@@ -2343,7 +2394,12 @@ window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() =
   if(view === 'progress' && !document.getElementById('work').classList.contains('hidden')) renderProgress(); }, 120); });
 
 /* ----- clocks: focus timer every second; reminders, nudges and a new day every 15 s ----- */
-if(!PANE) setInterval(pomoTick, 1000);                         // sticky windows leave timers and reminders to the main window
+/* a minimised window has its own timers slowed to once a minute, so the second-by-second beat comes from a worker */
+function everySecond(fn){
+  try{ const w = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 1000)'], { type: 'text/javascript' }))); w.onmessage = fn; w.onerror = () => setInterval(fn, 1000); }
+  catch(e){ setInterval(fn, 1000); }
+}
+if(!PANE) everySecond(() => pomoTick());                         // sticky windows leave timers and reminders to the main window
 let lastDay = today();
 function slowTick(){
   if(today() !== lastDay){ lastDay = today(); rollover(); if(workVisible()) renderWork(); }
